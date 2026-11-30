@@ -23,6 +23,7 @@ jobs:
         run: |
           import copy, hashlib, json, os, subprocess, sys
           from pathlib import Path
+          sys.path.insert(0, str(Path.cwd()))
           import jsonwisdom_ci_first as verifier
 
           def require(condition, message):
