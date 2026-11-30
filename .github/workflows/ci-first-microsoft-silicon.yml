@@ -1,0 +1,64 @@
+name: CI-FIRST Microsoft Silicon Windows Replay
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - 'docs/silicon-lab/microsoft-silicon.ps1'
+      - '.github/workflows/ci-first-microsoft-silicon.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  windows-replay:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Acquire original artifact ZIP bytes
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = Join-Path $env:RUNNER_TEMP 'hex64-evidence'
+          New-Item -ItemType Directory -Path $dir -Force | Out-Null
+          $headers = @{Authorization="Bearer $env:GH_TOKEN";Accept='application/vnd.github+json';'X-GitHub-Api-Version'='2022-11-28'}
+          foreach($item in @(@{network='ethereum';id=15397158618},@{network='base';id=15397594231})){
+            $url="https://api.github.com/repos/jsonwisdom/COMPUTERWISDOM/actions/artifacts/$($item.id)/zip"
+            Invoke-WebRequest -Uri $url -Headers $headers -OutFile (Join-Path $dir "hex64-$($item.network)-original.zip")
+          }
+      - name: Native PowerShell replay
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'hex64-evidence'
+          pwsh -NoProfile -File docs/silicon-lab/microsoft-silicon.ps1 -ArchiveDir $dir -OutputDir (Join-Path $env:RUNNER_TEMP 'receipt')
+          if($LASTEXITCODE -ne 0){exit $LASTEXITCODE}
+      - name: Build and replay standalone Windows script
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'hex64-evidence'
+          $out = Join-Path $env:RUNNER_TEMP 'delivery'
+          New-Item -ItemType Directory -Path $out -Force | Out-Null
+          $s = Get-Content -Raw docs/silicon-lab/microsoft-silicon.ps1
+          $lines = @('$EmbeddedArchives = @{')
+          foreach($net in @('ethereum','base')){
+            $encoded = [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $dir "hex64-$net-original.zip")))
+            $lines += "  $net = '$encoded'"
+          }
+          $lines += '}'
+          $s = $s.Replace('# EMBEDDED_ARCHIVES',($lines -join [Environment]::NewLine))
+          $file=Join-Path $out 'SEND_IT_MICROSOFT.ps1'
+          [IO.File]::WriteAllText($file,$s,[Text.UTF8Encoding]::new($false))
+          pwsh -NoProfile -File $file -OutputDir $out
+          if($LASTEXITCODE -ne 0){exit $LASTEXITCODE}
+          Get-FileHash -LiteralPath $file -Algorithm SHA256 | Format-List
+      - name: Upload verified executable and receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: microsoft-silicon-windows
+          path: ${{ runner.temp }}/delivery/
+          if-no-files-found: error
+          retention-days: 30

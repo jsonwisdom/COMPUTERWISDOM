@@ -1,0 +1,175 @@
+name: CI-FIRST Ethereum Base Asset Observations
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - '.github/workflows/ci-first-evm-asset-observations.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  observe:
+    name: Observe ${{ matrix.network }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        network: [ethereum, base]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Read finalized network and asset state
+        env:
+          NETWORK: ${{ matrix.network }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import concurrent.futures as cf
+          import datetime, hashlib, json, os, re, subprocess, time
+          import urllib.request
+          from pathlib import Path
+
+          config = {
+              "ethereum": (1, ["https://ethereum-rpc.publicnode.com", "https://eth.drpc.org"],
+                  "0xbe9895146f7af43049ca1c1ae358b0541ea49704"),
+              "base": (8453, ["https://mainnet.base.org", "https://base-rpc.publicnode.com"],
+                  "0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22"),
+          }
+          network = os.environ["NETWORK"]
+          chain, urls, cbeth = config[network]
+          targets = {"cbETH": (cbeth, 18), "cbBTC": ("0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf", 8)}
+          allowed = {"eth_chainId", "eth_getBlockByNumber", "eth_getCode", "eth_call"}
+          selectors = {"0x95d89b41", "0x313ce567", "0x18160ddd"}
+          traces = {url: [] for url in urls}
+
+          def require(condition, message):
+              if not condition:
+                  raise ValueError(message)
+
+          def rpc(url, method, params):
+              require(url in urls and method in allowed, "RPC allowlist")
+              if method == "eth_call":
+                  require(params[0]["to"] in [x[0] for x in targets.values()] and
+                          params[0]["data"] in selectors, "call allowlist")
+              request = {"jsonrpc": "2.0", "id": len(traces[url])+1, "method": method, "params": params}
+              record = {"request": request, "utc": datetime.datetime.now(datetime.timezone.utc).isoformat()}
+              traces[url].append(record)
+              for attempt in range(2):
+                  try:
+                      req = urllib.request.Request(url, data=json.dumps(request).encode(),
+                          headers={"Content-Type":"application/json", "User-Agent":"JSONWisdom-CI-readonly/1"})
+                      with urllib.request.urlopen(req, timeout=12) as response:
+                          raw = response.read(4_000_001)
+                          require(len(raw) <= 4_000_000, "response too large")
+                      record["response_sha256"] = hashlib.sha256(raw).hexdigest()
+                      data = json.loads(raw)
+                      record["response"] = data
+                      require(data.get("jsonrpc") == "2.0" and data.get("id") == request["id"], "response envelope")
+                      require("error" not in data and data.get("result") is not None, "RPC error: " + str(data.get("error")))
+                      return data["result"]
+                  except Exception as exc:
+                      record.setdefault("errors", []).append(str(exc))
+                      if attempt == 0:
+                          time.sleep(1)
+              raise RuntimeError(method + " failed: " + str(record["errors"]))
+
+          def word(value):
+              require(isinstance(value, str) and re.fullmatch(r"0x[0-9a-fA-F]{64}", value), "invalid ABI word")
+              return int(value, 16)
+
+          def symbol(value):
+              b = bytes.fromhex(value[2:])
+              require(len(b) >= 64 and int.from_bytes(b[:32], "big") == 32, "invalid ABI string offset")
+              n = int.from_bytes(b[32:64], "big")
+              require(0 < n <= 32 and len(b) == 64 + ((n+31)//32)*32 and not any(b[64+n:]), "invalid ABI string length")
+              return b[64:64+n].decode("ascii")
+
+          def header(block):
+              result = {k: block[k] for k in ("number","hash","stateRoot","timestamp","baseFeePerGas")}
+              for k in ("hash","stateRoot"):
+                  require(re.fullmatch(r"0x[0-9a-fA-F]{64}", result[k]), "invalid block " + k)
+              require(int(result["baseFeePerGas"],16) >= 0, "invalid base fee")
+              return result
+
+          def discover(url):
+              require(int(rpc(url,"eth_chainId",[]),16) == chain, "wrong chain")
+              return header(rpc(url,"eth_getBlockByNumber",["finalized",False]))
+
+          def observe(url, height):
+              tag = hex(height)
+              block = header(rpc(url,"eth_getBlockByNumber",[tag,False]))
+              require(int(block["number"],16) == height, "wrong height")
+              assets = {}
+              for ticker,(address,decimals) in targets.items():
+                  code = rpc(url,"eth_getCode",[address,tag])
+                  require(re.fullmatch(r"0x(?:[0-9a-fA-F]{2})+",code), "empty or invalid code")
+                  raw = {sel: rpc(url,"eth_call",[{"to":address,"data":sel},tag]) for sel in sorted(selectors)}
+                  require(symbol(raw["0x95d89b41"]) == ticker, "symbol mismatch: "+ticker)
+                  require(word(raw["0x313ce567"]) == decimals, "decimals mismatch: "+ticker)
+                  supply = word(raw["0x18160ddd"])
+                  assets[ticker] = {"address":address,"symbol":ticker,"decimals":decimals,
+                      "total_supply_raw":str(supply),"code_bytes":(len(code)-2)//2,
+                      "runtime_code_sha256":hashlib.sha256(bytes.fromhex(code[2:])).hexdigest()}
+              require(header(rpc(url,"eth_getBlockByNumber",[tag,False])) == block, "block changed during read")
+              return {"block":block,"native_asset":"ETH","assets":assets}
+
+          def both(fn):
+              with cf.ThreadPoolExecutor(max_workers=2) as pool:
+                  futures = {url:pool.submit(fn,url) for url in urls}
+                  return {url:f.result() for url,f in futures.items()}
+
+          def compare(results):
+              require(results[urls[0]] == results[urls[1]], "provider divergence")
+              return results[urls[0]]
+
+          receipt = {"schema":"jsonwisdom.ci-first.evm-observation.v1","network":network,"expected_chain_id":chain,
+              "run_id":os.environ["GITHUB_RUN_ID"],"run_attempt":os.environ["GITHUB_RUN_ATTEMPT"],
+              "checkout_sha":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+              "registry_sources":["https://www.coinbase.com/cbeth","https://www.coinbase.com/cbbtc",
+                "https://basescan.org/token/0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22"],
+              "scope":"two RPC endpoints report matching state; not independently verified consensus or reserve backing",
+              "reserve_proof":"NOT_ESTABLISHED","wallet_reads":0,"transactions":0,"authority_created":False,
+              "gate":"HOLD"}
+          try:
+              require(word("0x"+"00"*31+"08") == 8, "word test")
+              require(symbol("0x"+("0"*62+"20")+("0"*63+"5")+"6362455448"+"00"*27) == "cbETH", "symbol test")
+              try:
+                  compare({urls[0]:1,urls[1]:2})
+              except ValueError:
+                  pass
+              else:
+                  raise RuntimeError("divergence accepted")
+              finalized = both(discover)
+              receipt["reported_finalized_heads"] = finalized
+              height = min(int(x["number"],16) for x in finalized.values())
+              observations = both(lambda url: observe(url,height))
+              receipt["provider_observations"] = observations
+              receipt["matched"] = compare(observations)
+              receipt["gate"] = "PASS"
+          except Exception as exc:
+              receipt["error"] = type(exc).__name__ + ": " + str(exc)
+          finally:
+              receipt["completed_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+              Path("evm-receipt.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
+              Path("evm-rpc-trace.json").write_text(json.dumps(traces,indent=2)+"\n",encoding="utf-8")
+              print(json.dumps(receipt,indent=2))
+          if receipt["gate"] != "PASS":
+              raise SystemExit(1)
+          PY
+      - name: Upload observed evidence even on HOLD
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evm-${{ matrix.network }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evm-receipt.json
+            evm-rpc-trace.json
+          if-no-files-found: error
+          retention-days: 30
