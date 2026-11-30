@@ -1,0 +1,55 @@
+name: CI-FIRST HEX64 Silicon Batch
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - 'docs/silicon-lab/silicon_batch*.py'
+      - '.github/workflows/ci-first-silicon-batch.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  batch:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Acquire pinned original evidence
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = Join-Path $env:RUNNER_TEMP 'originals'
+          New-Item -ItemType Directory -Path $dir -Force | Out-Null
+          $headers = @{Authorization="Bearer $env:GH_TOKEN";Accept='application/vnd.github+json'}
+          foreach($item in @(@{network='ethereum';id=15397158618},@{network='base';id=15397594231})){
+            Invoke-WebRequest -Uri "https://api.github.com/repos/jsonwisdom/COMPUTERWISDOM/actions/artifacts/$($item.id)/zip" -Headers $headers -OutFile (Join-Path $dir "hex64-$($item.network)-original.zip")
+          }
+      - name: Execute Microsoft semantic witness
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File docs/silicon-lab/microsoft-silicon.ps1 -ArchiveDir (Join-Path $env:RUNNER_TEMP 'originals') -OutputDir (Join-Path $env:RUNNER_TEMP 'witness')
+          if($LASTEXITCODE -ne 0){exit $LASTEXITCODE}
+      - name: Batch verification and negative tests
+        shell: pwsh
+        run: |
+          $src=Join-Path $env:RUNNER_TEMP 'originals'
+          $w=Join-Path $env:RUNNER_TEMP 'witness/HEX64_MICROSOFT_WITNESS.json'
+          python docs/silicon-lab/silicon_batch_test.py $src $w
+          if($LASTEXITCODE -ne 0){exit $LASTEXITCODE}
+          python docs/silicon-lab/silicon_batch.py --source $src --witness $w --out (Join-Path $env:RUNNER_TEMP 'batch')
+          if($LASTEXITCODE -ne 0){exit $LASTEXITCODE}
+          Copy-Item docs/silicon-lab/silicon_batch.py,docs/silicon-lab/silicon_batch_test.py,docs/silicon-lab/microsoft-silicon.ps1 (Join-Path $env:RUNNER_TEMP 'batch')
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hex64-silicon-batch-originals
+          path: ${{ runner.temp }}/batch/
+          if-no-files-found: error
+          retention-days: 30
