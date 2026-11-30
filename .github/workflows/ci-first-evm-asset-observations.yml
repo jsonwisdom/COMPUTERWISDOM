@@ -37,7 +37,7 @@ jobs:
           from pathlib import Path
 
           config = {
-              "ethereum": (1, ["https://ethereum-rpc.publicnode.com", "https://eth.llamarpc.com"],
+              "ethereum": (1, ["https://ethereum-rpc.publicnode.com", "https://ethereum.blockpi.network/v1/rpc/public"],
                   "0xbe9895146f7af43049ca1c1ae358b0541ea49704"),
               "base": (8453, ["https://mainnet.base.org", "https://base-rpc.publicnode.com"],
                   "0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22"),
