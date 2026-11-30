@@ -42,6 +42,7 @@ Roles: KID asks and predicts; SILICON coaches and checks arithmetic; FIXTURE KEE
 | 06 Signature school | Compare historical Wallet2 PASS with A380 UNKNOWN | Explain why missing signature is not failure or proof; never request a real signature |
 | 07 Receipt court | Distinguish archive hash, parsed RPC response and raw HTTP response | Archive PASS; semantic replay PASS; exact raw HTTP byte replay HOLD |
 | 08 Big kid boss | Explain whether two agreeing endpoints prove Coinbase reserves | No; independent consensus and reserve backing remain HOLD |
+| 09 Challenge the teacher | Ask another Silicon to test an AI claim | Evidence-backed verdict; no unsupported promotion |
 
 Bonus: calculate 2^256 or compare Ethereum and Base cbBTC contract addresses. The same address string on two chains does not prove common state or authority. Use chain ID plus contract address as the identity key.
 
@@ -118,3 +119,13 @@ This is an illustrative synthetic learning receipt, not a newly executed student
 The next engineering mission is to add original HTTP response bytes to a new capture format, retain the original batch unchanged, and run a separate CI witness replay over those bytes. Add stable artifact retention only after explicit review. No wallet signing, private data, payment, x402, deployment, merge or promotion.
 
 **Big kids do not get ahead by guessing. They get ahead by learning how to prove what they know — and how to say HOLD when they cannot.**
+
+## 9. Mission 009 — Challenge the Teacher
+
+Silicon is a laboratory subject, not the final authority. Pick a claim made by an AI, predict its status, retrieve the original evidence, verify it, and explain what is still unknown. Award the same knowledge points for evidence-supported HOLD as PASS.
+
+**Demonstrated claim:** the baseline manual exists at commit `37dd6f7cbfec6c7c2afefb8a4671d0c62f17002a`, blob `a6cee73586308583a5d2f06c30de8b08e11049e5`. GitHub read-back confirmed one added file and 120 inserted lines. Human UI screenshot corroborated the commit and displayed 15/15 checks; the screenshot is a user observation, not an independent signed attestation. The earlier connector read listed nine successful PR-triggered workflows. These are different observation surfaces, not contradictory counts.
+
+[Microsoft Silicon work order](MICROSOFT_SILICON_PROMPT.md) · [Button source / local launcher](mission-009.html). Open the HTML in a browser to generate and copy the prompt, then open Microsoft Copilot separately. The launcher sends nothing automatically, requires no wallet, and does not claim Microsoft has executed the work. GitHub source view does not execute HTML; this file is not deployed.
+
+**Acceptance:** distinguish source assertion, observed fact, inference and HOLD; demand actual tool execution and a separate witness receipt. The second AI must be challenged too. No real-money rewards or authority.
