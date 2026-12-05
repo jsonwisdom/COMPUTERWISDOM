@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VIPER cycle receipt v0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "cycle_id",
+    "authority",
+    "human_authority_retained",
+    "membrane",
+    "version",
+    "exit_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "cycle_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authority": {
+      "const": false
+    },
+    "human_authority_retained": {
+      "const": true
+    },
+    "membrane": {
+      "const": "HOLDS"
+    },
+    "version": {
+      "type": "string"
+    },
+    "exit_status": {
+      "type": "string"
+    },
+    "production_writes": {
+      "type": "integer",
+      "maximum": 0
+    },
+    "remote_deployment": {
+      "const": "NOT_PERFORMED"
+    }
+  },
+  "additionalProperties": true
+}
