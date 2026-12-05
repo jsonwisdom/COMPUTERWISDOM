@@ -1,0 +1,77 @@
+{
+  "schema": "wisdom.learning.v1",
+  "production": "HOLD",
+  "authority": false,
+  "lessons": [
+    {
+      "id": "W001",
+      "assumption": "Hashing requires execution",
+      "correction": "Hash source bytes before parsing or executing",
+      "test": "hash_before_execute",
+      "origin": "conversation-derived correction",
+      "source_change_verified": false,
+      "retained_across_sessions": "UNTESTED",
+      "model_training": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "W002",
+      "assumption": "Citation completeness establishes truth",
+      "correction": "Require claim-specific source evidence; citation-only remains unverified",
+      "test": "citation_only_hold",
+      "origin": "conversation-derived correction",
+      "source_change_verified": false,
+      "retained_across_sessions": "UNTESTED",
+      "model_training": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "W003",
+      "assumption": "Hash assignment proves exhaustive execution",
+      "correction": "Separate hash occupancy from direct-address execution receipts",
+      "test": "assignment_not_execution",
+      "origin": "conversation-derived correction",
+      "source_change_verified": false,
+      "retained_across_sessions": "UNTESTED",
+      "model_training": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "W004",
+      "assumption": "Edge cache is durable memory",
+      "correction": "Only durable versioned storage qualifies as persistent learning memory",
+      "test": "cache_not_durable",
+      "origin": "conversation-derived correction",
+      "source_change_verified": false,
+      "retained_across_sessions": "UNTESTED",
+      "model_training": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "W005",
+      "assumption": "Any subsystem can substitute for another",
+      "correction": "Preserve subsystem semantics and mandatory SHAMIR verification",
+      "test": "lane_integrity",
+      "origin": "conversation-derived correction",
+      "source_change_verified": false,
+      "retained_across_sessions": "UNTESTED",
+      "model_training": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "W006",
+      "assumption": "Every discipline requires two sources",
+      "correction": "Use discipline-specific proof and evidence standards",
+      "test": "proof_scope",
+      "origin": "conversation-derived correction",
+      "source_change_verified": false,
+      "retained_across_sessions": "UNTESTED",
+      "model_training": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "W007",
+      "assumption": "Unused budget implies continued execution",
+      "correction": "Human cancellation terminates retrieval without retry",
+      "test": "cancel_stop",
+      "origin": "conversation-derived correction",
+      "source_change_verified": false,
+      "retained_across_sessions": "UNTESTED",
+      "model_training": "NOT_ESTABLISHED"
+    }
+  ]
+}
