@@ -1,0 +1,175 @@
+{
+  "scope": "synthetic policy gate predicates only; not Worker integration or independent evidence verification",
+  "source_commit": "d31445c80986f1e868d3a3d1237287335c205691",
+  "passed": 15,
+  "total": 15,
+  "results": [
+    {
+      "event": {
+        "lesson": "W001",
+        "hasSourceDigest": true,
+        "digestBeforeExecution": true
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "event": {
+        "lesson": "W001",
+        "hasSourceDigest": true,
+        "digestBeforeExecution": false
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "event": {
+        "lesson": "W002",
+        "promote": true,
+        "claimSupport": true,
+        "sourceArtifact": true,
+        "scopeVerification": true
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "event": {
+        "lesson": "W002",
+        "promote": true,
+        "claimSupport": true,
+        "sourceArtifact": false,
+        "scopeVerification": true
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "event": {
+        "lesson": "W003",
+        "claimExhaustive": true,
+        "mode": "direct",
+        "executed": 256,
+        "distinct": 256,
+        "independentlyChecked": true
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "event": {
+        "lesson": "W003",
+        "claimExhaustive": true,
+        "mode": "hash",
+        "executed": 256,
+        "distinct": 160,
+        "independentlyChecked": true
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "event": {
+        "lesson": "W004",
+        "claimDurable": true,
+        "versionedDurableStore": true,
+        "readback": true
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "event": {
+        "lesson": "W004",
+        "claimDurable": true,
+        "versionedDurableStore": false,
+        "readback": true
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "event": {
+        "lesson": "W005",
+        "lane": "SILICON",
+        "executionLane": "SILICON",
+        "shamirChecked": true
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "event": {
+        "lesson": "W005",
+        "lane": "SILICON",
+        "executionLane": "LIBRARIAN",
+        "shamirChecked": false
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "event": {
+        "lesson": "W006",
+        "discipline": "mathematics",
+        "validDeduction": true
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "event": {
+        "lesson": "W006",
+        "discipline": "mathematics",
+        "validDeduction": false,
+        "scopeVerification": true
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "event": {
+        "lesson": "W007",
+        "cancelled": true,
+        "retries": 0,
+        "newRetrievals": 0
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "event": {
+        "lesson": "W007",
+        "cancelled": true,
+        "retries": 1,
+        "newRetrievals": 1
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "event": {
+        "lesson": "UNKNOWN"
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    }
+  ],
+  "production": "HOLD",
+  "authority": false
+}
