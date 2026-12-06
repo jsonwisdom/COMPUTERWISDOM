@@ -98,6 +98,13 @@ jobs:
         id: ['463147', '463148', '463144']
     steps:
       - uses: actions/checkout@v4
+      - name: Ensure independent PDF parser for comparison
+        run: |
+          if ! command -v pdfinfo >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq poppler-utils
+          fi
+          pdfinfo -v
       - name: Inspect host DNS, exact paths and direct responses with independent curl client
         shell: bash
         env:
