@@ -28,6 +28,33 @@ test('HTTP 403 never writes PDF or promotes state',async()=>{
   assert.equal(fs.existsSync(path.join(dir,'463147.receipt.json')),true);
  } finally {fs.rmSync(dir,{recursive:true,force:true});}
 });
+function syntheticPdf(){
+ const objects=[
+  '<< /Type /Catalog /Pages 2 0 R >>',
+  '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+  '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << >> /Contents 4 0 R >>',
+  '<< /Length 0 >>\\nstream\\n\\nendstream'
+ ];
+ let text='%PDF-1.4\\n';const offsets=[];
+ for(let i=0;i<objects.length;i++){offsets.push(Buffer.byteLength(text));text+=(i+1)+' 0 obj\\n'+objects[i]+'\\nendobj\\n';}
+ const xref=Buffer.byteLength(text);
+ text+='xref\\n0 '+(objects.length+1)+'\\n0000000000 65535 f \\n';
+ for(const offset of offsets)text+=String(offset).padStart(10,'0')+' 00000 n \\n';
+ text+='trailer\\n<< /Size '+(objects.length+1)+' /Root 1 0 R >>\\nstartxref\\n'+xref+'\\n%%EOF\\n';
+ return Buffer.from(text);
+}
+test('synthetic complete PDF is saved, parsed and fingerprinted, without historical promotion',async()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'p2-test-'));
+ try{
+  const pdf=syntheticPdf();
+  const request=async()=>new Response(pdf,{status:200,headers:{'content-type':'application/pdf','content-length':String(pdf.length)}});
+  const receipt=await acquire('463148',dir,request);
+  assert.equal(receipt.p2,'PASS',JSON.stringify(receipt));
+  assert.equal(receipt.p3,'PASS');assert.equal(receipt.p4,'NOT_EVALUATED');
+  assert.equal(receipt.pdf_pages,1);assert.match(receipt.sha256,/^[a-f0-9]{64}$/);
+  assert.deepEqual(fs.readFileSync(path.join(dir,'463148.pdf')),pdf);
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
 test('transport error preserves null HTTP status',async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'p2-test-'));
  try{
