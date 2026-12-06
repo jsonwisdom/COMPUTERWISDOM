@@ -22,5 +22,7 @@ jobs:
           node-version: '22'
       - name: Replay bounded controls
         run: node docs/protocols/manic/ingestion/upstream_guidance_001/test.js
+      - name: Synthetic P2 acquisition gate tests (no network)
+        run: node --test docs/protocols/manic/ingestion/upstream_guidance_001/p2_test.js
       - name: Verify recorded state
         run: node docs/protocols/manic/ingestion/upstream_guidance_001/validate.js docs/protocols/manic/ingestion/upstream_guidance_001/status.json
