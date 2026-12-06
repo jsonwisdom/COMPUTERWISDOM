@@ -1,0 +1,89 @@
+name: UPSTREAM_GUIDANCE_001 R03 preserve three public PDFs
+on:
+  push:
+    branches:
+      - audit/upstream-guidance-001-ci-first
+    paths:
+      - 'docs/protocols/manic/ingestion/upstream_guidance_001/r03_authorization_*.md'
+permissions:
+  contents: read
+jobs:
+  preserve-public-withdrawal-sheets:
+    if: github.ref == 'refs/heads/audit/upstream-guidance-001-ci-first' && contains(github.event.head_commit.message, '[r03-preserve]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/download-artifact@v4
+        with:
+          repository: jsonwisdom/COMPUTERWISDOM
+          run-id: 47666917682
+          github-token: ${{ github.token }}
+          pattern: nara-p2-*-47666917682
+          path: /tmp/cw-r03
+      - name: Ensure PDF parser available
+        run: |
+          if ! command -v pdfinfo >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq poppler-utils
+          fi
+          pdfinfo -v
+      - name: Verify every artifact and commit only three public withdrawal PDFs
+        shell: bash
+        env:
+          GITHUB_EXPECTED_REF: refs/heads/audit/upstream-guidance-001-ci-first
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "$GITHUB_EXPECTED_REF"
+          command -v pdfinfo
+          evidence="docs/protocols/manic/ingestion/upstream_guidance_001/evidence/public_withdrawal_sheets"
+          mkdir -p "$evidence"
+          verify_one() {
+            local id="$1" expected_hash="$2" expected_length="$3" expected_pages="$4"
+            local src="/tmp/cw-r03/nara-p2-${id}-47666917682/www.obamalibrary.gov/${id}.pdf"
+            local dst="$evidence/${id}.pdf"
+            test -f "$src"
+            test ! -e "$dst"
+            test "$(wc -c < "$src" | tr -d ' ')" = "$expected_length"
+            printf '%s  %s\n' "$expected_hash" "$src" | sha256sum --check --status
+            test "$(head -c 5 "$src")" = '%PDF-'
+            local got_pages
+            got_pages="$(pdfinfo "$src" | awk '$1=="Pages:" {print $2}')"
+            test "$got_pages" = "$expected_pages"
+            cp -- "$src" "$dst"
+            printf '%s  %s\n' "$expected_hash" "$dst" | sha256sum --check
+            echo "VERIFIED ${id}: ${expected_length} bytes, ${got_pages} pages, sha256=${expected_hash}"
+          }
+          verify_one 463147 fa74f8947f05068281ece6a51a5f4c0a31419613d31532b9c5e92bc3166c562f 236652 2
+          verify_one 463148 38279085f523c4cbe6ea0b7a656c9e3ab5b90612a8c9b08acebbf7f050fd576d 286414 3
+          verify_one 463144 7b54da27ca4976af3c4b2cf095e1074e911c2a3681bd5c7ae98eb6cd4f76fab0 236902 2
+          cat > "$evidence/README.md" <<'README'
+          # R03 — Public archival withdrawal-sheet PDFs only
+
+          These three PDFs were retrieved publicly from the Obama Presidential
+          Library in GitHub Actions run 47666917682 and independently
+          replayed in R01 run 47667660713. They are public withdrawal sheets,
+          not the underlying withheld original historical documents.
+
+          The authoritative per-object SHA-256, page counts, source host, and
+          acquisition timestamps are in:
+          ../../acquisition_manifest_47666917682.json
+
+          The hostname-equivalence and second-run verification are in:
+          ../../r01_host_provenance_47667660713.md
+
+          No claim of independent government custodian authentication or
+          recovery of G01-G05 is made. Production HOLD. Authority false.
+          README
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$evidence"
+          git diff --cached --check
+          test "$(git diff --cached --name-only | wc -l | tr -d ' ')" = 4
+          git commit -m "CI-FIRST R03: preserve 3 hash-verified public NARA withdrawal PDFs [skip ci]"
+          git push origin HEAD:refs/heads/audit/upstream-guidance-001-ci-first
