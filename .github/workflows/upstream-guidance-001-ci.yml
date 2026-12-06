@@ -1,0 +1,26 @@
+name: UPSTREAM_GUIDANCE_001 CI-FIRST
+on:
+  push:
+    branches: [audit/upstream-guidance-001-ci-first]
+    paths:
+      - 'docs/protocols/manic/ingestion/upstream_guidance_001/**'
+      - '.github/workflows/upstream-guidance-001-ci.yml'
+  pull_request:
+    paths:
+      - 'docs/protocols/manic/ingestion/upstream_guidance_001/**'
+      - '.github/workflows/upstream-guidance-001-ci.yml'
+permissions:
+  contents: read
+jobs:
+  evidence-boundary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay bounded controls
+        run: node docs/protocols/manic/ingestion/upstream_guidance_001/test.js
+      - name: Verify recorded state
+        run: node docs/protocols/manic/ingestion/upstream_guidance_001/validate.js docs/protocols/manic/ingestion/upstream_guidance_001/status.json
