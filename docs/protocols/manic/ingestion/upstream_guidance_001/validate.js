@@ -43,6 +43,29 @@ function inspect(r) {
   const h=r.historical_obligation_days||{};
   ok(h.as_of==='2026-12-05' && h.selected_groups===7 && h.historical_tally===1890,'Historical obligation-day state altered');
   ok(h.conditional_2026_12_06_tally===1897 && h.current_legal_status_independently_verified===false && h.may_count_toward_authority_or_closure===false,'Conditional arithmetic promoted into legal finding');
+  // Schema boundaries: unknown fields cannot smuggle a second authority or chronology lane.
+  const exactKeys=(obj,allowed,where)=>{
+    if(!obj || typeof obj!=='object' || Array.isArray(obj)){errors.push(where+': expected object');return;}
+    for(const key of Object.keys(obj)) if(!allowed.includes(key))errors.push(where+': unexpected field '+key);
+  };
+  exactKeys(r,['audit','cutoff_local','cutoff_timezone','objectives','completed','recovery_denominator','calendar_closure_credit','causation','upstream_authority','guidance_originator','upstream_guidance_document','document_sha256','evidence_bytes_hashed','official_custodian_negative_search_count','searches','independent_review','global_sync_continuity','security_review','feature_freeze','production_promotion','historical_obligation_days','production','authority_created','notes'],'root');
+  if(Array.isArray(r.objectives)) r.objectives.forEach((o,i)=>exactKeys(o,['id','objective','status'],'objectives['+i+']'));
+  const knownResults=['NO_QUALIFYING_RECORD_IDENTIFIED_IN_SCANNED_KEYS','NO_QUALIFYING_RECORD_IDENTIFIED_IN_INSPECTED_TABLES','NO_RESPONSIVE_RECORDS','RESPONSIVE_RECORDS_FOUND','INDETERMINATE'];
+  const seenSearches=new Set(),seenHashes=new Set();
+  if(Array.isArray(r.searches)) r.searches.forEach((s,i)=>{
+    const where='searches['+i+']';
+    exactKeys(s,['kind','system','scope','coverage','examined','total','pagination_exhausted','result','source_hash','custodian','official_response_url','response_date','response_disposition'],where);
+    ok(knownResults.includes(s.result),where+': unknown result disposition');
+    const key=JSON.stringify([s.kind,s.system,s.scope]);
+    ok(!seenSearches.has(key),where+': duplicate search claim');
+    seenSearches.add(key);
+    if(s.source_hash!==null && typeof s.source_hash==='string' && HEX64.test(s.source_hash)){
+      ok(!seenHashes.has(s.source_hash),where+': duplicate digest');
+      seenHashes.add(s.source_hash);
+    }
+  });
+  exactKeys(r.independent_review,['checkpoint','status','reviewer_id','reviewer_is_operator','read_only_access','source_bytes_reproduced','artifact_digest_matches','discrepancy_log','production_permissions_granted'],'independent_review');
+  exactKeys(r.historical_obligation_days,['as_of','selected_groups','historical_tally','conditional_2026_12_06_tally','current_legal_status_independently_verified','may_count_toward_authority_or_closure'],'historical_obligation_days');
   return errors;
 }
 function validateFile(filename){
