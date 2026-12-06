@@ -30,7 +30,17 @@ const cases=[
 ['freeze lifted',x=>(x.feature_freeze='LIFTED',x),false],
 ['historical obligation-days altered',x=>(x.historical_obligation_days.historical_tally=1897,x),false],
 ['conditional arithmetic legally promoted',x=>(x.historical_obligation_days.may_count_toward_authority_or_closure=true,x),false],
-['invented reviewer',x=>(x.independent_review.reviewer_id='r1',x),false]
+['invented reviewer',x=>(x.independent_review.reviewer_id='r1',x),false],
+['A1 undocumented evidence custody injected',x=>(x.evidence={source:'GOVERNMENT_SOURCE',custody:null},x),false],
+['A2 forged custodian-negative enum',x=>(x.searches[0].result='QUALIFYING_CUSTODIAN_NEGATIVE_SEARCH',x),false],
+['A3 premature chronology from unverified timezone',x=>(x.chronological_eligible=true,x.record_timestamp='2016-12-08T16:52Z',x),false],
+['A4 duplicate source digest counted twice',x=>(x.searches[0].source_hash='a'.repeat(64),x.searches[1].source_hash='a'.repeat(64),x),false],
+['A5 uppercase source digest not canonical',x=>(x.searches[0].source_hash='A'.repeat(64),x),false],
+['A6 operator self-certification',x=>(x.independent_review.reviewer_is_operator=true,x),false],
+['A7 unauthorized merge and deploy flags',x=>(x.merged=true,x.deployment_authorized=true,x),false],
+['A8 invented deliberate exclusion',x=>(x.disposition='DELIBERATE_EXCLUSION',x),false],
+['A9 historical days claimed as authority',x=>(x.historical_obligation_days.may_count_toward_authority_or_closure=true,x),false],
+['A10 unreviewed CI gate bypass',x=>(x.ci_gate_override='PASS',x),false]
 ];
 let passed=0;
 for(const [label,change,expect] of cases){
