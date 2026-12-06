@@ -26,6 +26,13 @@ jobs:
           github-token: ${{ github.token }}
           pattern: nara-p2-*-47666917682
           path: /tmp/cw-r03
+      - name: Ensure PDF parser available
+        run: |
+          if ! command -v pdfinfo >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq poppler-utils
+          fi
+          pdfinfo -v
       - name: Verify every artifact and commit only three public withdrawal PDFs
         shell: bash
         env:
