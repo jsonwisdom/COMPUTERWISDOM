@@ -33,3 +33,54 @@ jobs:
         run: node --test docs/protocols/manic/ingestion/upstream_guidance_001/p2_test.js
       - name: Verify recorded state
         run: node docs/protocols/manic/ingestion/upstream_guidance_001/validate.js docs/protocols/manic/ingestion/upstream_guidance_001/status.json
+
+  live-nara-acquisition:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/audit/upstream-guidance-001-ci-first'
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ['463147','463148','463144']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install PDF structure parser
+        run: |
+          if ! command -v pdfinfo >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq poppler-utils
+          fi
+          pdfinfo -v
+      - name: Acquire bounded original from approved hosts
+        shell: bash
+        env:
+          DOC_ID: ${{ matrix.id }}
+        run: |
+          set -u
+          mkdir -p "nara-batch/${DOC_ID}"
+          ok=0
+          for host in www.obamalibrary.gov obamalibrary.archives.gov; do
+            mkdir -p "nara-batch/${DOC_ID}/${host}"
+            echo "Attempting id=${DOC_ID} host=${host}"
+            if node docs/protocols/manic/ingestion/upstream_guidance_001/p2_retrieve.js "${DOC_ID}" "nara-batch/${DOC_ID}/${host}" --allow-network "${host}"; then
+              ok=1
+              break
+            fi
+          done
+          printf '%s\n' "${ok}" > "nara-batch/${DOC_ID}/retrieval-success.txt"
+          # Always preserve receipts for failures as well as successful files.
+          # Leave the job red when no source passed all gates.
+          test "${ok}" -eq 1
+      - name: Preserve original bytes and per-attempt receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nara-p2-${{ matrix.id }}-${{ github.run_id }}
+          path: nara-batch/${{ matrix.id }}/
+          retention-days: 7
+          if-no-files-found: error
