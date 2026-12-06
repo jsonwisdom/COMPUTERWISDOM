@@ -1,0 +1,92 @@
+{
+  "audit": "UPSTREAM_GUIDANCE_001",
+  "cutoff_local": "2016-12-08T16:53",
+  "cutoff_timezone": "UNVERIFIED",
+  "objectives": [
+    {
+      "id": "G01",
+      "objective": "Guidance originator",
+      "status": "OPEN"
+    },
+    {
+      "id": "G02",
+      "objective": "Original communication",
+      "status": "OPEN"
+    },
+    {
+      "id": "G03",
+      "objective": "Applicable authority",
+      "status": "OPEN"
+    },
+    {
+      "id": "G04",
+      "objective": "Analytical justification",
+      "status": "OPEN"
+    },
+    {
+      "id": "G05",
+      "objective": "Final cancellation authorization",
+      "status": "OPEN"
+    }
+  ],
+  "completed": 0,
+  "recovery_denominator": 5,
+  "calendar_closure_credit": 0,
+  "causation": "UNESTABLISHED",
+  "upstream_authority": "UNRESOLVED",
+  "guidance_originator": null,
+  "upstream_guidance_document": null,
+  "document_sha256": null,
+  "evidence_bytes_hashed": 0,
+  "official_custodian_negative_search_count": 0,
+  "searches": [
+    {
+      "kind": "ACCOUNT_REPOSITORY",
+      "system": "Cloudflare R2 / cw-ooda-ci-first-receipts",
+      "scope": "First 5,000 listed object keys; pagination not exhausted; filenames inspected, not object bodies",
+      "coverage": "PARTIAL",
+      "examined": 5000,
+      "total": null,
+      "pagination_exhausted": false,
+      "result": "NO_QUALIFYING_RECORD_IDENTIFIED_IN_SCANNED_KEYS",
+      "source_hash": null
+    },
+    {
+      "kind": "ACCOUNT_REPOSITORY",
+      "system": "Cloudflare D1 / four databases",
+      "scope": "Schema inspection of all four databases and focused master questions table; no government custodian queried",
+      "coverage": "PARTIAL",
+      "examined": 4,
+      "total": 4,
+      "pagination_exhausted": false,
+      "result": "NO_QUALIFYING_RECORD_IDENTIFIED_IN_INSPECTED_TABLES",
+      "source_hash": null
+    }
+  ],
+  "independent_review": {
+    "checkpoint": "CP161 / BUILD 024.7",
+    "status": "PENDING",
+    "reviewer_id": null,
+    "reviewer_is_operator": null,
+    "read_only_access": false,
+    "source_bytes_reproduced": false,
+    "artifact_digest_matches": null,
+    "discrepancy_log": null,
+    "production_permissions_granted": false
+  },
+  "global_sync_continuity": "UNKNOWN",
+  "security_review": "PENDING",
+  "feature_freeze": "RETAINED",
+  "production_promotion": "BLOCKED",
+  "historical_obligation_days": {
+    "as_of": "2026-12-05",
+    "selected_groups": 7,
+    "historical_tally": 1890,
+    "conditional_2026_12_06_tally": 1897,
+    "current_legal_status_independently_verified": false,
+    "may_count_toward_authority_or_closure": false
+  },
+  "production": "HOLD",
+  "authority_created": false,
+  "notes": "Account search observations only. No ODNI negative search. No independent review, evidence hash, production or official authorization."
+}
