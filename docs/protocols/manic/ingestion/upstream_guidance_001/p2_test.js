@@ -4,10 +4,13 @@ const test=require('node:test');
 const fs=require('node:fs');
 const os=require('node:os');
 const path=require('node:path');
-const {TARGETS,canonicalUrl,checkPdfEnvelope,acquire}=require('./p2_retrieve');
+const {TARGETS,HOSTS,canonicalUrl,checkPdfEnvelope,acquire}=require('./p2_retrieve');
 test('exactly three allowlisted official NARA targets',()=>{
  assert.deepEqual(Object.keys(TARGETS).sort(),['463144','463147','463148']);
  for(const id of Object.keys(TARGETS)){const u=new URL(canonicalUrl(id));assert.equal(u.hostname,'obamalibrary.archives.gov');assert.ok(u.pathname.endsWith('.pdf'));}
+ assert.deepEqual(HOSTS,['obamalibrary.archives.gov','www.obamalibrary.gov']);
+ for(const id of Object.keys(TARGETS))assert.equal(new URL(canonicalUrl(id,HOSTS[1])).hostname,HOSTS[1]);
+ assert.throws(()=>canonicalUrl('463147','attacker.invalid'),/UNAPPROVED_HOST/);
  assert.throws(()=>canonicalUrl('000000'),/UNAPPROVED_TARGET/);
 });
 test('PDF envelope rejects HTML, partial transfer, bad trailer and MIME',()=>{
