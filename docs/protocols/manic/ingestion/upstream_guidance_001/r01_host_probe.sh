@@ -49,12 +49,20 @@ DNS
     rm -f "$pdf"
   fi
 done
-orig="$(cat "$out/receipts/obamalibrary.archives.gov.sha256")"
+# An exact 302 to the official alternate host is the expected result from
+# the finding-aid URL; that origin does not deliver PDF bytes to hash.
 alt="$(cat "$out/receipts/www.obamalibrary.gov.sha256")"
-if [[ "$orig" == "$alt" && "$orig" == "$expected" ]]; then
-  echo 'host_byte_equivalence=MATCH' >> "$out/receipts/summary.txt"
+orig_code="$(jq -r '.http_code // 0' "$out/receipts/obamalibrary.archives.gov.curl.json")"
+redirect="$(jq -r '.redirect_url // ""' "$out/receipts/obamalibrary.archives.gov.curl.json")"
+dest_code="$(jq -r '.http_code // 0' "$out/receipts/www.obamalibrary.gov.curl.json")"
+dest_url="$(jq -r '.url_effective // ""' "$out/receipts/www.obamalibrary.gov.curl.json")"
+src_cname="$(jq -r '.CNAME[]? // empty' "$out/receipts/obamalibrary.archives.gov.dns.json" 2>/dev/null | head -n1)"
+if [[ "$orig_code" == 302 && "$redirect" == "$dest_url" &&
+      "$dest_code" == 200 && "$alt" == "$expected" &&
+      "$src_cname" == "www.obamalibrary.gov" ]]; then
+  printf 'finding_aid_redirect=EXACT_URL_MATCH\\norigin_body_sha256=NOT_APPLICABLE_302\\nindependent_destination_hash=MATCH\\nprovenance_chain=PASS\\n' >> "$out/receipts/summary.txt"
   exit 0
 else
-  echo 'host_byte_equivalence=NOT_ESTABLISHED' >> "$out/receipts/summary.txt"
+  printf 'finding_aid_redirect=UNVERIFIED\\norigin_body_sha256=NOT_APPLICABLE_302\\nprovenance_chain=HOLD\\n' >> "$out/receipts/summary.txt"
   exit 1
 fi
