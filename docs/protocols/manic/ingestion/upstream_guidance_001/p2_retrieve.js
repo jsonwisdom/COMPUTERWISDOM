@@ -11,9 +11,14 @@ const TARGETS=Object.freeze({
   '463148':'FBI Product for PC Meeting (t148424790-463148-70724-2226840F).pdf',
   '463144':'NSC Staff Internal Update (t148424790-463144-70724-2226840F).pdf'
 });
-const PREFIX='https://obamalibrary.archives.gov/sites/default/files/2023-11/';
+const HOSTS=Object.freeze(['obamalibrary.archives.gov','www.obamalibrary.gov']);
+const BASE_PATH='/sites/default/files/2023-11/';
 const MAX_BYTES=60*1024*1024;
-function canonicalUrl(id){if(!Object.hasOwn(TARGETS,id))throw Error('UNAPPROVED_TARGET');return PREFIX+encodeURIComponent(TARGETS[id]);}
+function canonicalUrl(id,hostname=HOSTS[0]){
+  if(!Object.hasOwn(TARGETS,id))throw Error('UNAPPROVED_TARGET');
+  if(!HOSTS.includes(hostname))throw Error('UNAPPROVED_HOST');
+  return 'https://'+hostname+BASE_PATH+encodeURIComponent(TARGETS[id]);
+}
 function checkPdfEnvelope(bytes,claimedLength,contentType){
   if(!Buffer.isBuffer(bytes)||bytes.length<20)throw Error('EMPTY_OR_TOO_SHORT');
   if(!bytes.subarray(0,8).toString('latin1').startsWith('%PDF-'))throw Error('NOT_PDF_HEADER');
@@ -23,8 +28,8 @@ function checkPdfEnvelope(bytes,claimedLength,contentType){
   if(contentType&&!/^(application\/pdf|application\/octet-stream)(;|$)/i.test(contentType))throw Error('NON_PDF_CONTENT_TYPE');
   return true;
 }
-async function acquire(id,outDir,request=fetch){
-  const url=canonicalUrl(id), stamp=new Date().toISOString(), record={id,url,observed_at_utc:stamp,http_status:null,content_type:null,content_length:null,bytes_received:0,p2:'HOLD',p3:'HOLD',p4:'NOT_EVALUATED',p5:'NOT_EVALUATED',authority_created:false,production:'HOLD'};
+async function acquire(id,outDir,request=fetch,hostname=HOSTS[0]){
+  const url=canonicalUrl(id,hostname), stamp=new Date().toISOString(), record={id,url,observed_at_utc:stamp,http_status:null,content_type:null,content_length:null,bytes_received:0,p2:'HOLD',p3:'HOLD',p4:'NOT_EVALUATED',p5:'NOT_EVALUATED',authority_created:false,production:'HOLD'};
   fs.mkdirSync(outDir,{recursive:true});
   const receiptPath=path.join(outDir,id+'.receipt.json');
   const tmp=path.join(outDir,id+'.partial');
@@ -58,8 +63,10 @@ async function acquire(id,outDir,request=fetch){
   finally{if(fs.existsSync(tmp))fs.rmSync(tmp);fs.writeFileSync(receiptPath,JSON.stringify(record,null,2)+'\n',{flag:'w'});}
 }
 if(require.main===module){
-  const [id,dir,flag]=process.argv.slice(2);
-  if(!Object.hasOwn(TARGETS,id)||!dir||flag!=='--allow-network'){console.error('Usage: node p2_retrieve.js 463147|463148|463144 OUTPUT_DIR --allow-network');process.exitCode=2;}
-  else acquire(id,dir).then(r=>{console.log(JSON.stringify(r));if(r.p2!=='PASS')process.exitCode=1;}).catch(e=>{console.error(e);process.exitCode=1;});
+  const [id,dir,flag,host=HOSTS[0]]=process.argv.slice(2);
+  if(!Object.hasOwn(TARGETS,id)||!dir||flag!=='--allow-network'||!HOSTS.includes(host)){
+    console.error('Usage: node p2_retrieve.js 463147|463148|463144 OUTPUT_DIR --allow-network [obamalibrary.archives.gov|www.obamalibrary.gov]');process.exitCode=2;
+  }
+  else acquire(id,dir,fetch,host).then(r=>{console.log(JSON.stringify(r));if(r.p2!=='PASS')process.exitCode=1;}).catch(e=>{console.error(e);process.exitCode=1;});
 }
-module.exports={TARGETS,canonicalUrl,checkPdfEnvelope,acquire};
+module.exports={TARGETS,HOSTS,canonicalUrl,checkPdfEnvelope,acquire};
