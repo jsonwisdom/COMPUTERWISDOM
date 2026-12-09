@@ -1,42 +1,45 @@
-# LeeLoo MULTI-PASS — Women of American Mathematics (GSD 053)
+# LeeLoo MULTI-PASS — American Mathematics Academy (GSD 054)
 
 **Status:** educational preview on feature branch. **CP161 HOLD · AUTHORITY=false · no live operational writes. No merge or deployment.**
 
 Extends `school-of-wisdom/leeloo-multipass.html`. Existing `school-of-wisdom/index.html` and `latest.json` unchanged.
 
-## Historically grounded missions
-- **Katherine Johnson**: orbital trajectories, azimuth at burnout (1960 report with Skopinski), backup navigation for Mercury/Apollo. Synthetic numeric challenges on two-body style simplifications.
-- **Grace Hopper**: A-0 compiler (1952), FLOW-MATIC, COBOL, reusable subroutines and algorithmic efficiency.
-- **Dorothy Vaughan**: FORTRAN transition, teaching staff, Scout Launch Vehicle Program.
-- **Mary Jackson**: first African-American female NASA engineer (1958), supersonic boundary-layer experiments, 4×4 tunnel.
-- **Emmy Noether**: 1918 theorems — continuous symmetries of the action imply conservation laws. Transfer to hard rights constraints.
+## Six interactive scientific laboratories
+1. **Katherine Johnson Orbital Lab** — azimuth-at-burnout slider and arc simulation (1960 Skopinski report). Explicit denominator N.
+2. **Grace Hopper Compiler Lab** — reusable-subroutine efficiency bars. Algorithmic efficiency analogy.
+3. **Dorothy Vaughan FORTRAN Lab** — capacity-building parameter (teaching staff).
+4. **Mary Jackson Supersonic Lab** — Mach-number wave simulation (1958 boundary-layer report, 4×4 tunnel).
+5. **Shirley Ann Jackson Condensed-Matter Lab** — distinct from Mary W. Jackson. First African-American woman PhD MIT (particle physics 1973); Bell Labs 2D condensed-matter systems; NRC Chair; RPI President. Carrier-density analogy.
+6. **Emmy Noether Conservation Lab** — continuous-symmetry invariant line. Transfer to hard rights explicitly labeled as mathematical analogy, not a proven theorem.
 
-LeeLoo, Maya, Rosa and Ada remain the investigative crew leading each mission.
+LeeLoo, Maya, Rosa and Ada remain the investigative crew leading laboratories.
 
-## Compounding features (053)
-- **Sticky assistance history**: `assistanceHistory` Set records any assist request or assisted-mode use per challenge key. Once sticky, that challenge never awards unaided stars even if mode is toggled off. Prevents hint-toggle exploitation.
-- **Unseen transfer examinations**: each mission ends with a transfer question applying the historical concept to a new domain.
-- **Comparable pre/post assessments**: first unaided correct answers contribute to `preScore`; later phase to `postScore`. **Wisdom dividend** = max(0, postScore − preScore). Measured strictly as unaided improvement. No intelligence scores.
-- **Deterministic adaptive-state replay**: `LEELOO_TEST.replayState` restores seed, skill counters, assistanceHistory, and pre/post scores, regenerating identical challenges.
-- Cooperative engineering challenges and conservation-law reasoning preserved.
-- Hard rights constraints remain non-exchangeable.
+## Compounding features (054)
+- **Signed wisdom dividends**: `wisdomDividend = postScore - preScore` (can be negative). Negative findings preserved. No forced non-negativity.
+- **Interactive equations & parameter sliders**: each laboratory renders a live slider + canvas simulation driven by seed-reproducible defaults. Outputs update in real time.
+- **Explicit denominators**: N, trained/total, Mach scale, 3 symmetries / 3 conserved quantities shown in descriptions.
+- **Cumulative mathematical mastery**: tracked alongside unaided stars and signed dividend.
+- **Cooperative problem-solving**: cross-checks and joint verification required in engineering and academy labs.
+- Sticky assistance history, unseen transfer examinations, comparable pre/post assessments retained.
+- Deterministic adaptive-state replay via `LEELOO_TEST.replayState`.
 
 ## Safeguards
 - Stars only on correct unaided answers with no sticky assistance on that challenge.
-- Test hooks (`requestAssist`, `setAssisted`, `answerNumeric`, etc.) set practice state only; cannot mint credentials or contaminate scores.
-- Progress ephemeral. No localStorage of learner identity. No personal data.
+- Test hooks set practice state only; cannot mint credentials or contaminate scores.
+- Mathematical analogies clearly distinguished from proven theorems (especially Noether → rights).
+- Progress ephemeral. No personal data. Hard rights constraints non-exchangeable.
 - Conceptual reuse of JOY / JMATH / ALMS / HEX64 only. No duplicate engines. No fabricated metrics.
 
 ## Historical verification
-Claims grounded in NASA biographies (Johnson, Vaughan, Jackson), IEEE/BBC records on Hopper, and Noether 1918 / standard physics references. Synthetic numbers are educational only.
+Claims grounded in NASA records (Johnson, Vaughan, Mary Jackson), IEEE/Hopper sources, MIT/NRC/RPI records for Shirley Ann Jackson, and Noether 1918. Synthetic numbers and simulations are educational analogies only.
 
 ## Test coverage notes
-- 15-question path with historical missions.
-- Adversarial: assisted correct and sticky-history correct leave unaided stars unchanged.
-- ReplayState restores exact counters and assistance set.
-- Pre/post delta computed only from unaided correct answers.
-- Constitutional: rights-violating options rejected.
+- 18-question path (6 labs × 3 passes).
+- Adversarial: assisted/sticky correct leave unaided stars unchanged; negative dividend possible and preserved.
+- Slider interactions do not award stars or alter scores.
+- ReplayState restores seed, counters, assistanceHistory, pre/post.
+- Constitutional: rights-violating options rejected; analogy labeled.
 
-**Important:** Synthetic examples do not establish institutional effectiveness. GitHub availability is not proof of deployment. Jason retains final authority.
+**Important:** Synthetic examples do not establish institutional effectiveness or device performance. GitHub availability is not proof of deployment. Jason retains final authority.
 
 CI FIRST · JASON FIRST · AUTHORITY=false · CP161 HOLD
