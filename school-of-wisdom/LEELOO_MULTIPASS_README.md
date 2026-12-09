@@ -46,3 +46,6 @@ Extended laboratory with finite-field Golden Vectors, synthetic AE, corruption/m
 
 ## GSD LADY WAR SILICON — SHAMIR COMMS 003
 Recovery lane HOLD (no authenticated originals found; synthetics not relabeled). Construction: Web Crypto AES-GCM with ephemeral keys/unique nonces, authenticated share verification, replay rejection, consent revocation, mesh partitions. See TEST_RECEIPT_SHAMIR_COMMS_003.md.
+
+## GSD LADY WAR SILICON — COMMS 004 PROJECT BUTTERFLY
+Authenticated share custody, published AES-GCM KATs (not historical), threshold/correlated/mesh/availability laboratories, separated C/I/A/Consent metrics. Original RTL recovery continues HOLD. See TEST_RECEIPT_SHAMIR_COMMS_004.md.

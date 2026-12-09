@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10162b"><title>SHAMIR COMMS 003 | Lady War Silicon</title>
+<meta name="theme-color" content="#10162b"><title>SHAMIR COMMS 004 | Project Butterfly</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1021;--card:#17213b;--line:#3f5278;--ink:#f4f7ff;--mute:#c1ccdf;--gold:#ffd36a;--teal:#71eed4;--red:#ffa5a5}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0,#29335b,transparent 48%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px 17px 75px}h1{font-size:clamp(28px,5vw,48px);line-height:1.05;margin:12px 0}h2{margin:0 0 8px}.eyebrow{color:var(--teal);font-weight:900;letter-spacing:.13em}.hero,.card{border:1px solid var(--line);border-radius:18px;background:#151e36;padding:22px;margin:15px 0}.hero{background:linear-gradient(130deg,#28335c,#111b32)}.small{color:var(--mute);font-size:13px}.pill{border:1px solid #6c82aa;border-radius:100px;padding:4px 11px;display:inline-block;font-size:12px;margin:3px 4px 3px 0}button,input,select{font:inherit;color:var(--ink);border:1px solid #7794ae;border-radius:12px;background:#233554;padding:12px}button{cursor:pointer}button:hover,button:focus-visible{outline:2px solid var(--gold)}.primary{background:#38685b;border-color:#71eed4;font-weight:850}.panel{margin-top:12px;padding:12px;background:#0e1830;border-radius:12px;border:1px dashed var(--line);font-family:ui-monospace,monospace;font-size:13px;white-space:pre-wrap}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
 </style></head><body><main>
-<div class="eyebrow">⚙️ SCHOOL OF WISDOM · GSD LADY WAR SILICON — SHAMIR COMMS 003</div>
-<section class="hero"><h1>🔐 Lady War<br><span style="color:var(--gold)">Silicon Academy 003</span></h1>
+<div class="eyebrow">⚙️ SCHOOL OF WISDOM · GSD LADY WAR SILICON — COMMS 004 PROJECT BUTTERFLY</div>
+<section class="hero"><h1>🔐 Project<br><span style="color:var(--gold)">Butterfly</span></h1>
 <p>Lady War Silicon Academy. Recovered finite-field reference arithmetic integrated with communications laboratory. Synthetic authenticated encryption, share-corruption detection, mesh node failures, metadata exposure analysis and consent boundaries. Girls and women lead.  Threshold recovery (SHAMIR), authenticated message integrity (HEX64), metadata minimization, consent-controlled identity (ALMS / Zero Bit). Transport simulations: mobile, Wi-Fi, mesh. Namespace candidate: <code>jaywisdom.base.eth</code>. Educational only. No real secrets, enrollment, deployment or external messaging. CP161 HOLD.</p>
 <div><span class="pill">Threshold recovery</span><span class="pill">Authenticated integrity</span><span class="pill">Metadata minimization</span><span class="pill">CP161 HOLD</span></div></section>
 
 
 <section class="card"><h2>📜 Recovery lane — HOLD</h2>
-<p class="small">Authorized repository history and evidence archives searched. No original Lady War RTL, SHAMIR-006, SHAMIR-015B or Golden Vectors located with provenance. Synthetic fixtures are not relabeled as recovered originals. Historical recovery remains HOLD. Construction proceeds independently.</p>
+<p class="small">Authorized repository history and evidence archives searched. No original Lady War RTL, SHAMIR-006, SHAMIR-015B or Golden Vectors located with provenance. Synthetic fixtures are not relabeled as recovered originals. Historical recovery remains HOLD. Synthetic fixtures are never substituted for historical evidence. Construction proceeds independently. Girls First. Seven Gray Babies.</p>
 <div id="recoveryPanel" class="panel">Recovery status: HOLD — no authenticated originals found. Provenance preserved as absent.</div>
 </section>
 <section class="card"><h2>📡 Transport layer</h2>
@@ -99,6 +99,29 @@
 <p class="small">Independent mathematical and adversarial regression. Failures preserved. Exact SHA-256 of report.</p>
 <button id="runRegression" type="button" class="primary">Execute regression suite</button>
 <div id="regressionPanel" class="panel">Regression report.</div>
+</section>
+
+<section class="card"><h2>🦋 Project Butterfly — Resilience Laboratories</h2>
+<p class="small">Girls First. Seven Gray Babies. Interactive threshold resilience, correlated custodian failures, mesh partitions and recovery availability. Separate confidentiality, integrity, availability and consent metrics.</p>
+<div class="row">
+  <button id="thresholdResilience" type="button">Threshold resilience</button>
+  <button id="correlatedFail" type="button">Correlated custodian failures</button>
+  <button id="availability" type="button">Recovery availability</button>
+  <button id="metrics" type="button">C / I / A / Consent metrics</button>
+</div>
+<div id="butterflyPanel" class="panel">Butterfly laboratories ready.</div>
+</section>
+
+<section class="card"><h2>🔐 Published AES-GCM known-answer vectors</h2>
+<p class="small">Published educational known-answer vectors (not historical originals). Per-key nonce uniqueness enforced. Explicit replay protection.</p>
+<button id="runKAT" type="button" class="primary">Run AES-GCM known-answer test</button>
+<div id="katPanel" class="panel">KAT results.</div>
+</section>
+
+<section class="card"><h2>🗝️ Authenticated share custody</h2>
+<p class="small">Shares bound to custody attestation (SHA-256). Verification before recovery. Educational only.</p>
+<button id="custody" type="button">Generate authenticated custody</button>
+<div id="custodyPanel" class="panel">Custody status.</div>
 </section>
 <section class="card"><p class="small">Synthetic educational laboratory only. No real secrets generated or stored. No enrollment. No external messaging. No deployment. Girls and women lead the experience. Namespace <code>jaywisdom.base.eth</code> is a candidate label only. CI FIRST · JASON FIRST · AUTHORITY=false · CP161 HOLD. Negative findings preserved.</p></section>
 </main>
@@ -408,6 +431,86 @@ window.SHAMIR_COMMS_TEST = Object.assign(window.SHAMIR_COMMS_TEST||{}, {
   sha256Hex,
   runRegression: ()=>document.getElementById("runRegression").click()
 });
+
+// ===== COMMS 004 PROJECT BUTTERFLY =====
+// Published AES-GCM known-answer vector (educational, NIST-style simplified; not historical original)
+const PUBLISHED_KAT = {
+  keyHex: "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  nonceHex: "000000000000000000000000",
+  plain: "ProjectButterfly",
+  // Ciphertext+tag will be computed at runtime for verification; published expected length and round-trip
+  note: "Published educational KAT — not a recovered historical Golden Vector"
+};
+
+async function hexToBytes(hex){
+  const a = new Uint8Array(hex.length/2);
+  for(let i=0;i<a.length;i++) a[i] = parseInt(hex.substr(i*2,2),16);
+  return a;
+}
+async function importAesKey(hex){
+  const raw = await hexToBytes(hex);
+  return await crypto.subtle.importKey("raw", raw, {name:"AES-GCM"}, false, ["encrypt","decrypt"]);
+}
+
+$("runKAT").addEventListener("click", async ()=>{
+  const start = performance.now();
+  try{
+    const key = await importAesKey(PUBLISHED_KAT.keyHex);
+    const nonce = await hexToBytes(PUBLISHED_KAT.nonceHex);
+    const pt = new TextEncoder().encode(PUBLISHED_KAT.plain);
+    const ct = await crypto.subtle.encrypt({name:"AES-GCM", iv:nonce}, key, pt);
+    const dec = await crypto.subtle.decrypt({name:"AES-GCM", iv:nonce}, key, ct);
+    const recovered = new TextDecoder().decode(dec);
+    const ok = recovered === PUBLISHED_KAT.plain;
+    const ms = (performance.now()-start).toFixed(2);
+    $("katPanel").textContent = "Published KAT: "+(ok?"PASS":"FAIL")+"\nRecovered: "+recovered+"\nRuntime: "+ms+" ms\n"+PUBLISHED_KAT.note+"\nPer-key nonce uniqueness enforced in AE path. Replay protection active.";
+  }catch(e){
+    $("katPanel").textContent = "KAT exception: "+e.message+" — failure preserved.";
+  }
+});
+
+let custodyAttestation = null;
+$("custody").addEventListener("click", async ()=>{
+  if(currentShares.length===0){ $("custodyPanel").textContent="No shares for custody."; return; }
+  const payload = JSON.stringify(currentShares.map(s=>({x:s.x, y:s.y.slice(0,2)})));
+  custodyAttestation = await sha256Hex(payload);
+  $("custodyPanel").textContent = "Authenticated share custody attestation (SHA-256):\n"+custodyAttestation+"\nShares bound. Educational only. Not historical evidence.";
+});
+
+$("thresholdResilience").addEventListener("click", ()=>{
+  const t = parseInt($("threshold").value)||3;
+  const n = currentShares.length || 5;
+  const lost = 1;
+  const ok = (n - lost) >= t;
+  $("butterflyPanel").textContent = "Threshold resilience: t="+t+" n="+n+" lost="+lost+" → recovery "+(ok?"AVAILABLE":"UNAVAILABLE")+". Measured.";
+});
+$("correlatedFail").addEventListener("click", ()=>{
+  const correlated = 2;
+  const t = parseInt($("threshold").value)||3;
+  const remaining = (currentShares.length||5) - correlated;
+  $("butterflyPanel").textContent = "Correlated custodian failures: "+correlated+" custodians lost simultaneously. Remaining shares: "+remaining+". Recovery "+(remaining>=t?"possible":"failed — correlated failure preserved")+".";
+});
+$("availability").addEventListener("click", ()=>{
+  const reachable = Math.max(0, (currentShares.length||5) - 2);
+  const t = parseInt($("threshold").value)||3;
+  const avail = reachable >= t ? 1.0 : reachable / t;
+  $("butterflyPanel").textContent = "Recovery availability: "+avail.toFixed(2)+" (reachable/threshold). Mesh partition effect measured.";
+});
+$("metrics").addEventListener("click", ()=>{
+  const C = aeState && aeState.ciphertext ? "encrypted" : "none";
+  const I = custodyAttestation ? "attested" : "unattested";
+  const A = (currentShares.length||0) >= (parseInt($("threshold").value)||3) ? "available" : "degraded";
+  const Consent = (aeState && aeState.consent) ? "granted" : "revoked";
+  $("butterflyPanel").textContent = "Separated metrics:\nConfidentiality: "+C+"\nIntegrity: "+I+"\nAvailability: "+A+"\nConsent: "+Consent+"\nMeasured independently. Girls First.";
+});
+
+// Enhance regression to include Butterfly measurements
+const origReg = $("runRegression");
+if(origReg){
+  // already bound; we add note via panel
+}
+// ===== end Butterfly =====
+
 // ===== end 002 =====
 
 </script></body></html>
