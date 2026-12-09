@@ -5,12 +5,14 @@ import {analyze,checkpoint,sha256,searchReport} from './librarian.mjs';
 import {wikiAtoms,globalPulse} from './wiki-atom.mjs';
 export const parent='ebcea750514912c0858b1c2f49177ddf14f84b5c';
 export const corpusPaths=['docs/PURPOSE.md','receipts/alms/ALMS_BASELINE_RECEIPT_V0_1.json','alms/ALMS_REPLAY_MEMORY_9_ROUTE_V0_1.md','docs/alms_fetch_spec_v1.md','alms/librarian/tests/librarian.test.mjs'];
-export function ingest(root,manifest){
-  if(!Array.isArray(manifest)||manifest.length>corpusPaths.length) throw Error('Invalid bounded manifest');
+export const researchPaths=[...corpusPaths,'docs/alms_receipt_index_v1.md','docs/base_mcp/plugins/joy_alms_plugin_v0_1.md','docs/protocols/manic/ALMS_REFERENCE_MAPPING_V1.md'];
+export function ingest(root,manifest,{research=false}={}){
+  const allowedPaths=research?researchPaths:corpusPaths;
+  if(!Array.isArray(manifest)||manifest.length>allowedPaths.length) throw Error('Invalid bounded manifest');
   const rows=[];
   for(const m of manifest){
     if(m.access_scope!=='public'||m.consent_status!=='not_applicable') continue;
-    if(!corpusPaths.includes(m.path)||m.source_revision!==parent) throw Error('Outside pinned corpus');
+    if(!allowedPaths.includes(m.path)||m.source_revision!==parent) throw Error('Outside pinned corpus');
     const file=path.join(root,m.path);
     if(fs.realpathSync(file)!==path.resolve(file)) throw Error('Symlink denied');
     const bytes=fs.readFileSync(file);
