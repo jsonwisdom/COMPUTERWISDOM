@@ -80,6 +80,30 @@ try{
   check('mock-aborted',await page.evaluate(()=>window.mockRec.aborted===true));
   check('mic-revoked',!(await page.locator('#mic-consent').isChecked()));
   check('no-new-browser-errors',result.errors.length===0);
+  await page.locator('#restart').click();
+  await page.locator('#lesson').selectOption('0');
+  await page.locator('#lesson-seed').fill('42');
+  await page.locator('#lesson-new').click();
+  const original=await page.locator('#lesson-question').innerText();
+  for(const locale of ['es','hi','ar']){
+    await page.locator('#language').selectOption(locale);
+    check('localized-'+locale,(await page.locator('#lesson-question').innerText())!==original);
+    check('language-'+locale,await page.locator('html').getAttribute('lang')===locale);
+  }
+  await page.locator('#language').selectOption('en');
+  await page.locator('#restart').click();
+  await page.locator('#lesson-new').click();
+  check('seeded-replay',await page.locator('#lesson-question').innerText()===original);
+  await page.locator('#lesson-answer').fill('0');
+  await page.locator('#lesson-check').click();
+  await page.locator('#lesson-check').click();
+  check('first-attempt-not-inflated',(await page.locator('#lesson-score').innerText()).includes('0/1'));
+  await page.locator('#counterexample').fill('Private challenge');
+  await page.locator('#challenge-save').click();
+  check('private-challenge-hold',(await page.locator('#challenge-status').innerText()).includes('HOLD'));
+  await page.locator('#restart').click();
+  check('private-challenge-cleared',await page.locator('#counterexample').inputValue()==='');
+  check('no-new-errors-007',result.errors.length===0);
   result.passed=true;
 }catch(e){result.errors.push(e.stack||String(e));process.exitCode=1}
 finally{
