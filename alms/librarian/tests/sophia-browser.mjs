@@ -115,6 +115,9 @@ try{
   await page.locator('#restart').click();
   await page.locator('#world').selectOption('2');
   await page.locator('#game-start').click();
+  check('game-observe',(await page.locator('#game-state').innerText()).includes('OBSERVE'));
+  await page.locator('#game-observe').focus();
+  await page.keyboard.press('Enter');
   check('game-challenge',(await page.locator('#game-state').innerText()).includes('CHALLENGE'));
   await page.locator('#game-decide').click();
   check('no-premature-completion',(await page.locator('#game-progress').innerText()).includes('0/5'));
@@ -126,11 +129,20 @@ try{
   await page.locator('#lesson-check').click();
   check('game-decide',(await page.locator('#game-state').innerText()).includes('DECIDE'));
   await page.locator('#game-decide').click();
+  check('reflection-required',(await page.locator('#game-progress').innerText()).includes('0/5'));
+  await page.locator('#reflection').fill('The last index is length minus one.');
+  await page.locator('#game-decide').click();
   check('assisted-completion',(await page.locator('#game-progress').innerText()).includes('1/5 · Independent: 0'));
   await page.locator('#game-decide').click();
   check('no-duplicate-completion',(await page.locator('#game-progress').innerText()).includes('1/5'));
   await page.locator('#restart').click();
   check('game-reset',(await page.locator('#game-progress').innerText()).includes('0/5'));
+  await page.locator('#map-worlds button[data-world="0"]').click();
+  check('map-navigation',await page.locator('#world').inputValue()==='0');
+  for(let i=0;i<7;i++){await page.locator('#companions button[data-gray="'+i+'"]').click();check('companion-'+i,(await page.locator('#companion-help').innerText()).length>10)}
+  check('companion-assistance-sticky',(await page.locator('#game-state').innerText()).includes('Assisted'));
+  await page.locator('#restart').click();
+  check('reflection-cleared',await page.locator('#reflection').inputValue()==='');
   result.passed=true;
 }catch(e){result.errors.push(e.stack||String(e));process.exitCode=1}
 finally{
