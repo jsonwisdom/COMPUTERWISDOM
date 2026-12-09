@@ -58,3 +58,19 @@ An adversary who can edit local files can rewrite history. Do not store secrets,
 
 ## Acceptance
 Run the tests, then inspect local pulse and checkpoint files. Compare the fixture flags and run your own manually supplied golden vectors. Human review controls any disposition changes.
+
+## Jason's Applied Wisdom — Global Pulse 003 / Sophia Fold
+
+Reuse, not replacement: ALMS Librarian remains the single deterministic analyzer and checkpoint engine. Sophia derives read-only WIKI ATOM projections and JOYSPACE renders metadata without source bodies. The LeeLoo MULTI-PASS interaction pattern is reused from draft PR #791, without copying its spacecraft simulation.
+
+The conceptual WIKI ATOM is A_i(t)=(K_i,P_i,U_i,C_i,R_i): K=hash pointer and byte count; P=source URL, revision and integrity label; U=HOLD/UNKNOWN/review requirement; C=access and explicit local demonstration authorization; R=links only to other visible public records. Jurisdiction and population scope remain distinct.
+
+The mathematical global pulse G(t+1)=G(t) ∪ ⋃ ΔA_i*(t) is a design constraint, not an implemented publication channel. Even a claimed SHA-256 match is untrusted. globalPulse() always declares transmitted=false, published=false, independently_verified=false, authority=false. An exact opt-in may create a local candidate but cannot establish global verification.
+
+JOYSPACE offers OBSERVE → FOLD → CHALLENGE → CHOOSE → RADIATE as a five-step local-only demonstration. English, Spanish, Hindi and Arabic (RTL); visible provenance and HOLD; keyboard controls; no telemetry, browser storage or network transmission. Consent defaults off and resets. Source links are restricted to GitHub repository blob URLs.
+
+CI performs Node regression tests, executes the five-document pinned corpus pulse, uploads checkpoint and Golden Fleece receipts, then uses the existing LeeLoo Chromium testing approach to exercise the generated interface and preserve browser evidence.
+
+To use on a local Node.js 22+ checkout: generate an input manifest with the five public corpusPaths from sophia.mjs, original parent SHA ebcea750514912c0858b1c2f49177ddf14f84b5c, access_scope=public, consent_status=not_applicable, and expected per-file hashes. Use a detached worktree at that parent, then run: node alms/librarian/sophia.mjs --pulse /path/to/worktree ./sophia-output ./manifest.json. Open sophia-output/joyspace.html locally.
+
+Hashes derived from the same Git checkout are reproducibility checks, not independent provenance. Query-loop timing is a technical microbenchmark, not a verified human-benefit outcome. No merge, privileged deployment or global publication.
