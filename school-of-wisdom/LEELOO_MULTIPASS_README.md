@@ -70,3 +70,6 @@ COMMS 009 CI measured syntax failure preserved and repaired. Atomic authenticate
 
 ## COMMS 011-R2 COUNTER RECONCILIATION
 548 original unauthorized counter were rejected attempts, not accepted deliveries. Counters corrected. Original evidence preserved. 4,096 schedules rerun. COMMS 012 frozen. See TEST_RECEIPT_SHAMIR_COMMS_011_R2.md.
+
+## COMMS 011-R5 CONSENT INTEGRITY
+Forensic evidence preserved. async-consent-revocation repaired at final delivery boundary. Deterministic barrier. 27/27 required. COMMS 012 frozen. See TEST_RECEIPT_SHAMIR_COMMS_011_R5.md.

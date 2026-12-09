@@ -65,6 +65,10 @@ try{
     const c010=await page.evaluate(()=>window.SHAMIR_COMMS_TEST.runAtomicIntegrity());
     results.compatibility.c010={passed:c010.passed,failed:c010.failed};
   }catch(e){results.compatibility.c010={error:String(e)};}
+  const totalPassed = (results.compatibility.c007?.passed||0)+(results.compatibility.c008?.passed||0)+(results.compatibility.c009?.passed||0)+(results.compatibility.c010?.passed||0);
+  const totalFailed = (results.compatibility.c007?.failed||0)+(results.compatibility.c008?.failed||0)+(results.compatibility.c009?.failed||0)+(results.compatibility.c010?.failed||0);
+  results.compatibility.total = {passed:totalPassed, failed:totalFailed};
+  check("compatibility-27-of-27", totalPassed===27 && totalFailed===0, "require 27/27");
   // Stress with timeout
   const remaining = RUNTIME_LIMIT_MS - (Date.now() - t0);
   const stressPromise = page.evaluate(()=>window.SHAMIR_COMMS_TEST.runStress4096(4096));

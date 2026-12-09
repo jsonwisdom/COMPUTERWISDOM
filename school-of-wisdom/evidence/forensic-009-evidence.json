@@ -1,0 +1,50 @@
+{
+  "suite": "COMMS 011-R4 FORENSIC REPLAY",
+  "head": "453dba8a96719e2e2caed3a8c4cf84b5190497d2",
+  "sourceHash": "820eba73cc6f0cad12882604d9ec70aea44bd4e18b64a8c17ecd9934931fde41",
+  "cases": [
+    {
+      "name": "concurrent-replay-race",
+      "pass": true,
+      "rejected": 2,
+      "succeeded": 1,
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "note": "race measured; not hard-coded"
+    },
+    {
+      "name": "async-consent-revocation",
+      "pass": false,
+      "outcome": "completed",
+      "delayMs": 1,
+      "note": "async revocation race measured"
+    },
+    {
+      "name": "atomic-state-transition",
+      "pass": true,
+      "note": "atomic seen-set transition"
+    },
+    {
+      "name": "persistent-storage-rollback",
+      "pass": true,
+      "note": "synthetic storage rollback"
+    },
+    {
+      "name": "epoch-isolation",
+      "pass": true,
+      "note": "epoch isolation"
+    },
+    {
+      "name": "duplicate-share-rejection",
+      "pass": true,
+      "note": "duplicate share rejected by index"
+    }
+  ],
+  "errors": [],
+  "passed": 5,
+  "failed": 1,
+  "durationMs": 2.1
+}

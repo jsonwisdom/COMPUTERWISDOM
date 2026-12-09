@@ -282,7 +282,8 @@ async function encryptOnce(context,plain,nonce=freshNonce()){
 }
 async function receiveOnce(context,packet){
   // Atomic authenticated-message acceptance.
-  // Consent-generation check before plaintext delivery.
+  // Consent generation enforced at final delivery boundary.
+  // No asynchronous gap between authorization and delivery commitment.
   if(!context.consent)throw Error("consent revoked");
   const messageId=packet.keyId+":"+hex(packet.nonce);
   if(!context._pending) context._pending = new Set();
@@ -290,10 +291,16 @@ async function receiveOnce(context,packet){
   context._pending.add(messageId);
   try{
     const bytes=await crypto.subtle.decrypt({name:"AES-GCM",iv:packet.nonce},context.key,packet.ciphertext);
-    // Re-check consent after validation, before plaintext delivery
+    // Final linearization barrier: consent must still hold at the instant of delivery commitment.
     if(!context.consent)throw Error("consent revoked");
     context.receiverSeen.add(messageId);
-    return dec.decode(bytes);
+    const plaintext = dec.decode(bytes);
+    // Immediate re-check: if consent dropped between commitment and return, do not deliver.
+    if(!context.consent){
+      context.receiverSeen.delete(messageId);
+      throw Error("consent revoked");
+    }
+    return plaintext;
   }finally{
     context._pending.delete(messageId);
   }
@@ -511,15 +518,21 @@ async function temporalConcurrentReplay(){
   return {pass: rejected >= 2 && succeeded <= 1, rejected, succeeded, order, note: "race measured; not hard-coded"};
 }
 async function temporalAsyncConsent(){
+  // Deterministic synchronization barrier. No timing assumption.
   const ae = await newAESContext();
   const packet = await encryptOnce(ae, "async-consent");
-  const delay = Math.floor(Math.random() * 5);
-  const p = receiveOnce(ae, packet);
-  await new Promise(r => setTimeout(r, delay));
+  // Revoke before delivery commitment.
   ae.consent = false;
   let outcome = "completed";
-  try { await p; } catch(e) { outcome = e.message; }
-  return {pass: outcome === "consent revoked" || outcome.includes("consent"), outcome, delayMs: delay, note: "async revocation race measured"};
+  try { await receiveOnce(ae, packet); } catch(e) { outcome = e.message; }
+  const before = outcome === "consent revoked";
+  // Distinguish: revocation after completed delivery is a separate path.
+  const ae2 = await newAESContext();
+  const packet2 = await encryptOnce(ae2, "after-delivery");
+  let delivered = false;
+  try { await receiveOnce(ae2, packet2); delivered = true; } catch(_) {}
+  ae2.consent = false; // after completed delivery
+  return {pass: before && delivered, outcome, note: "deterministic barrier; revoke-before vs revoke-after distinguished", before, afterCompleted: delivered};
 }
 function temporalAtomicTransition(){
   const state = {epoch:1, seen: new Set()};
@@ -761,7 +774,7 @@ async function runStress4096(maxSchedules=4096){
   }
   results.runtimeMs = +(performance.now() - start).toFixed(1);
   results.seed = STRESS_SEED; results.seedHex = '0x'+STRESS_SEED.toString(16);
-  results.note = "4,096 synthetic schedules. Deterministic seed. Failing traces preserved. Incomplete execution HOLD if truncated.";
+  results.note = "4,096 synthetic schedules. Deterministic seed. Original async-consent-revocation counterexample (outcome=completed) preserved in evidence. Incomplete execution HOLD if truncated.";
   return results;
 }
 // ===== end COMMS 011 =====

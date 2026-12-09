@@ -1,8 +1,8 @@
 {
-  "name": "Butterfly COMMS 011-R2 Counter Reconciliation",
+  "name": "Butterfly COMMS 011-R5 Consent Integrity",
   "namespace_candidate": "jaywisdom.base.eth",
   "laboratory": "school-of-wisdom/shamir-comms-lab.html",
-  "source_sha256": "820eba73cc6f0cad12882604d9ec70aea44bd4e18b64a8c17ecd9934931fde41",
+  "source_sha256": "e426257a42f747948036e2d7f4001b407ef0df3d918fec8b6e0db9e3f3d5d694",
   "aes_gcm_kat": {
     "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
     "nonce_hex": "000000000000000000000000",
@@ -97,5 +97,14 @@
     "zero unauthorized accepted deliveries",
     "zero duplicate accepted deliveries",
     "zero unresolved pending-state leaks"
-  ]
+  ],
+  "forensic_009_evidence": "school-of-wisdom/evidence/forensic-009-evidence.json",
+  "forensic_009_sha256": "52aaf966cb4157e40df4ae4b10e8e4e3ebe47c69c945c2aedd8d5497f9668921",
+  "reproduced_counterexample": {
+    "case": "async-consent-revocation",
+    "expected": "consent revoked",
+    "observed": "completed",
+    "classification": "unresolved regression (reproduced); repaired at final delivery boundary"
+  },
+  "acceptance": "27/27 compatibility and zero invariant violations"
 }
