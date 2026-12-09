@@ -29,6 +29,7 @@ function normalize(r) {
   const actual = sha256(Buffer.from(r.content, 'utf8'));
   return {
     id:r.id, source:r.source, revision:r.revision, title:r.title || r.id,
+    source_type:r.source_type || 'unspecified', captured_at:r.captured_at || null,
     sha256:actual, claimed_sha256:r.claimed_sha256 || null,
     integrity:!r.claimed_sha256 ? 'UNANCHORED' : actual === r.claimed_sha256 ? 'MATCH_UNTRUSTED_REFERENCE' : 'MISMATCH',
     claim_id:r.claim_id || null, scope:r.scope || 'unspecified',
@@ -45,6 +46,7 @@ function flag(kind,a,b,detail) {
 }
 export function analyze(input, vectors={}) {
   if (!Array.isArray(input)) throw Error('Corpus must be array');
+  if (input.length > 2048) throw Error('Corpus exceeds bounded 2048-artifact limit');
   const indexed = input.map(normalize).sort((a,b)=>a.id.localeCompare(b.id)||a.sha256.localeCompare(b.sha256));
   const ids=new Set();
   for (const r of indexed) { if (ids.has(r.id)) throw Error('Duplicate artifact id: '+r.id); ids.add(r.id); }
@@ -93,6 +95,11 @@ export function checkpoint(out,report) {
     const x=history[i];
     if (x.sequence!==i+1 || x.previous!==prev || x.hash!==sha256(canonical({sequence:x.sequence,previous:x.previous,report_sha256:x.report_sha256})))
       throw Error('Checkpoint continuity failure');
+    const saved=path.join(out,'pulse-'+String(x.sequence).padStart(4,'0')+'.json');
+    if (!fs.existsSync(saved)) throw Error('Missing previous pulse');
+    const {report_sha256,...body}=JSON.parse(fs.readFileSync(saved,'utf8'));
+    if(report_sha256!==x.report_sha256 || sha256(canonical(body))!==x.report_sha256)
+      throw Error('Previous pulse content mismatch');
     prev=x.hash;
   }
   const sequence=history.length+1;
