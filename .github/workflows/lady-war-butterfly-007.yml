@@ -1,0 +1,45 @@
+name: LADY WAR Butterfly COMMS 007
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'school-of-wisdom/shamir-comms-lab.html'
+      - 'school-of-wisdom/butterfly-rc-manifest.json'
+      - 'school-of-wisdom/tests/butterfly-007-browser.mjs'
+      - '.github/workflows/lady-war-butterfly-007.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  butterfly-browser-adversarial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout candidate branch
+        uses: actions/checkout@v4
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser test dependency
+        run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+      - name: Install Chromium for headless local tests
+        run: npx playwright install --with-deps chromium
+      - name: Run independent nine-case tests in Chromium
+        shell: bash
+        run: |
+          set -o pipefail
+          node school-of-wisdom/tests/butterfly-007-browser.mjs | tee butterfly-007-browser.log
+      - name: Preserve actual evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: butterfly-007-browser-evidence
+          path: |
+            butterfly-007-browser-report.json
+            butterfly-007-browser.log
+          if-no-files-found: warn
+          retention-days: 7
