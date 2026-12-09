@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {sha256,canonical,analyze,checkpoint,run} from '../librarian.mjs';
+import {sha256,canonical,analyze,checkpoint,run,searchReport,searchLocal} from '../librarian.mjs';
 
 const a=(id,rest={})=>({id,source:'synthetic/review.json',revision:'r1',content:'sample '+id,claim_id:'X',scope:'state-A',valid_from:'2026-01-01',valid_to:'2026-12-31',disposition:'PASS',...rest});
 test('SHA256 known answer independent standard',()=>assert.equal(sha256('abc'),'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'));
@@ -60,4 +60,22 @@ test('CLI-compatible fixture emits actual local report',()=>{
     assert(fs.existsSync(result.reportfile));assert(fs.existsSync(result.checkpoint));
     assert.equal(JSON.parse(fs.readFileSync(result.reportfile)).stats.documents,1);
   } finally {fs.rmSync(dir,{recursive:true,force:true});}
+});
+
+test('query retrieves exact provenance pointer without implying authority',()=>{
+  const r=analyze([a('A',{source:'synthetic/court-one',title:'January ledger'}),a('B',{source:'synthetic/court-two',title:'February ledger'})]);
+  const matches=searchReport(r,'January');
+  assert.equal(matches.length,1);
+  assert.equal(matches[0].source,'synthetic/court-one');
+  assert.equal(matches[0].integrity,'UNANCHORED');
+});
+test('query rejects tampered previous report and accepts intact persisted index',()=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'alms-search-'));
+  try{
+    const report=analyze([a('A',{title:'Constitutional record'})]);
+    const cp=checkpoint(dir,report);
+    assert.equal(searchLocal(dir,'Constitutional').length,1);
+    fs.writeFileSync(cp.reportfile,fs.readFileSync(cp.reportfile,'utf8').replace('Constitutional','Manipulated'));
+    assert.throws(()=>searchLocal(dir,'Constitutional'),/content mismatch/);
+  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
