@@ -1,0 +1,61 @@
+// Reuses the PR #791 independent Chromium pattern. Runs on the generated local Sophia HTML.
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+import {chromium} from 'playwright';
+const input=process.argv[2]||'/tmp/sophia-evidence/sophia/joyspace.html';
+const result={suite:'Sophia Global Pulse 003 LeeLoo MULTI-PASS independent browser',
+  source:input,checks:[],errors:[],externalRequests:[],passed:false,authority:false};
+const check=(name,ok)=>{result.checks.push({name,pass:!!ok});assert.ok(ok,name)};
+let browser;
+try{
+  check('artifact-exists',fs.existsSync(input));
+  const html=fs.readFileSync(input,'utf8');
+  check('no-inline-source-body',!html.includes('This is ALMS source body secret')); // sentinel is not an input
+  browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+  const page=await browser.newPage();
+  page.on('pageerror',e=>result.errors.push(e.message));
+  page.on('console',m=>{if(m.type()==='error')result.errors.push(m.text())});
+  page.on('request',r=>{if(!r.url().startsWith('file:'))result.externalRequests.push(r.url())});
+  await page.goto(pathToFileURL(path.resolve(input)).href);
+  check('five-public-corpus-pointers',await page.locator('#evidence article').count()===5);
+  check('authority-explicit-false',(await page.locator('header').innerText()).includes('AUTHORITY=false'));
+  check('starts-observe',(await page.locator('#stage').innerText())==='OBSERVE');
+  check('five-stage-progress',(await page.locator('#counter').innerText())==='1 / 5');
+  check('five-public-pointers-with-provenance',(await page.locator('#evidence a').count())===5);
+  await page.locator('#query').fill('docs/PURPOSE.md');
+  check('search-exact-pointer',await page.locator('#evidence article').count()===1);
+  await page.locator('#query').fill('');
+  await page.locator('#language').selectOption('es');
+  check('spanish-global-view',(await page.locator('#stage').innerText())==='OBSERVAR');
+  await page.locator('#language').selectOption('hi');
+  check('hindi-global-view',(await page.locator('#stage').innerText())==='अवलोकन');
+  await page.locator('#language').selectOption('ar');
+  check('arabic-rtl',await page.locator('html').getAttribute('dir')==='rtl');
+  await page.locator('#language').selectOption('en');
+  await page.locator('#next').focus();
+  await page.keyboard.press('Enter');
+  check('keyboard-navigation-reaches-fold',(await page.locator('#stage').innerText())==='FOLD');
+  await page.locator('#next').click();
+  check('challenge-pass',(await page.locator('#stage').innerText())==='CHALLENGE');
+  await page.locator('#next').click();
+  check('choose-pass',(await page.locator('#stage').innerText())==='CHOOSE');
+  check('consent-opt-in-not-prechecked',!(await page.locator('#consent').isChecked()));
+  await page.locator('#next').click();
+  check('no-consent-no-transmission',(await page.locator('#outcome').innerText()).includes('Knowledge retained privately'));
+  await page.locator('#previous').click();
+  await page.locator('#consent').check();
+  await page.locator('#next').click();
+  check('consent-remains-local',(await page.locator('#outcome').innerText()).includes('No information transmitted'));
+  await page.locator('#restart').click();
+  check('restart-revokes-local-selection',!(await page.locator('#consent').isChecked()));
+  check('no-browser-errors',result.errors.length===0);
+  check('no-external-requests',result.externalRequests.length===0);
+  result.passed=true;
+}catch(e){result.errors.push(e.stack||String(e));process.exitCode=1}
+finally{
+ if(browser)await browser.close();
+ fs.writeFileSync('sophia-browser-report.json',JSON.stringify(result,null,2)+'\n');
+ console.log(JSON.stringify({passed:result.passed,checks:result.checks.length,errors:result.errors,externalRequests:result.externalRequests},null,2));
+}
