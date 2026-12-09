@@ -102,3 +102,11 @@ test('015 common-mode, contradictory observers and expected scoring',()=>{
  assert.deepEqual(z,informationExperiment(.8,false,[0,1,2,3,4,5,6],options));
  assert.ok(z.brier<=.25);assert.throws(()=>informationExperiment(.8,false,[0,1,2,3,4,5,6],{common:.6}));
 });
+
+import {evaluateObserver} from '../observer-evaluation.mjs';
+test('016 held-out replay and recovered oscillator convergence',()=>{
+ const a=evaluateObserver(),b=evaluateObserver();assert.deepEqual(a,b);assert.notEqual(a.trainHash,a.holdoutHash);
+ const {receipt,...payload}=a;assert.equal(receipt,sha256(canonical(payload)));
+ for(const v of Object.values(a.scores)){assert.ok(Number.isFinite(v.logLoss));assert.ok(v.brier>=0&&v.brier<=1);assert.equal(v.calibration.reduce((s,b)=>s+b.n,0),1024)}
+ for(const p of a.physics)assert.ok(p.steps[2].error<p.steps[0].error);
+});
