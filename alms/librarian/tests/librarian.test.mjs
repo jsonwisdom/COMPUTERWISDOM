@@ -91,3 +91,14 @@ test('014 exact information, redundancy, replay and fair allocation',()=>{
  near(informationExperiment(.5).mutualInformation,0);near(informationExperiment(1).mutualInformation,1);
  assert.throws(()=>informationExperiment(NaN));assert.throws(()=>informationExperiment(.8,false,[0,0,1,2,3,4,5]));
 });
+
+test('015 common-mode, contradictory observers and expected scoring',()=>{
+ const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-12);
+ const base=informationExperiment(.8),common=informationExperiment(.8,false,[0,1,2,3,4,5,6],{common:.5});
+ near(base.mutualInformation,.8601476400970105);near(common.mutualInformation,0);near(common.brier,.25);near(common.logLoss,1);
+ const options={common:.15,reliability:[.8,.7,.9,.6,.8,.8,.2],costs:[1,2,3,4,5,6,7]};
+ const z=informationExperiment(.8,false,[0,1,2,3,4,5,6],options);
+ near(z.mass,1);near(z.logLoss,z.conditionalEntropy);near(z.fair.reduce((s,v)=>s+v.bits,0),z.mutualInformation);near(z.acquisitionCost,28);
+ assert.deepEqual(z,informationExperiment(.8,false,[0,1,2,3,4,5,6],options));
+ assert.ok(z.brier<=.25);assert.throws(()=>informationExperiment(.8,false,[0,1,2,3,4,5,6],{common:.6}));
+});
