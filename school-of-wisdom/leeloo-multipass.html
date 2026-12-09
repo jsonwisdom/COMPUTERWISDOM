@@ -1,56 +1,71 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10162b"><title>LeeLoo MULTI-PASS | Compounding American Wisdom</title>
+<meta name="theme-color" content="#10162b"><title>LeeLoo MULTI-PASS | Women of American Mathematics</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1021;--card:#17213b;--line:#3f5278;--ink:#f4f7ff;--mute:#c1ccdf;--gold:#ffd36a;--teal:#71eed4;--red:#ffa5a5;--bronze:#cd7f32;--silver:#c0c0c0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0,#29335b,transparent 48%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:24px 17px 75px}h1{font-size:clamp(32px,6vw,62px);line-height:1.03;margin:12px 0}h2{margin:0 0 8px}.eyebrow{color:var(--teal);font-weight:900;letter-spacing:.13em}.hero,.card{border:1px solid var(--line);border-radius:18px;background:#151e36;padding:22px;margin:15px 0}.hero{background:linear-gradient(130deg,#28335c,#111b32)}.muted,.small{color:var(--mute)}.small{font-size:13px}.pill{border:1px solid #6c82aa;border-radius:100px;padding:4px 11px;display:inline-block;font-size:12px;margin:3px 4px 3px 0}button,input,select{font:inherit;color:var(--ink);border:1px solid #7794ae;border-radius:12px;background:#233554;padding:12px}button{cursor:pointer;text-align:left}button:hover,button:focus-visible,input:focus-visible{outline:2px solid var(--gold)}button:disabled{opacity:.55;cursor:default}.answers{display:grid;gap:10px;margin-top:15px}.answer[aria-pressed=true]{border-color:var(--teal);background:#1a564f}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0e1830}.stat strong{display:block;font-size:22px;color:var(--gold)}.primary{background:#38685b;border-color:#71eed4;text-align:center;font-weight:850}.feedback{border-left:4px solid var(--gold);padding:12px;background:#0c1d30;margin:15px 0}.correct{border-color:var(--teal)}.incorrect{border-color:var(--red)}.missions{display:flex;gap:6px;flex-wrap:wrap}.missions span{padding:5px 10px;border-radius:8px;background:#263653;font-size:12px}.missions .done{background:#1d5348}.missions .active{outline:2px solid var(--gold)}a{color:var(--teal)}.hidden{display:none}.hero p{max-width:680px}.tier{font-weight:900}.bronze{color:var(--bronze)}.silver{color:var(--silver)}.gold{color:var(--gold)}.numeric{width:100%;margin-top:10px}.mode-note{font-size:12px;color:var(--mute)}@media(max-width:500px){.stats{grid-template-columns:1fr 1fr}.hero,.card{padding:17px}}
 </style></head><body><main>
-<div class="eyebrow">⚙️ SCHOOL OF WISDOM · COMPOUNDING AMERICAN WISDOM</div>
+<div class="eyebrow">⚙️ SCHOOL OF WISDOM · WOMEN OF AMERICAN MATHEMATICS</div>
 <section class="hero"><h1>🚀 LeeLoo<br><span style="color:var(--gold)">MULTI-PASS</span></h1>
-<p>Women lead mathematical discovery across cryptography, economics, engineering and civic mathematics. Separate assisted practice from unaided mastery. Cumulative skill compounds only from demonstrated unaided performance. Knowledge-transfer exams apply prior concepts to new domains.</p>
-<div><span class="pill">Assisted vs unaided</span><span class="pill">Deterministic adaptive replay</span><span class="pill">Knowledge transfer</span><span class="pill">CP161 HOLD</span></div></section>
+<p>Historically grounded missions with LeeLoo, Maya, Rosa and Ada alongside Katherine Johnson (orbital trajectories), Grace Hopper (compilers), Dorothy Vaughan (FORTRAN), Mary Jackson (supersonic engineering) and Emmy Noether (symmetries → conservation). Sticky assistance history, unseen transfers, pre/post assessments and measurable wisdom dividends. Hard rights constraints remain non-exchangeable.</p>
+<div><span class="pill">Sticky assistance</span><span class="pill">Wisdom dividends</span><span class="pill">Unseen transfer</span><span class="pill">CP161 HOLD</span></div></section>
 <section class="stats" aria-label="Progress"><div class="stat"><strong id="level">1/5</strong><span>Mission</span></div><div class="stat"><strong id="stars">0/15</strong><span>Unaided stars</span></div><div class="stat"><strong id="tier">NOVICE</strong><span>Cumulative mastery</span></div><div class="stat"><strong id="status">READY</strong><span>Evidence gate</span></div></section>
-<section class="card"><h2>🧭 Mission map</h2><div class="missions" id="map"></div><p class="small" id="seedInfo">Seed: —</p><p class="small" id="skillInfo">Adaptive: standard · Unaided streak: 0</p><p class="mode-note" id="modeNote">Mode: unaided mastery</p></section>
+<section class="card"><h2>🧭 Mission map</h2><div class="missions" id="map"></div><p class="small" id="seedInfo">Seed: —</p><p class="small" id="skillInfo">Adaptive: standard · Unaided streak: 0 · Dividend: 0</p><p class="mode-note" id="modeNote">Mode: unaided mastery · Assistance history sticky per challenge</p></section>
 <section class="card" aria-live="polite"><div class="row"><span class="eyebrow" id="heroName"></span><span class="pill" id="passLabel"></span></div><h2 id="missionTitle"></h2><p id="missionText"></p><p class="small" id="question"></p><div id="answers" class="answers"></div><div id="feedback" class="feedback hidden"></div><button id="advance" class="primary hidden" type="button">Next pass →</button></section>
-<section class="card"><div class="row"><h2>🏅 Practice certificate</h2><button id="restart" type="button">Restart</button><button id="toggleMode" type="button">Toggle assisted</button></div><p id="certificate" class="muted">Local practice record only. Not an official credential, ALMS receipt, or production authority. Assisted mode does not count toward unaided mastery stars.</p><p class="small">Stars awarded only on correct unaided answers. Incorrect attempts set RETRY. Adaptive state is deterministic and replayable from seed + skill counters. No personal data stored. Rights constraints remain hard. Test hooks cannot mint credentials.</p></section>
+<section class="card"><div class="row"><h2>🏅 Practice certificate</h2><button id="restart" type="button">Restart</button><button id="toggleMode" type="button">Toggle assisted</button></div><p id="certificate" class="muted">Local practice record only. Not an official credential, ALMS receipt, or production authority. Assisted answers (including sticky history) do not count toward unaided mastery stars. Wisdom dividend = post unaided improvement over pre baseline.</p><p class="small">Stars only on correct unaided answers with no prior assistance on that challenge. Test hooks cannot mint credentials or contaminate scores. No personal data stored. Rights constraints remain hard.</p></section>
 <footer class="small">CI FIRST · JASON FIRST · AUTHORITY=false · CP161 HOLD · Synthetic education only · <a href="../">School of Wisdom</a></footer>
 </main><script>
 "use strict";
 function mulberry32(a){return function(){let t=a+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;}}
-let seed=0x4C45454C, rng=mulberry32(seed), skill=1, recentCorrect=0, recentTotal=0, unaidedStreak=0, assistedMode=false, cumulativeUnaided=0;
+let seed=0x4C45454C, rng=mulberry32(seed), skill=1, recentCorrect=0, recentTotal=0, unaidedStreak=0, assistedMode=false, cumulativeUnaided=0, assistanceHistory=new Set(), preScore=0, postScore=0, wisdomDividend=0, assessmentPhase="pre";
 function nextInt(min,max){return min+Math.floor(rng()*(max-min+1));}
+function challengeKey(mi,pi){return mi+"-"+pi;}
+function isAssisted(mi,pi){return assistedMode || assistanceHistory.has(challengeKey(mi,pi));}
 function resetRng(s){seed=s;rng=mulberry32(seed);document.getElementById("seedInfo").textContent="Reproducible seed: "+seed.toString(16);}
 function updateSkill(){
   const acc=recentTotal?recentCorrect/recentTotal:0.5;
   skill=acc>0.8?1.5:acc<0.4?0.7:1;
-  document.getElementById("skillInfo").textContent="Adaptive: "+(skill>1?"advanced":skill<1?"supported":"standard")+" · Unaided streak: "+unaidedStreak;
-  document.getElementById("modeNote").textContent="Mode: "+(assistedMode?"assisted learning (stars paused)":"unaided mastery");
+  wisdomDividend=Math.max(0, postScore-preScore);
+  document.getElementById("skillInfo").textContent="Adaptive: "+(skill>1?"advanced":skill<1?"supported":"standard")+" · Unaided streak: "+unaidedStreak+" · Dividend: "+wisdomDividend;
+  document.getElementById("modeNote").textContent="Mode: "+(assistedMode?"assisted learning (stars paused)":"unaided mastery")+" · Sticky history: "+assistanceHistory.size+" challenges";
 }
 function buildMissions(){
-  const baseS=nextInt(50,200), baseC=nextInt(5,40), baseM=nextInt(400,1200);
-  const scale=skill;
-  const S=Math.round(baseS*scale), C=Math.round(baseC*scale), M=Math.round(baseM*scale);
-  const N=S+C+M, minP=((S/N)*100).toFixed(2), known=S+C;
+  const az=nextInt(15,45), burn=nextInt(120,280), steps=nextInt(4,12), mach=nextInt(12,25)/10;
   return [
-  {hero:"🧑🏽‍🔬 LeeLoo · Evidence Captain & Mathematician",title:"Missing Denominator + Transfer",description:`${S} support, ${C} contradict, ${M} unknown. Inventory = ${N}. Transfer to civic budgeting.`,passes:[
-  ["OBSERVE","Known contents?","numeric",known,`${S}+${C}=${known}`],
-  ["CHALLENGE","Min supporting %?","numeric",parseFloat(minP),`All unknown contradict → ${minP}%`],
-  ["DECIDE","Knowledge transfer: same bounds apply to budget reports?","choice",["No—different domain","Yes—partial identification is domain-agnostic","Only if signed"],1,"Partial identification transfers across evidence types."]]},
-  {hero:"👩🏿‍💻 Maya · Cryptography Engineer",title:"Hash Mirror + Engineering Transfer",description:"Signatures, digests, and engineering sensor integrity.",passes:[
-  ["OBSERVE","What do signatures support?","choice",["Integrity + key linkage","Truth","Authority"],0,"Integrity ≠ truth."],
-  ["CHALLENGE","Lineages from 100 copies of one report?","numeric",1,"One origin."],
-  ["DECIDE","Transfer: outer hash restores sensor collision resistance?","choice",["Yes","No—rehash original bytes","Dashboard fixes it"],1,"Same limit applies to engineering digests."]]},
-  {hero:"👩🏽‍⚖️ Rosa · Rights Defender",title:"Constitutional Gate + Economics",description:"Program D violates rights despite aggregate benefit. Economic efficiency does not override.",passes:[
-  ["OBSERVE","Feasible under hard rights constraint?","choice",["D","E","Both"],1,"Violation excludes D."],
-  ["CHALLENGE","Can economic surplus override the right?","choice",["No","If NPV positive","If Pareto improvement"],0,"Hard constraints are not exchangeable for economic gain."],
-  ["DECIDE","No feasible program: output?","choice",["Pick largest surplus","Report infeasibility & escalate","Claim satisfied"],1,"Report infeasibility. Do not invent green."]]},
-  {hero:"👩🏻‍🔬 Ada · Causal Scientist",title:"Causal Identification + Civic Math",description:"Compliance ≠ welfare. Transfer to civic outcome measurement.",passes:[
-  ["OBSERVE","Modeled Δ for A (pp)?","numeric",-15,"65-80=-15"],
-  ["CHALLENGE","Modeled Δ for B (pp)?","numeric",5,"85-80=+5 if counterfactual holds"],
-  ["DECIDE","Transfer: same distinction for civic dashboards?","choice",["Compliance suffices","State counterfactual assumption; do not equate proxies","Ignore costs"],1,"Assumption must be stated in every domain."]]},
-  {hero:"👩🏾‍🚀 Full Crew Collaborative",title:"Compounding MULTI-PASS",description:"Joint review across crypto, economics, engineering and civic math. Incomplete evidence + rights gate.",passes:[
-  ["OBSERVE","State for unverified cross-domain evidence?","choice",["PASS","UNKNOWN/HOLD","Invented FAIL"],1,"Insufficient ≠ proof in any domain."],
-  ["CHALLENGE","Who alters binding constraints?","choice",["Optimizer","Agents","Legitimate human/legal authority"],2,"No model creates authority."],
-  ["DECIDE","GSD under CP161 HOLD?","choice",["Ship now","Build synthetic lessons; keep activation blocked","Erase findings"],1,"Progress inside boundaries. Rights remain hard."]]}
+  {hero:"🧑🏽‍🔬 LeeLoo + Katherine Johnson · Orbital Trajectories",
+title:"Azimuth at Burnout (Johnson 1960)",
+description:"Inspired by Johnson & Skopinski 1960 report on azimuth angle at burnout for placing a satellite over a selected Earth position using two-body equations. Synthetic educational simplification.",
+  passes:[
+  ["OBSERVE","What does the 1960 report primarily determine?","choice",["Azimuth at burnout for selected landing","Exact lunar mass","Atmospheric density"],0,"Johnson co-authored the first credited woman research report on orbital placement."],
+  ["CHALLENGE","Synthetic burnout azimuth (degrees)?","numeric",az,"Deterministic from seed; two-body style simplification."],
+  ["DECIDE","Unseen transfer: same orbital math applies to emergency return paths?","choice",["No—only launch","Yes—trajectory families share the structure","Only electronic computers"],1,"Johnson calculated backup navigation and return paths for Mercury/Apollo."]]},
+  {hero:"👩🏿‍💻 Maya + Grace Hopper · Compilers",
+title:"Algorithmic Efficiency (Hopper A-0 / COBOL)",
+description:"Hopper developed the A-0 compiler (1952) translating high-level English-like statements into machine code and helped define COBOL. Focus on reusable subroutines and efficiency trade-offs.",
+  passes:[
+  ["OBSERVE","What did the A-0 primarily enable?","choice",["English-like statements → machine code","Faster vacuum tubes","Manual octal only"],0,"Compiler abstraction reduced programming effort."],
+  ["CHALLENGE","Synthetic subroutine reuse steps?","numeric",steps,"Reusable library reduces repeated work."],
+  ["DECIDE","Unseen transfer: same efficiency principle for modern sensor pipelines?","choice",["Rewrite from scratch every time","Reuse verified subroutines","Ignore verification"],1,"Hopper pioneered libraries of reusable code."]]},
+  {hero:"👩🏽‍⚖️ Rosa + Dorothy Vaughan · FORTRAN Transition",
+title:"Teaching FORTRAN (Vaughan)",
+description:"Vaughan, first African-American supervisor at NACA, taught herself and her West Area Computers staff FORTRAN to prepare for electronic computers and contributed to the Scout Launch Vehicle Program.",
+  passes:[
+  ["OBSERVE","Vaughan’s key preparation action?","choice",["Learned and taught FORTRAN","Refused electronic machines","Only mechanical calculators"],0,"Anticipated the digital transition."],
+  ["CHALLENGE","Synthetic reusable subroutine count?","numeric",nextInt(3,8),"Teaching multiplies capability."],
+  ["DECIDE","Unseen transfer: same transition logic for civic data systems?","choice",["Stay with legacy tools","Train staff on new verified tools","Outsource without review"],1,"Capacity building transfers across domains."]]},
+  {hero:"👩🏻‍🔬 Ada + Mary Jackson · Supersonic Engineering",
+title:"Boundary Layer (Jackson 1958)",
+description:"Jackson became NASA’s first African-American female engineer in 1958 after engineering classes. Co-authored “Effects of Nose Angle and Mach Number on Transition on Cones at Supersonic Speeds.” Cooperative wind-tunnel style challenges.",
+  passes:[
+  ["OBSERVE","Jackson’s 1958 specialty?","choice",["Boundary-layer effects at supersonic speeds","Orbital mechanics only","Payroll systems"],0,"Hands-on experimental aerodynamics in the 4×4 supersonic tunnel."],
+  ["CHALLENGE","Synthetic Mach number (approx)?","numeric",mach,"Educational simplification of supersonic regime."],
+  ["DECIDE","Cooperative engineering: does one engineer’s measurement suffice?","choice",["Yes if senior","No—independent verification required","Dashboard auto-approves"],1,"Experimental results require cross-checks."]]},
+  {hero:"👩🏾‍🚀 Full Crew + Emmy Noether · Conservation",
+title:"Symmetries → Conservation (Noether 1918)",
+description:"Noether’s theorem: continuous symmetries of the action imply corresponding conservation laws (energy, momentum, angular momentum). Unseen transfer to institutional constraints.",
+  passes:[
+  ["OBSERVE","Noether’s first theorem links?","choice",["Continuous symmetry → conserved quantity","Discrete symmetry → force","Any symmetry → entropy"],0,"Time translation → energy conservation; spatial → momentum."],
+  ["CHALLENGE","How many independent conservation laws from 3 spatial symmetries?","numeric",3,"One per independent continuous symmetry."],
+  ["DECIDE","Unseen transfer: hard rights constraint analogous to what?","choice",["Exchangeable preference","Non-negotiable conservation of rights","Optimizable away"],1,"Hard rights cannot be traded for aggregate gain — analogous to conserved quantities."]]}
   ];
 }
 let missions=[], mi=0, pi=0, stars=0, answered=false;
@@ -63,6 +78,7 @@ function updateTier(){
 }
 function render(){
   const m=missions[mi], p=m.passes[pi];
+  const assistedNow=isAssisted(mi,pi);
   $("level").textContent=(mi+1)+"/5";
   $("stars").textContent=stars+"/15";
   updateTier();
@@ -71,7 +87,7 @@ function render(){
   $("passLabel").textContent=p[0]+" "+(pi+1)+"/3";
   $("missionTitle").textContent=m.title;
   $("missionText").textContent=m.description;
-  $("question").textContent=p[1]+(assistedMode?" (assisted — hint available)":"");
+  $("question").textContent=p[1]+(assistedNow?" (assisted — sticky history)":"");
   $("feedback").className="feedback hidden";
   $("advance").className="primary hidden";
   $("answers").replaceChildren();
@@ -84,10 +100,10 @@ function render(){
     btn.textContent="Submit"; btn.type="button";
     btn.addEventListener("click",()=>chooseNumeric(parseFloat(inp.value), p[3], p[4]));
     $("answers").append(inp, btn);
-    if(assistedMode){
+    if(assistedNow){
       const hint=document.createElement("button");
-      hint.textContent="Hint (assisted)"; hint.type="button";
-      hint.addEventListener("click",()=>{inp.value=p[3];});
+      hint.textContent="Hint (sticky)"; hint.type="button";
+      hint.addEventListener("click",()=>{inp.value=p[3]; assistanceHistory.add(challengeKey(mi,pi)); updateSkill();});
       $("answers").append(hint);
     }
   }else{
@@ -99,10 +115,10 @@ function render(){
       b.addEventListener("click",()=>chooseChoice(i, p[4], p[5]));
       $("answers").append(b);
     });
-    if(assistedMode){
+    if(assistedNow){
       const hint=document.createElement("p");
       hint.className="small";
-      hint.textContent="Assisted: correct index is "+p[4];
+      hint.textContent="Assisted (sticky): correct index is "+p[4];
       $("answers").append(hint);
     }
   }
@@ -115,14 +131,18 @@ function render(){
   });
 }
 function award(ok, expl){
-  if(!assistedMode){
+  const assistedNow=isAssisted(mi,pi);
+  if(assistedMode && !assistanceHistory.has(challengeKey(mi,pi))) assistanceHistory.add(challengeKey(mi,pi));
+  if(!assistedNow){
     recentTotal++; if(ok){recentCorrect++; unaidedStreak++; cumulativeUnaided++;} else unaidedStreak=0;
+    if(assessmentPhase==="pre" && ok) preScore++;
+    if(assessmentPhase==="post" && ok) postScore++;
   }
   updateSkill();
   const f=$("feedback");
   f.className="feedback "+(ok?"correct":"incorrect");
-  f.textContent=(ok?"⭐ Correct. ":"🔎 Evidence gap. ")+expl+(assistedMode?" (assisted — no unaided star)":"");
-  if(ok && !assistedMode){
+  f.textContent=(ok?"⭐ Correct. ":"🔎 Evidence gap. ")+expl+(assistedNow?" (assisted/sticky — no unaided star)":"");
+  if(ok && !assistedNow){
     answered=true; stars++;
     $("stars").textContent=stars+"/15";
     updateTier();
@@ -130,7 +150,7 @@ function award(ok, expl){
     $("advance").className="primary";
     $("advance").textContent=(mi===4&&pi===2)?"Finish 🏆":"Next pass →";
     Array.from($("answers").querySelectorAll("button")).forEach(b=>b.disabled=true);
-  }else if(ok && assistedMode){
+  }else if(ok && assistedNow){
     answered=true;
     $("status").textContent="ASSISTED";
     $("advance").className="primary";
@@ -152,7 +172,8 @@ $("advance").addEventListener("click",()=>{
   if(!answered) return;
   if(pi<2){pi++;render();return}
   if(mi<4){mi++;pi=0;render();return}
-  $("certificate").textContent="🏆 Demonstrated MULTI-PASS. Unaided stars: "+stars+"/15. Cumulative unaided correct: "+cumulativeUnaided+". Knowledge transfer, hard rights, and causal distinctions checked. Synthetic only. No production credential. CP161 HOLD.";
+  assessmentPhase="post";
+  $("certificate").textContent="🏆 Demonstrated MULTI-PASS. Unaided stars: "+stars+"/15. Pre: "+preScore+" · Post: "+postScore+" · Wisdom dividend: "+wisdomDividend+". Historical grounding (Johnson/Hopper/Vaughan/Jackson/Noether) + hard rights. Synthetic only. No production credential. CP161 HOLD.";
   $("advance").className="primary hidden";
   $("answers").replaceChildren();
   $("question").textContent="All missions cleared. Human authority required.";
@@ -160,7 +181,8 @@ $("advance").addEventListener("click",()=>{
   $("map").querySelectorAll("span").forEach(n=>n.className="done");
 });
 $("restart").addEventListener("click",()=>{
-  mi=0;pi=0;stars=0;recentCorrect=0;recentTotal=0;unaidedStreak=0;skill=1;assistedMode=false;
+  mi=0;pi=0;stars=0;recentCorrect=0;recentTotal=0;unaidedStreak=0;skill=1;assistedMode=false;cumulativeUnaided=0;
+  assistanceHistory=new Set(); preScore=0; postScore=0; wisdomDividend=0; assessmentPhase="pre";
   $("certificate").textContent="Practice record resets. No personal data retained.";
   resetRng(0x4C45454C ^ (Date.now()&0xFFFF));
   missions=buildMissions();
@@ -168,17 +190,18 @@ $("restart").addEventListener("click",()=>{
 });
 $("toggleMode").addEventListener("click",()=>{
   assistedMode=!assistedMode;
+  if(assistedMode) assistanceHistory.add(challengeKey(mi,pi)); // sticky on toggle
   render();
 });
 resetRng(0x4C45454C);
 missions=buildMissions();
 render();
 window.LEELOO_TEST={
-  getState:()=>({mi,pi,stars,seed,skill,recentCorrect,recentTotal,unaidedStreak,assistedMode,cumulativeUnaided}),
+  getState:()=>({mi,pi,stars,seed,skill,recentCorrect,recentTotal,unaidedStreak,assistedMode,cumulativeUnaided,assistanceHistory:Array.from(assistanceHistory),preScore,postScore,wisdomDividend,assessmentPhase}),
   forceSeed:s=>{resetRng(s);missions=buildMissions();render();},
-  setAssisted:v=>{assistedMode=!!v;render();},
-  // Deterministic adaptive-state replay: restore counters then rebuild
-  replayState:(s)=>{seed=s.seed;skill=s.skill;recentCorrect=s.recentCorrect;recentTotal=s.recentTotal;unaidedStreak=s.unaidedStreak||0;assistedMode=!!s.assistedMode;resetRng(seed);missions=buildMissions();render();},
+  setAssisted:v=>{assistedMode=!!v; if(assistedMode) assistanceHistory.add(challengeKey(mi,pi)); render();},
+  requestAssist:()=>{assistanceHistory.add(challengeKey(mi,pi)); updateSkill(); render();},
+  replayState:(s)=>{seed=s.seed;skill=s.skill;recentCorrect=s.recentCorrect;recentTotal=s.recentTotal;unaidedStreak=s.unaidedStreak||0;assistedMode=!!s.assistedMode;assistanceHistory=new Set(s.assistanceHistory||[]);preScore=s.preScore||0;postScore=s.postScore||0;resetRng(seed);missions=buildMissions();render();},
   answerNumeric:(v)=>{const p=missions[mi].passes[pi]; if(p[2]==="numeric") chooseNumeric(v,p[3],p[4]);},
   answerChoice:(i)=>{const p=missions[mi].passes[pi]; if(p[2]==="choice") chooseChoice(i,p[4],p[5]);}
 };
