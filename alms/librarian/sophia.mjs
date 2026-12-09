@@ -71,6 +71,9 @@ small{display:block}.hidden,[hidden]{display:none!important}
 <label for="transcript">Editable command (next / previous / restart / search: words)</label>
 <input id="transcript" autocomplete="off"><button id="apply-command">Confirm local command</button>
 <p id="voice-status" role="status"></p><code id="voice-receipt"></code></section>
+<section class="panel" aria-label="Women of Wisdom"><h2>Women of Wisdom · Applied mathematics</h2>
+<label for="lesson">Choose an educator-inspired exercise</label><select id="lesson"><option value="0">Ada Lovelace — algorithm</option><option value="1">Katherine Johnson — verification</option><option value="2">Grace Hopper — debugging</option><option value="3">Emmy Noether — invariant</option><option value="4">Hedy Lamarr — communications</option></select>
+<p id="lesson-question"></p><label for="lesson-answer">Your numeric answer</label><input id="lesson-answer" inputmode="numeric"><button id="lesson-check">Check reasoning</button><button id="lesson-speak">Read exercise aloud</button><p id="lesson-feedback" role="status"></p><p id="lesson-score" aria-live="polite"></p><p id="lesson-source"></p><small>Original educational exercises inspired by these women, not their quotations. Scores are local practice results, not validated learning gains.</small></section>
 <section class="panel"><h2 id="evidence-label">Public evidence pointers</h2>
 <label for="query">Search public evidence by name or source</label>
 <input id="query" type="search" autocomplete="off"><p id="count" aria-live="polite"></p>
@@ -158,7 +161,7 @@ $('#speak').addEventListener('click',()=>{
 $('#apply-command').addEventListener('click',async()=>{
  const raw=$('#transcript').value.trim();
  const aliases={next:'next',previous:'previous',restart:'restart','siguiente':'next','anterior':'previous','reiniciar':'restart','अगला':'next','पिछला':'previous','التالي':'next','السابق':'previous'};
- const cmd=aliases[raw.toLowerCase()];
+ const cmd=Object.hasOwn(aliases,raw.toLowerCase())?aliases[raw.toLowerCase()]:null;
  if(!cmd&&!/^search: .{1,200}$/i.test(raw)){voiceStatus('Unsupported command. No action taken.');return}
  if(!crypto.subtle){voiceStatus('Hashing unavailable. No command executed.');return}
  const receipt=JSON.stringify({version:'HEX64_LOCAL_COMMAND_005',command:raw,authority:false});
@@ -167,7 +170,31 @@ $('#apply-command').addEventListener('click',async()=>{
  $('#voice-receipt').textContent=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
  voiceStatus('Confirmed local command; SHA-256 receipt, no publication.');
 });
-draw();
+const lessons=[
+ ['Ada Lovelace','Start at 2. Repeat multiply by 2 then add 1, three times. What is the result?',23,'2 → 5 → 11 → 23. Order matters.','docs/PURPOSE.md'],
+ ['Katherine Johnson','A vehicle travels 12 km each minute for 7 minutes. How many km?',84,'12 × 7 = 84. Check units before accepting the result.','docs/alms_fetch_spec_v1.md'],
+ ['Grace Hopper','An array has 5 elements indexed from zero. What is the last valid index?',4,'Indices run from 0 through 4. Test the boundary.','alms/librarian/tests/librarian.test.mjs'],
+ ['Emmy Noether','Transfer 3 units from a balance of 8 to a balance of 5. What is the combined balance afterward?',13,'5 + 8 = 13. The total is invariant under this transfer; this is a simple analogy, not Noether’s theorem.','alms/ALMS_REPLAY_MEMORY_9_ROUTE_V0_1.md'],
+ ['Hedy Lamarr','A toy hopping schedule cycles through 4 distinct channels twice. How many channel visits?',8,'4 × 2 = 8. This counts visits, not security or radio performance.','docs/PURPOSE.md']
+];
+let attempts=0,correct=0;const first=new Set();let firstCorrect=0;
+function showLesson(){
+ const l=lessons[Number($('#lesson').value)];$('#lesson-question').textContent=l[1];$('#lesson-answer').value='';$('#lesson-feedback').textContent='';
+ const a=payload.atoms.find(x=>x.id===l[4]);$('#lesson-source').replaceChildren();
+ if(a){const link=document.createElement('a');link.href=a.P.source;link.textContent='Related ALMS verification practice (not historical source): '+a.id;$('#lesson-source').append(link);}
+}
+$('#lesson').addEventListener('change',showLesson);
+$('#lesson-check').addEventListener('click',()=>{
+ const i=Number($('#lesson').value),l=lessons[i],raw=$('#lesson-answer').value.trim();
+ if(!/^[0-9]+$/.test(raw)){$('#lesson-feedback').textContent='Enter a whole number.';return}
+ const ok=Number(raw)===l[2];attempts++;correct+=Number(ok);
+ if(!first.has(i)){first.add(i);firstCorrect+=Number(ok)}
+ $('#lesson-feedback').textContent=(ok?'Correct. ':'Try again. ')+l[3];
+ $('#lesson-score').textContent='Attempts: '+attempts+' · Correct: '+correct+' · First attempts correct: '+firstCorrect+'/'+first.size;
+});
+$('#lesson-speak').addEventListener('click',()=>{if(window.speechSynthesis&&window.SpeechSynthesisUtterance){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('#lesson-question').textContent);u.lang='en';speechSynthesis.speak(u)}});
+$('#restart').addEventListener('click',()=>{attempts=correct=firstCorrect=0;first.clear();$('#lesson-score').textContent='';showLesson();if(window.speechSynthesis)speechSynthesis.cancel()});
+showLesson();draw();
 </script></body></html>`;
 }
 export function pulse(root,out,manifest){
