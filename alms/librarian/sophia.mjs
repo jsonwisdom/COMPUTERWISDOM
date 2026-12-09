@@ -74,6 +74,7 @@ small{display:block}.hidden,[hidden]{display:none!important}
 <section class="panel" aria-label="Women of Wisdom"><h2>Women of Wisdom · Applied mathematics</h2>
 <label for="lesson">Choose an educator-inspired exercise</label><select id="lesson"><option value="0">Ada Lovelace — algorithm</option><option value="1">Katherine Johnson — verification</option><option value="2">Grace Hopper — debugging</option><option value="3">Emmy Noether — invariant</option><option value="4">Hedy Lamarr — communications</option></select>
 <label for="lesson-seed">Seed</label><input id="lesson-seed" value="1" inputmode="numeric"><button id="lesson-new">New adaptive challenge</button><p id="lesson-question"></p><label for="counterexample">Your counterexample or challenge (private, not automatically judged)</label><textarea id="counterexample" maxlength="1000"></textarea><button id="challenge-save">Hold for local review</button><p id="challenge-status" role="status"></p><button id="answer-from-transcript">Use edited voice transcript as answer</button><label for="lesson-answer">Your numeric answer</label><input id="lesson-answer" inputmode="numeric"><button id="lesson-check">Check reasoning</button><button id="lesson-speak">Read exercise aloud</button><p id="lesson-feedback" role="status"></p><p id="lesson-score" aria-live="polite"></p><p id="lesson-source"></p><small>Original educational exercises inspired by these women, not their quotations. Scores are local practice results, not validated learning gains.</small></section>
+<section class="panel" aria-label="Seven Gray Babies"><h2>Jason's Seven Gray Babies · review corridor</h2><p>Recovered role labels; original executable custody unresolved. Local observations only, never authorization.</p><button id="gray-review">Review visible evidence</button><div id="gray-results" role="status"></div></section>
 <section class="panel"><h2 id="evidence-label">Public evidence pointers</h2>
 <label for="query">Search public evidence by name or source</label>
 <input id="query" type="search" autocomplete="off"><p id="count" aria-live="polite"></p>
@@ -160,7 +161,7 @@ $('#speak').addEventListener('click',()=>{
 });
 $('#apply-command').addEventListener('click',async()=>{
  const raw=$('#transcript').value.trim();
- const aliases={next:'next',previous:'previous',restart:'restart','siguiente':'next','anterior':'previous','reiniciar':'restart','अगला':'next','पिछला':'previous','التالي':'next','السابق':'previous'};
+ const aliases={next:'next',previous:'previous',restart:'restart',review:'gray-review','revisar':'gray-review','समीक्षा':'gray-review','مراجعة':'gray-review','siguiente':'next','anterior':'previous','reiniciar':'restart','अगला':'next','पिछला':'previous','التالي':'next','السابق':'previous'};
  const cmd=Object.hasOwn(aliases,raw.toLowerCase())?aliases[raw.toLowerCase()]:null;
  if(!cmd&&!/^search: .{1,200}$/i.test(raw)){voiceStatus('Unsupported command. No action taken.');return}
  if(!crypto.subtle){voiceStatus('Hashing unavailable. No command executed.');return}
@@ -218,6 +219,23 @@ $('#lesson-check').addEventListener('click',()=>{
 });
 $('#lesson-speak').addEventListener('click',()=>{if(window.speechSynthesis&&window.SpeechSynthesisUtterance){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('#lesson-question').textContent);u.lang=variant?$('#language').value:'en';speechSynthesis.speak(u)}});
 $('#restart').addEventListener('click',()=>{attempts=correct=firstCorrect=0;first.clear();variant=null;serial=0;level=1;$('#counterexample').value='';$('#challenge-status').textContent='';$('#lesson-score').textContent='';showLesson();if(window.speechSynthesis)speechSynthesis.cancel()});
+const grayLabels=['ZERO — TIME','ONE — INSTITUTIONAL IDENTITY','TWO — CONTRACT IDENTITY','THREE — EVIDENCE','FOUR — REPLAY PROTECTION','FIVE — AUTHORIZATION','SIX — PROVENANCE'];
+function grayReview(){
+ const rows=payload.atoms;
+ const observations=[
+ ['HOLD',0,'No independently verified observation clock'],
+ ['HOLD',0,'Institutional identity not independently authenticated'],
+ ['HOLD',0,'Contract identity not established by document pointers'],
+ ['OBSERVED',rows.filter(a=>/^[a-f0-9]{64}$/.test(a.K.sha256)).length,'SHA-256 pointers present; not proof of truth'],
+ ['HOLD',0,'No original replay instrument or independent anchor'],
+ ['HOLD',0,'No execution authority; local consent is not authorization'],
+ ['OBSERVED',rows.filter(a=>a.P.source&&a.P.revision).length,'Source and revision pointers present; custody not authenticated']
+ ];
+ const area=$('#gray-results');area.replaceChildren();
+ observations.forEach((o,i)=>{const p=document.createElement('p');p.textContent=grayLabels[i]+' · '+o[0]+' · '+o[1]+' · '+o[2];area.append(p)});
+}
+$('#gray-review').addEventListener('click',grayReview);
+$('#restart').addEventListener('click',()=>$('#gray-results').replaceChildren());
 showLesson();draw();
 </script></body></html>`;
 }
