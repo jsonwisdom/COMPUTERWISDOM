@@ -52,3 +52,6 @@ Authenticated share custody, published AES-GCM KATs (not historical), threshold/
 
 ## GSD LADY WAR SILICON — COMMS 005 BUTTERFLY VERIFICATION
 HMAC-SHA-256 share custody (binds index/epoch/threshold/session). Exact AES-GCM KAT against published CT+TAG. Adversarial suite (forged, replay, nonce, cross-session, admin, mesh). Automated regression with counts/failures/source hash. Feature expansion frozen. Recovery continues HOLD. See TEST_RECEIPT_SHAMIR_COMMS_005.md.
+
+## GSD LADY WAR SILICON — COMMS 006 BUTTERFLY CERTIFICATION
+Features frozen. Independent certification package: full source hash, published AES-GCM vector provenance, HMAC custody assumptions, exact test counts, reproducible commands, unresolved findings. Educational release candidate with manifest. Historical recovery continues HOLD. No fabricated provenance. See BUTTERFLY_CERTIFICATION_006.md and butterfly-rc-manifest.json.

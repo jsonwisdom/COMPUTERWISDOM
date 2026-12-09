@@ -1,0 +1,21 @@
+{
+  "name": "Butterfly Educational Release Candidate 006",
+  "namespace_candidate": "jaywisdom.base.eth",
+  "laboratory": "school-of-wisdom/shamir-comms-lab.html",
+  "source_sha256": "cff3f52590286f27d021b81ba835af6cbe0e32e06619d890fea38441dbbc9787",
+  "aes_gcm_kat": {
+    "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "nonce_hex": "000000000000000000000000",
+    "plaintext": "ProjectButterfly",
+    "expected_ct_hex": "5ecedab4d04ff7ff7ddcdd506a4afde0",
+    "expected_tag_hex": "a14ff7d05ffdf1024ced715ea31ff615",
+    "provenance": "educational precompute, not historical"
+  },
+  "hmac_custody": "ephemeral in-browser HMAC-SHA-256, session-bound",
+  "test_cases": 7,
+  "recovery_status": "HOLD",
+  "feature_expansion": "frozen",
+  "constraints": ["CI FIRST", "JASON FIRST", "CP161 HOLD", "AUTHORITY=false", "no deployment", "no real secrets", "no spending"],
+  "girls_first": true,
+  "seven_gray_babies": true
+}
