@@ -122,7 +122,7 @@ export function checkpoint(out,report) {
   const statefile=path.join(out,'history.json');
   const history=verifiedHistory(out);
   const sequence=history.length+1;
-  const entry={sequence,previous:prev,report_sha256:report.report_sha256};
+  const entry={sequence,previous:history.length ? history[history.length-1].hash : '0'.repeat(64),report_sha256:report.report_sha256};
   entry.hash=sha256(canonical(entry));
   const reportfile=path.join(out,'pulse-'+String(sequence).padStart(4,'0')+'.json');
   if (fs.existsSync(reportfile)) throw Error('Existing report cannot be overwritten');
