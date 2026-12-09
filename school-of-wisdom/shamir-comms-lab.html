@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10162b"><title>SHAMIR COMMS | Super Secret Sister Syntax</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1021;--card:#17213b;--line:#3f5278;--ink:#f4f7ff;--mute:#c1ccdf;--gold:#ffd36a;--teal:#71eed4;--red:#ffa5a5}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0,#29335b,transparent 48%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px 17px 75px}h1{font-size:clamp(28px,5vw,48px);line-height:1.05;margin:12px 0}h2{margin:0 0 8px}.eyebrow{color:var(--teal);font-weight:900;letter-spacing:.13em}.hero,.card{border:1px solid var(--line);border-radius:18px;background:#151e36;padding:22px;margin:15px 0}.hero{background:linear-gradient(130deg,#28335c,#111b32)}.small{color:var(--mute);font-size:13px}.pill{border:1px solid #6c82aa;border-radius:100px;padding:4px 11px;display:inline-block;font-size:12px;margin:3px 4px 3px 0}button,input,select{font:inherit;color:var(--ink);border:1px solid #7794ae;border-radius:12px;background:#233554;padding:12px}button{cursor:pointer}button:hover,button:focus-visible{outline:2px solid var(--gold)}.primary{background:#38685b;border-color:#71eed4;font-weight:850}.panel{margin-top:12px;padding:12px;background:#0e1830;border-radius:12px;border:1px dashed var(--line);font-family:ui-monospace,monospace;font-size:13px;white-space:pre-wrap}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+</style></head><body><main>
+<div class="eyebrow">⚙️ SCHOOL OF WISDOM · GSD SHAMIR COMMS 001</div>
+<section class="hero"><h1>🔐 Super Secret<br><span style="color:var(--gold)">Sister Syntax</span></h1>
+<p>Synthetic privacy-preserving communications laboratory. Girls and women lead. Threshold recovery (SHAMIR), authenticated message integrity (HEX64), metadata minimization, consent-controlled identity (ALMS / Zero Bit). Transport simulations: mobile, Wi-Fi, mesh. Namespace candidate: <code>jaywisdom.base.eth</code>. Educational only. No real secrets, enrollment, deployment or external messaging. CP161 HOLD.</p>
+<div><span class="pill">Threshold recovery</span><span class="pill">Authenticated integrity</span><span class="pill">Metadata minimization</span><span class="pill">CP161 HOLD</span></div></section>
+
+<section class="card"><h2>📡 Transport layer</h2>
+<p class="small">LeeLoo coordinates. Select simulated transport. Metadata profile changes; no real network activity.</p>
+<div class="row">
+  <label>Transport: <select id="transport"><option value="mobile">Mobile (centralized CPNI profile)</option><option value="wifi">Wi-Fi (local / Part 15)</option><option value="mesh">Mesh (distributed routing)</option></select></label>
+  <button id="showTransport" type="button">Show synthetic metadata profile</button>
+</div>
+<div id="transportPanel" class="panel">Select a transport.</div>
+</section>
+
+<section class="card"><h2>🗝️ Threshold recovery (SHAMIR)</h2>
+<p class="small">Maya leads. Educational Shamir's Secret Sharing over a finite field. Synthetic secret only. Threshold t-of-n. Reconstruct only when enough shares are present. No real secrets.</p>
+<div class="row">
+  <label>Secret (synthetic): <input id="secret" value="SISTER-SYNTAX-001" size="22"></label>
+  <label>Threshold t: <input id="threshold" type="number" value="3" min="2" max="5" style="width:60px"></label>
+  <label>Shares n: <input id="sharesN" type="number" value="5" min="3" max="7" style="width:60px"></label>
+  <button id="split" type="button" class="primary">Split into shares</button>
+  <button id="reconstruct" type="button">Reconstruct (select shares below)</button>
+</div>
+<div id="sharesPanel" class="panel">Shares appear here.</div>
+<div id="reconPanel" class="panel">Reconstruction result.</div>
+</section>
+
+<section class="card"><h2>✅ Authenticated message integrity (HEX64)</h2>
+<p class="small">Rosa leads. Synthetic authenticated integrity tag. Message + key → tag. Verify or tamper. Educational only. No external messaging.</p>
+<div class="row">
+  <label>Message: <input id="msg" value="FORTRESS-50-READY" size="24"></label>
+  <label>Key (synthetic): <input id="key" value="sister-key" size="12"></label>
+  <button id="sign" type="button">Compute integrity tag</button>
+  <button id="verify" type="button">Verify tag</button>
+  <button id="tamper" type="button">Tamper & recheck</button>
+</div>
+<div id="integrityPanel" class="panel">Integrity status.</div>
+</section>
+
+<section class="card"><h2>🛡️ Metadata minimization + consent identity</h2>
+<p class="small">Ada and Shirley Ann Jackson lead. ALMS consent gate. Zero Bit Identity default. Minimize fields before any synthetic disclosure. Consent required to expand identity surface.</p>
+<div class="row">
+  <button id="minimize" type="button" class="primary">Apply minimization</button>
+  <button id="consent" type="button">Grant synthetic consent</button>
+  <button id="revoke" type="button">Revoke consent</button>
+</div>
+<div id="metaPanel" class="panel">Metadata and identity state.</div>
+</section>
+
+<section class="card"><h2>🏰 FORTRESS 50 emergency path</h2>
+<p class="small">Dorothy Vaughan and Emmy Noether advise. Simulated resilient path using threshold shares + integrity. Educational demonstration of distributed recovery under consent. HOLD.</p>
+<button id="fortress" type="button">Simulate FORTRESS 50 recovery</button>
+<div id="fortressPanel" class="panel">FORTRESS status.</div>
+</section>
+
+<section class="card"><p class="small">Synthetic educational laboratory only. No real secrets generated or stored. No enrollment. No external messaging. No deployment. Girls and women lead the experience. Namespace <code>jaywisdom.base.eth</code> is a candidate label only. CI FIRST · JASON FIRST · AUTHORITY=false · CP161 HOLD. Negative findings preserved.</p></section>
+</main>
+<script>
+// Educational Shamir's Secret Sharing (prime field) — synthetic only
+const PRIME = 257; // small educational prime
+function mod(a, p){ return ((a % p) + p) % p; }
+function modInverse(a, p){
+  let [oldR, r] = [a, p], [oldS, s] = [1, 0];
+  while(r !== 0){
+    const q = Math.floor(oldR / r);
+    [oldR, r] = [r, oldR - q * r];
+    [oldS, s] = [s, oldS - q * s];
+  }
+  return mod(oldS, p);
+}
+function lagrange(shares, x, p){
+  let result = 0;
+  for(let i=0; i<shares.length; i++){
+    let [xi, yi] = shares[i];
+    let basis = 1;
+    for(let j=0; j<shares.length; j++){
+      if(i === j) continue;
+      const [xj] = shares[j];
+      basis = mod(basis * mod(x - xj, p) * modInverse(xi - xj, p), p);
+    }
+    result = mod(result + yi * basis, p);
+  }
+  return result;
+}
+function shamirSplit(secretStr, t, n){
+  // Encode string as bytes, split each byte independently (educational)
+  const bytes = Array.from(new TextEncoder().encode(secretStr));
+  const allShares = [];
+  for(let s=1; s<=n; s++) allShares.push({x:s, y:[]});
+  for(const b of bytes){
+    const coeffs = [b];
+    for(let i=1; i<t; i++) coeffs.push(Math.floor(Math.random()*PRIME));
+    for(let s=1; s<=n; s++){
+      let y = 0, xp = 1;
+      for(const c of coeffs){ y = mod(y + c * xp, PRIME); xp = mod(xp * s, PRIME); }
+      allShares[s-1].y.push(y);
+    }
+  }
+  return allShares;
+}
+function shamirReconstruct(selected, t){
+  if(selected.length < t) return {ok:false, msg:"Insufficient shares (need "+t+")"};
+  const len = selected[0].y.length;
+  const bytes = [];
+  for(let i=0; i<len; i++){
+    const pts = selected.map(sh => [sh.x, sh.y[i]]);
+    bytes.push(lagrange(pts, 0, PRIME));
+  }
+  try{
+    return {ok:true, secret: new TextDecoder().decode(new Uint8Array(bytes))};
+  }catch(e){ return {ok:false, msg:"Reconstruction failed (educational field limit)"}; }
+}
+
+// Simple educational integrity (not real crypto)
+async function integrityTag(msg, key){
+  const data = new TextEncoder().encode(key + "|" + msg);
+  const buf = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,16);
+}
+
+let currentShares = [];
+let currentTag = "";
+let consentGranted = false;
+let minimized = false;
+
+const $ = id => document.getElementById(id);
+
+$("showTransport").addEventListener("click", ()=>{
+  const t = $("transport").value;
+  const profiles = {
+    mobile: "Mobile synthetic profile:\n- Centralized carrier custody (CPNI analogy)\n- Location / connection metadata present\n- Identity surface: elevated until minimized\n- HOLD: no real radio activity",
+    wifi: "Wi-Fi synthetic profile:\n- Local spectrum (Part 15 analogy)\n- Reduced wide-area metadata\n- Device identifiers still present\n- HOLD: no real association",
+    mesh: "Mesh synthetic profile:\n- Distributed routing\n- Reduced single-point custody\n- Still exposes local identifiers and routing metadata\n- Does not automatically provide anonymity or encryption\n- HOLD: no real peer links"
+  };
+  $("transportPanel").textContent = profiles[t] || "Unknown";
+});
+
+$("split").addEventListener("click", ()=>{
+  const secret = $("secret").value || "SISTER";
+  const t = parseInt($("threshold").value)||3;
+  const n = parseInt($("sharesN").value)||5;
+  if(t > n){ $("sharesPanel").textContent = "Threshold cannot exceed number of shares."; return; }
+  currentShares = shamirSplit(secret, t, n);
+  let out = "Threshold "+t+"-of-"+n+" shares generated (synthetic):\n";
+  currentShares.forEach(sh => {
+    out += "Share x="+sh.x+" : ["+sh.y.slice(0,4).join(",")+(sh.y.length>4?"...":"")+"]\n";
+  });
+  out += "\nSelect at least "+t+" shares below to reconstruct.";
+  $("sharesPanel").textContent = out;
+  $("reconPanel").textContent = "Ready for reconstruction.";
+  // Render selectable shares
+  const sel = document.createElement("div");
+  sel.className = "row";
+  currentShares.forEach(sh => {
+    const lab = document.createElement("label");
+    lab.innerHTML = `<input type="checkbox" data-x="${sh.x}" checked> x=${sh.x}`;
+    sel.appendChild(lab);
+  });
+  $("sharesPanel").appendChild(sel);
+});
+
+$("reconstruct").addEventListener("click", ()=>{
+  const checks = [...document.querySelectorAll("#sharesPanel input[type=checkbox]:checked")];
+  const selected = checks.map(c => currentShares.find(s => s.x == c.dataset.x)).filter(Boolean);
+  const t = parseInt($("threshold").value)||3;
+  const res = shamirReconstruct(selected, t);
+  $("reconPanel").textContent = res.ok ? "Reconstructed (synthetic): "+res.secret : "Failed: "+res.msg+" — negative finding preserved.";
+});
+
+$("sign").addEventListener("click", async ()=>{
+  const msg = $("msg").value, key = $("key").value;
+  currentTag = await integrityTag(msg, key);
+  $("integrityPanel").textContent = "Integrity tag (synthetic HEX64-style): "+currentTag+"\nMessage: "+msg;
+});
+$("verify").addEventListener("click", async ()=>{
+  const msg = $("msg").value, key = $("key").value;
+  const tag = await integrityTag(msg, key);
+  const ok = tag === currentTag && currentTag;
+  $("integrityPanel").textContent = (ok ? "VERIFY PASS" : "VERIFY FAIL") + "\nExpected: "+currentTag+"\nComputed: "+tag;
+});
+$("tamper").addEventListener("click", async ()=>{
+  $("msg").value = $("msg").value + "X";
+  const tag = await integrityTag($("msg").value, $("key").value);
+  $("integrityPanel").textContent = "Tampered message. Tag mismatch (expected):\nOld: "+currentTag+"\nNew: "+tag+"\nIntegrity preserved as negative result.";
+});
+
+function renderMeta(){
+  const base = {
+    transport: $("transport").value,
+    identity: consentGranted ? "minimal-label" : "zero-bit",
+    fields: minimized ? ["msg-hash"] : ["msg-hash","device-hint","approx-location","session"],
+    consent: consentGranted
+  };
+  $("metaPanel").textContent = "ALMS / Zero Bit state:\n"+JSON.stringify(base, null, 2)+"\n\n"+(minimized?"Metadata minimized.":"Full synthetic fields present.")+" Consent "+(consentGranted?"granted":"not granted")+".";
+}
+$("minimize").addEventListener("click", ()=>{ minimized = true; renderMeta(); });
+$("consent").addEventListener("click", ()=>{ consentGranted = true; renderMeta(); });
+$("revoke").addEventListener("click", ()=>{ consentGranted = false; minimized = true; renderMeta(); });
+renderMeta();
+
+$("fortress").addEventListener("click", ()=>{
+  const ok = currentShares.length >= 3 && currentTag && consentGranted;
+  $("fortressPanel").textContent = ok
+    ? "FORTRESS 50 synthetic path: threshold shares available + integrity tag present + consent granted.\nEducational recovery possible. HOLD — not deployed."
+    : "FORTRESS 50 incomplete: need shares + integrity tag + consent. Negative finding preserved. HOLD.";
+});
+
+// Test hooks — practice state only
+window.SHAMIR_COMMS_TEST = {
+  split: shamirSplit,
+  reconstruct: shamirReconstruct,
+  integrity: integrityTag,
+  getState: ()=>({shares:currentShares.length, tag:!!currentTag, consent:consentGranted, minimized})
+};
+</script></body></html>

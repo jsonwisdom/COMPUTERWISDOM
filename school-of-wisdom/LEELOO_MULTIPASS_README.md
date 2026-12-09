@@ -37,3 +37,6 @@ Extends `school-of-wisdom/leeloo-multipass.html`. Existing `school-of-wisdom/ind
 **Important:** Synthetic educational demonstration of introductory quantum harmonic oscillator mathematics only. Does not execute on quantum hardware or validate real physical systems. GitHub availability is not proof of deployment. Jason retains final authority.
 
 CI FIRST · JASON FIRST · AUTHORITY=false · CP161 HOLD
+
+## GSD SHAMIR COMMS 001
+Synthetic privacy-preserving communications laboratory: `shamir-comms-lab.html`. Threshold recovery, integrity, metadata minimization, consent identity. Girls and women lead. Namespace candidate jaywisdom.base.eth. No real secrets or deployment. See TEST_RECEIPT_SHAMIR_COMMS_001.md.
