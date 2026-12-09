@@ -3,6 +3,7 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export const sha256 = x => createHash('sha256').update(x).digest('hex');
 export const canonical = x => JSON.stringify(sort(x));
@@ -29,6 +30,7 @@ function normalize(r) {
   const actual = sha256(Buffer.from(r.content, 'utf8'));
   return {
     id:r.id, source:r.source, revision:r.revision, title:r.title || r.id,
+    ...(r.sophia ? {sophia:r.sophia} : {}),
     source_type:r.source_type || 'unspecified', captured_at:r.captured_at || null,
     sha256:actual, claimed_sha256:r.claimed_sha256 || null,
     integrity:!r.claimed_sha256 ? 'UNANCHORED' : actual === r.claimed_sha256 ? 'MATCH_UNTRUSTED_REFERENCE' : 'MISMATCH',
@@ -62,6 +64,9 @@ export function analyze(input, vectors={}) {
     if (a.source===b.source && a.revision===b.revision && a.sha256!==b.sha256)
       flags.push(flag('SAME_REVISION_DIFFERENT_BYTES',a,b,'Same source and revision have different bytes'));
     if (!a.claim_id || a.claim_id!==b.claim_id || a.scope!==b.scope) continue;
+    if (a.sophia || b.sophia) {
+      if (!a.sophia || !b.sophia || a.sophia.jurisdiction!==b.sophia.jurisdiction || a.sophia.population_scope!==b.sophia.population_scope) continue;
+    }
     if (!intervalOverlap(a,b)) {
       updates.push({ids:[a.id,b.id],kind:'NONOVERLAPPING_VALIDITY_NOT_CONTRADICTION'});
       continue;
@@ -135,7 +140,7 @@ export function run(inputPath,out,vectorsPath=null) {
   const vectors=vectorsPath ? JSON.parse(fs.readFileSync(vectorsPath,'utf8')) : {};
   return checkpoint(out,analyze(input,vectors));
 }
-const isCLI=process.argv[1] && path.resolve(process.argv[1])===path.resolve(new URL(import.meta.url).pathname);
+const isCLI=process.argv[1] && path.resolve(process.argv[1])===path.resolve(fileURLToPath(import.meta.url));
 if(isCLI) {
   const [input,out,...rest]=process.argv.slice(2);
   if(!input||!out){console.error('Usage: node alms/librarian/librarian.mjs corpus.json output-dir [golden-vectors.json] | --query output-dir words');process.exitCode=2;}
