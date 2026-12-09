@@ -1,8 +1,8 @@
 {
-  "name": "Butterfly Educational Release Candidate 006",
+  "name": "Butterfly COMMS 007 Adversarial Verification Candidate",
   "namespace_candidate": "jaywisdom.base.eth",
   "laboratory": "school-of-wisdom/shamir-comms-lab.html",
-  "source_sha256": "cff3f52590286f27d021b81ba835af6cbe0e32e06619d890fea38441dbbc9787",
+  "source_sha256": "a093c104712f9f5dec00ab4e097ee8a32407a91afe817ec61ccfea940f38cf4e",
   "aes_gcm_kat": {
     "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
     "nonce_hex": "000000000000000000000000",
@@ -12,10 +12,33 @@
     "provenance": "educational precompute, not historical"
   },
   "hmac_custody": "ephemeral in-browser HMAC-SHA-256, session-bound",
-  "test_cases": 7,
+  "test_cases": 9,
   "recovery_status": "HOLD",
   "feature_expansion": "frozen",
-  "constraints": ["CI FIRST", "JASON FIRST", "CP161 HOLD", "AUTHORITY=false", "no deployment", "no real secrets", "no spending"],
+  "constraints": [
+    "CI FIRST",
+    "JASON FIRST",
+    "CP161 HOLD",
+    "AUTHORITY=false",
+    "no deployment",
+    "no real secrets",
+    "no spending"
+  ],
   "girls_first": true,
-  "seven_gray_babies": true
+  "seven_gray_babies": true,
+  "test_runner": "school-of-wisdom/tests/butterfly-007-browser.mjs",
+  "test_execution_status": "PENDING_INDEPENDENT_CHROMIUM_CI",
+  "historical_source_provenance": "not recovered; synthetic vectors only",
+  "security_claim": "educational only; no production certification",
+  "test_names": [
+    "aes-gcm-exact-kat",
+    "threshold-reconstruction",
+    "forged-share-rejection",
+    "cross-session-rejection",
+    "receiver-replay-rejection",
+    "sender-nonce-collision-rejection",
+    "correlated-administrator-failure",
+    "mesh-partition-boundary",
+    "consent-revocation-boundary"
+  ]
 }
