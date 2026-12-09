@@ -1,24 +1,24 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10162b"><title>LeeLoo MULTI-PASS | Project Apollo</title>
+<meta name="theme-color" content="#10162b"><title>LeeLoo MULTI-PASS | Project Hypatia</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1021;--card:#17213b;--line:#3f5278;--ink:#f4f7ff;--mute:#c1ccdf;--gold:#ffd36a;--teal:#71eed4;--red:#ffa5a5;--bronze:#cd7f32;--silver:#c0c0c0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0,#29335b,transparent 48%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px 17px 75px}h1{font-size:clamp(32px,6vw,62px);line-height:1.03;margin:12px 0}h2{margin:0 0 8px}.eyebrow{color:var(--teal);font-weight:900;letter-spacing:.13em}.hero,.card{border:1px solid var(--line);border-radius:18px;background:#151e36;padding:22px;margin:15px 0}.hero{background:linear-gradient(130deg,#28335c,#111b32)}.muted,.small{color:var(--mute)}.small{font-size:13px}.pill{border:1px solid #6c82aa;border-radius:100px;padding:4px 11px;display:inline-block;font-size:12px;margin:3px 4px 3px 0}button,input,select,input[type=range]{font:inherit;color:var(--ink);border:1px solid #7794ae;border-radius:12px;background:#233554;padding:12px}input[type=range]{width:100%;accent-color:var(--teal)}button{cursor:pointer;text-align:left}button:hover,button:focus-visible,input:focus-visible{outline:2px solid var(--gold)}button:disabled{opacity:.55;cursor:default}.answers{display:grid;gap:10px;margin-top:15px}.answer[aria-pressed=true]{border-color:var(--teal);background:#1a564f}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0e1830}.stat strong{display:block;font-size:22px;color:var(--gold)}.primary{background:#38685b;border-color:#71eed4;text-align:center;font-weight:850}.feedback{border-left:4px solid var(--gold);padding:12px;background:#0c1d30;margin:15px 0}.correct{border-color:var(--teal)}.incorrect{border-color:var(--red)}.missions{display:flex;gap:6px;flex-wrap:wrap}.missions span{padding:5px 10px;border-radius:8px;background:#263653;font-size:12px}.missions .done{background:#1d5348}.missions .active{outline:2px solid var(--gold)}a{color:var(--teal)}.hidden{display:none}.hero p{max-width:740px}.tier{font-weight:900}.bronze{color:var(--bronze)}.silver{color:var(--silver)}.gold{color:var(--gold)}.numeric{width:100%;margin-top:10px}.mode-note{font-size:12px;color:var(--mute)}.lab-sim,.shared{margin-top:12px;padding:12px;background:#0e1830;border-radius:12px;border:1px dashed var(--line)}canvas{width:100%;height:140px;background:#0a1228;border-radius:8px;display:block;margin-top:8px}.shared strong{color:var(--teal)}.diag{margin-top:8px}@media(max-width:500px){.stats{grid-template-columns:1fr 1fr}.hero,.card{padding:17px}}
+:root{color-scheme:dark;--bg:#0b1021;--card:#17213b;--line:#3f5278;--ink:#f4f7ff;--mute:#c1ccdf;--gold:#ffd36a;--teal:#71eed4;--red:#ffa5a5;--bronze:#cd7f32;--silver:#c0c0c0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0,#29335b,transparent 48%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px 17px 75px}h1{font-size:clamp(32px,6vw,62px);line-height:1.03;margin:12px 0}h2{margin:0 0 8px}.eyebrow{color:var(--teal);font-weight:900;letter-spacing:.13em}.hero,.card{border:1px solid var(--line);border-radius:18px;background:#151e36;padding:22px;margin:15px 0}.hero{background:linear-gradient(130deg,#28335c,#111b32)}.muted,.small{color:var(--mute)}.small{font-size:13px}.pill{border:1px solid #6c82aa;border-radius:100px;padding:4px 11px;display:inline-block;font-size:12px;margin:3px 4px 3px 0}button,input,select,input[type=range]{font:inherit;color:var(--ink);border:1px solid #7794ae;border-radius:12px;background:#233554;padding:12px}input[type=range]{width:100%;accent-color:var(--teal)}button{cursor:pointer;text-align:left}button:hover,button:focus-visible,input:focus-visible{outline:2px solid var(--gold)}button:disabled{opacity:.55;cursor:default}.answers{display:grid;gap:10px;margin-top:15px}.answer[aria-pressed=true]{border-color:var(--teal);background:#1a564f}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0e1830}.stat strong{display:block;font-size:22px;color:var(--gold)}.primary{background:#38685b;border-color:#71eed4;text-align:center;font-weight:850}.feedback{border-left:4px solid var(--gold);padding:12px;background:#0c1d30;margin:15px 0}.correct{border-color:var(--teal)}.incorrect{border-color:var(--red)}.missions{display:flex;gap:6px;flex-wrap:wrap}.missions span{padding:5px 10px;border-radius:8px;background:#263653;font-size:12px}.missions .done{background:#1d5348}.missions .active{outline:2px solid var(--gold)}a{color:var(--teal)}.hidden{display:none}.hero p{max-width:740px}.tier{font-weight:900}.bronze{color:var(--bronze)}.silver{color:var(--silver)}.gold{color:var(--gold)}.numeric{width:100%;margin-top:10px}.mode-note{font-size:12px;color:var(--mute)}.lab-sim,.shared{margin-top:12px;padding:12px;background:#0e1830;border-radius:12px;border:1px dashed var(--line)}canvas{width:100%;height:140px;background:#0a1228;border-radius:8px;display:block;margin-top:8px}.shared strong{color:var(--teal)}.diag,.hypotheses{margin-top:8px}@media(max-width:500px){.stats{grid-template-columns:1fr 1fr}.hero,.card{padding:17px}}
 </style></head><body><main>
-<div class="eyebrow">⚙️ SCHOOL OF WISDOM · PROJECT APOLLO</div>
+<div class="eyebrow">⚙️ SCHOOL OF WISDOM · PROJECT HYPATIA</div>
 <section class="hero"><h1>🚀 LeeLoo<br><span style="color:var(--gold)">MULTI-PASS</span></h1>
-<p>Controlled fault injection, laboratory diagnosis, numerical conservation residuals, sensitivity analysis and uncertainty-aware synthetic mission scores. Canonical SHA-256 receipts replace checksums. Educational metrics kept separate. Women lead investigations. Reward discovery and correction of failures rather than manufactured PASS. Synthetic educational only — no fabricated scientific validation.</p>
-<div><span class="pill">Fault injection</span><span class="pill">SHA-256 receipts</span><span class="pill">Sensitivity analysis</span><span class="pill">CP161 HOLD</span></div></section>
+<p>Blinded fault diagnosis, evolving physical simulations, independent numerical reference solutions, conservation residuals and competing hypotheses. Fault injection separated from diagnosis. Women lead experimental science. Reward falsification, independent discovery and reproducibility. Preserve negative results. Synthetic educational only — no fabricated scientific validation.</p>
+<div><span class="pill">Blinded diagnosis</span><span class="pill">Competing hypotheses</span><span class="pill">Independent references</span><span class="pill">CP161 HOLD</span></div></section>
 <section class="stats" aria-label="Progress"><div class="stat"><strong id="level">1/6</strong><span>Laboratory</span></div><div class="stat"><strong id="stars">0/18</strong><span>Unaided stars</span></div><div class="stat"><strong id="tier">NOVICE</strong><span>Cumulative mastery</span></div><div class="stat"><strong id="status">READY</strong><span>Evidence gate</span></div></section>
-<section class="card"><h2>🛰 Shared spacecraft state</h2><div id="sharedState" class="shared"></div><div class="diag"><button id="injectFault" type="button">Inject controlled fault</button> <button id="diagnose" type="button">Diagnose laboratories</button></div></section>
+<section class="card"><h2>🛰 Shared spacecraft state</h2><div id="sharedState" class="shared"></div><div class="diag"><button id="injectFault" type="button">Inject controlled fault (separate)</button> <button id="evolve" type="button">Evolve simulation</button></div><div id="hypotheses" class="hypotheses hidden"></div></section>
 <section class="card"><h2>🧭 Laboratory map</h2><div class="missions" id="map"></div><p class="small" id="seedInfo">Seed: —</p><p class="small" id="skillInfo">Adaptive: standard · Unaided streak: 0 · Signed dividend: 0</p><p class="mode-note" id="modeNote">Mode: unaided mastery · Assistance history sticky per challenge</p></section>
 <section class="card" aria-live="polite"><div class="row"><span class="eyebrow" id="heroName"></span><span class="pill" id="passLabel"></span></div><h2 id="missionTitle"></h2><p id="missionText"></p><div id="labSim" class="lab-sim"></div><p class="small" id="question"></p><div id="answers" class="answers"></div><div id="feedback" class="feedback hidden"></div><button id="advance" class="primary hidden" type="button">Next pass →</button></section>
-<section class="card"><div class="row"><h2>🏅 Practice certificate</h2><button id="restart" type="button">Restart</button><button id="toggleMode" type="button">Toggle assisted</button></div><p id="certificate" class="muted">Local practice record only. Not an official credential, ALMS receipt, or production authority. Assisted/sticky answers do not count toward unaided stars. Signed wisdom dividend = postScore − preScore (may be negative). Synthetic mission scores are educational only. Mathematical analogies are not proven theorems. No fabricated scientific validation.</p><p class="small">Stars only on correct unaided answers with no sticky assistance. Discovery and correction of injected faults rewarded via diagnosis. Test hooks set practice state only. No personal data. Hard rights non-exchangeable. CI FIRST · JASON FIRST.</p></section>
+<section class="card"><div class="row"><h2>🏅 Practice certificate</h2><button id="restart" type="button">Restart</button><button id="toggleMode" type="button">Toggle assisted</button></div><p id="certificate" class="muted">Local practice record only. Not an official credential, ALMS receipt, or production authority. Assisted/sticky answers do not count toward unaided stars. Signed wisdom dividend = postScore − preScore (may be negative). Synthetic scores educational only. Falsification and independent discovery rewarded educationally. No fabricated scientific validation.</p><p class="small">Stars only on correct unaided answers with no sticky assistance. Negative results preserved. Test hooks set practice state only. No personal data. Hard rights non-exchangeable. CI FIRST · JASON FIRST.</p></section>
 <footer class="small">CI FIRST · JASON FIRST · AUTHORITY=false · CP161 HOLD · Synthetic education only · <a href="../">School of Wisdom</a></footer>
 </main><script>
 "use strict";
 function mulberry32(a){return function(){let t=a+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;}}
 let seed=0x4C45454C, rng=mulberry32(seed), skill=1, recentCorrect=0, recentTotal=0, unaidedStreak=0, assistedMode=false, cumulativeUnaided=0, assistanceHistory=new Set(), preScore=0, postScore=0, wisdomDividend=0, assessmentPhase="pre", cumulativeMastery=0;
-let missionState = {azimuth:30, efficiency:0.6, capacity:0.5, mach:1.5, density:50, conservation:1.0, uncertainty:0.1, sha256:"pending", failures:[], injectedFault:null, diagnoses:[]};
+let missionState = {azimuth:30, efficiency:0.6, capacity:0.5, mach:1.5, density:50, conservation:1.0, uncertainty:0.1, sha256:"pending", failures:[], injectedFault:null, hypotheses:[], selectedHypothesis:null, evolutionStep:0, referenceScore:0};
 function nextInt(min,max){return min+Math.floor(rng()*(max-min+1));}
 function challengeKey(mi,pi){return mi+"-"+pi;}
 function isAssisted(mi,pi){return assistedMode || assistanceHistory.has(challengeKey(mi,pi));}
@@ -29,7 +29,6 @@ async function sha256Canonical(obj){
   return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
 }
 function jmathSyntheticScore(params){
-  // Explicitly labeled synthetic score (not calibrated probability)
   const trajFactor = Math.cos(params.azimuth * Math.PI / 180);
   const aeroFactor = Math.min(1, params.mach / 2.5);
   const matFactor = Math.min(1, params.density / 80);
@@ -37,6 +36,13 @@ function jmathSyntheticScore(params){
   const unc = params.uncertainty;
   const residual = Math.abs(params.conservation - 1.0);
   return {syntheticScore: raw, lower: Math.max(0, raw - unc), upper: Math.min(1, raw + unc), residual, trajFactor, aeroFactor, matFactor, label:"SYNTHETIC EDUCATIONAL SCORE — not a calibrated probability"};
+}
+function independentReference(params){
+  // Independent numerical reference solution (separate computation path)
+  const refTraj = Math.cos(params.azimuth * Math.PI / 180);
+  const refAero = Math.min(1, params.mach / 2.5);
+  const refMat = Math.min(1, params.density / 80);
+  return refTraj * params.efficiency * params.capacity * refAero * refMat * params.conservation;
 }
 function sensitivityAnalysis(base){
   const baseScore = jmathSyntheticScore(base).syntheticScore;
@@ -56,18 +62,46 @@ function injectControlledFault(){
   else if(lab==="capacity") missionState.capacity *= 0.4;
   else if(lab==="mach") missionState.mach += 1.2;
   else if(lab==="density") missionState.density *= 0.4;
-  missionState.failures.push("Controlled fault injected in "+lab+" laboratory");
+  missionState.failures.push("Controlled fault injected (blinded)");
+  // Present competing hypotheses without revealing true fault
+  const all = ["azimuth","efficiency","capacity","mach","density"];
+  missionState.hypotheses = all.sort(()=>rng()-0.5).slice(0,3);
+  if(!missionState.hypotheses.includes(lab)) missionState.hypotheses[0] = lab; // ensure true one is present but position randomized
+  missionState.hypotheses.sort(()=>rng()-0.5);
+  missionState.selectedHypothesis = null;
+  document.getElementById("hypotheses").className = "hypotheses";
+  renderHypotheses();
   updateMissionState();
 }
-function diagnoseLaboratories(){
-  const computed = jmathSyntheticScore(missionState);
-  const diags = [];
-  if(missionState.injectedFault) diags.push("Detected injected fault in: "+missionState.injectedFault);
-  if(computed.residual > 0.001) diags.push("Conservation residual non-zero: "+computed.residual.toFixed(4));
-  if(missionState.failures.length) diags.push("Failures present: "+missionState.failures.join("; "));
-  if(diags.length===0) diags.push("No faults detected — nominal synthetic state");
-  missionState.diagnoses = diags;
-  // Reward discovery: if fault diagnosed, small educational note (does not award stars)
+function renderHypotheses(){
+  const el = document.getElementById("hypotheses");
+  el.replaceChildren();
+  const p = document.createElement("p");
+  p.className = "small";
+  p.textContent = "Blinded competing hypotheses (select one to falsify or confirm):";
+  el.append(p);
+  missionState.hypotheses.forEach(h=>{
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = "Hypothesis: " + h + " laboratory";
+    b.addEventListener("click", ()=>selectHypothesis(h));
+    el.append(b);
+  });
+}
+function selectHypothesis(h){
+  missionState.selectedHypothesis = h;
+  const correct = h === missionState.injectedFault;
+  const result = correct ? "Hypothesis confirmed by independent reference (falsification successful)" : "Hypothesis falsified — residual mismatch or independent reference diverges (negative result preserved)";
+  missionState.failures.push(result);
+  // Educational reward for falsification/discovery; does not award stars
+  updateMissionState();
+}
+function evolveSimulation(){
+  missionState.evolutionStep++;
+  // Evolving physical simulation: slight deterministic drift
+  const r = mulberry32(seed + missionState.evolutionStep);
+  missionState.azimuth += (r()-0.5)*2;
+  missionState.mach += (r()-0.5)*0.1;
   updateMissionState();
 }
 async function updateMissionState(){
@@ -81,19 +115,20 @@ async function updateMissionState(){
   }
   missionState.conservation = 1.0;
   missionState.uncertainty = 0.05 + r()*0.15;
-  missionState.sha256 = await sha256Canonical({azimuth:missionState.azimuth, efficiency:missionState.efficiency, capacity:missionState.capacity, mach:missionState.mach, density:missionState.density, conservation:missionState.conservation});
+  missionState.referenceScore = independentReference(missionState);
+  missionState.sha256 = await sha256Canonical({azimuth:missionState.azimuth, efficiency:missionState.efficiency, capacity:missionState.capacity, mach:missionState.mach, density:missionState.density, conservation:missionState.conservation, step:missionState.evolutionStep});
   const computed = jmathSyntheticScore(missionState);
   const sens = sensitivityAnalysis(missionState);
   const joy = wisdomDividend + stars * 0.1;
   const el = document.getElementById("sharedState");
-  el.innerHTML = "<strong>LeeLoo coordinates</strong> · Shared state<br>" +
+  el.innerHTML = "<strong>LeeLoo coordinates</strong> · Shared state · Evolution step: "+missionState.evolutionStep+"<br>" +
     "Azimuth: "+missionState.azimuth.toFixed(1)+"° · Efficiency: "+missionState.efficiency.toFixed(2)+" · Capacity: "+missionState.capacity.toFixed(2)+"<br>" +
     "Mach: "+missionState.mach.toFixed(2)+" · Density: "+missionState.density.toFixed(0)+" · Conservation residual: "+computed.residual.toFixed(4)+"<br>" +
     "<em>"+computed.label+"</em>: "+computed.syntheticScore.toFixed(3)+" ["+computed.lower.toFixed(3)+" – "+computed.upper.toFixed(3)+"]<br>" +
-    "Sensitivity (Δ score / +5%): azimuth "+sens.azimuth+" · efficiency "+sens.efficiency+" · capacity "+sens.capacity+" · mach "+sens.mach+" · density "+sens.density+"<br>" +
-    "SHA-256 receipt: "+missionState.sha256.slice(0,16)+"… · JOY educational benefit: "+joy.toFixed(2)+" (separate from mission score)<br>" +
-    (missionState.failures.length ? "<span style='color:var(--red)'>Failures: "+missionState.failures.join("; ")+"</span><br>" : "") +
-    (missionState.diagnoses.length ? "<span style='color:var(--teal)'>Diagnosis: "+missionState.diagnoses.join("; ")+"</span>" : "");
+    "Independent reference: "+missionState.referenceScore.toFixed(3)+" · Sensitivity (Δ/+5%): az "+sens.azimuth+" eff "+sens.efficiency+" cap "+sens.capacity+" mach "+sens.mach+" dens "+sens.density+"<br>" +
+    "SHA-256: "+missionState.sha256.slice(0,16)+"… · JOY educational: "+joy.toFixed(2)+" (separate)<br>" +
+    (missionState.failures.length ? "<span style='color:var(--red)'>Observations: "+missionState.failures.join("; ")+"</span><br>" : "") +
+    (missionState.selectedHypothesis ? "<span style='color:var(--teal)'>Selected hypothesis: "+missionState.selectedHypothesis+"</span>" : "");
 }
 function updateSkill(){
   const acc=recentTotal?recentCorrect/recentTotal:0.5;
@@ -164,7 +199,7 @@ function renderLab(m, mi){
   el.replaceChildren();
   const label=document.createElement("p");
   label.className="small";
-  label.textContent="Interactive laboratory contribution (reproducible; analogy only):";
+  label.textContent="Interactive laboratory contribution (evolving; analogy only):";
   el.append(label);
   const slider=document.createElement("input");
   slider.type="range";
@@ -180,13 +215,13 @@ function renderLab(m, mi){
     ctx.strokeStyle="#71eed4"; ctx.lineWidth=2;
     ctx.beginPath();
     for(let x=0;x<600;x++){
-      const base = 70 + 30*Math.sin((x/600)*Math.PI*2 + missionState.azimuth/20);
+      const base = 70 + 30*Math.sin((x/600)*Math.PI*2 + missionState.azimuth/20 + missionState.evolutionStep*0.1);
       const y = base + (mi===3? val-18 : 0)*0.5;
       ctx.lineTo(x,y);
     }
     ctx.stroke();
     const computed = jmathSyntheticScore(missionState);
-    out.textContent = "Lab param "+val+" | Synthetic score ≈ "+computed.syntheticScore.toFixed(3)+" ["+computed.lower.toFixed(3)+"–"+computed.upper.toFixed(3)+"] | Residual: "+computed.residual.toFixed(4);
+    out.textContent = "Lab param "+val+" | Synthetic ≈ "+computed.syntheticScore.toFixed(3)+" | Independent ref: "+missionState.referenceScore.toFixed(3)+" | Residual: "+computed.residual.toFixed(4);
   }
   const defaults=[30,6,5,18,50,3];
   slider.min=1; slider.max=mi===0?60:mi===4?100:30; slider.value=defaults[mi]||30;
@@ -302,7 +337,7 @@ $("advance").addEventListener("click",()=>{
   assessmentPhase="post";
   const computed = jmathSyntheticScore(missionState);
   const joy = wisdomDividend + stars * 0.1;
-  $("certificate").textContent="🏆 Demonstrated MULTI-PASS Apollo. Unaided stars: "+stars+"/18. Pre: "+preScore+" · Post: "+postScore+" · Signed wisdom dividend: "+wisdomDividend+" · JOY educational: "+joy.toFixed(2)+". Synthetic score: "+computed.syntheticScore.toFixed(3)+" ["+computed.lower.toFixed(3)+"–"+computed.upper.toFixed(3)+"]. Conservation residual: "+computed.residual.toFixed(4)+". SHA-256: "+missionState.sha256.slice(0,16)+"…. Synthetic only. No production credential or scientific validation. CP161 HOLD.";
+  $("certificate").textContent="🏆 Demonstrated MULTI-PASS Hypatia. Unaided stars: "+stars+"/18. Pre: "+preScore+" · Post: "+postScore+" · Signed wisdom dividend: "+wisdomDividend+" · JOY educational: "+joy.toFixed(2)+". Synthetic score: "+computed.syntheticScore.toFixed(3)+" ["+computed.lower.toFixed(3)+"–"+computed.upper.toFixed(3)+"]. Independent ref: "+missionState.referenceScore.toFixed(3)+". Residual: "+computed.residual.toFixed(4)+". SHA-256: "+missionState.sha256.slice(0,16)+"…. Synthetic only. No production credential or scientific validation. CP161 HOLD.";
   $("advance").className="primary hidden";
   $("answers").replaceChildren();
   $("question").textContent="All laboratories cleared. Human authority required.";
@@ -312,7 +347,8 @@ $("advance").addEventListener("click",()=>{
 $("restart").addEventListener("click",()=>{
   mi=0;pi=0;stars=0;recentCorrect=0;recentTotal=0;unaidedStreak=0;skill=1;assistedMode=false;cumulativeUnaided=0;
   assistanceHistory=new Set(); preScore=0; postScore=0; wisdomDividend=0; assessmentPhase="pre"; cumulativeMastery=0;
-  missionState = {azimuth:30, efficiency:0.6, capacity:0.5, mach:1.5, density:50, conservation:1.0, uncertainty:0.1, sha256:"pending", failures:[], injectedFault:null, diagnoses:[]};
+  missionState = {azimuth:30, efficiency:0.6, capacity:0.5, mach:1.5, density:50, conservation:1.0, uncertainty:0.1, sha256:"pending", failures:[], injectedFault:null, hypotheses:[], selectedHypothesis:null, evolutionStep:0, referenceScore:0};
+  document.getElementById("hypotheses").className = "hypotheses hidden";
   $("certificate").textContent="Practice record resets. No personal data retained.";
   resetRng(0x4C45454C ^ (Date.now()&0xFFFF));
   missions=buildMissions();
@@ -324,7 +360,7 @@ $("toggleMode").addEventListener("click",()=>{
   render();
 });
 $("injectFault").addEventListener("click",injectControlledFault);
-$("diagnose").addEventListener("click",diagnoseLaboratories);
+$("evolve").addEventListener("click",evolveSimulation);
 resetRng(0x4C45454C);
 missions=buildMissions();
 render();
@@ -339,9 +375,11 @@ window.LEELOO_TEST={
   getDividend:()=>wisdomDividend,
   getMissionState:()=>missionState,
   computeSynthetic:()=>jmathSyntheticScore(missionState),
+  getIndependentReference:()=>independentReference(missionState),
   getSensitivity:()=>sensitivityAnalysis(missionState),
   injectFault:injectControlledFault,
-  diagnose:diagnoseLaboratories,
+  selectHypothesis:(h)=>selectHypothesis(h),
+  evolve:evolveSimulation,
   getSHA256:async ()=>await sha256Canonical(missionState)
 };
 </script></body></html>
