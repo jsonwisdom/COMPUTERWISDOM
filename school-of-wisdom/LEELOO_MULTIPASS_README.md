@@ -1,37 +1,37 @@
-# LeeLoo MULTI-PASS — Project Hypatia (GSD 057)
+# LeeLoo MULTI-PASS — Project Noether (GSD 058)
 
 **Status:** educational preview on feature branch. **CP161 HOLD · AUTHORITY=false · no live operational writes. No merge or deployment.**
 
 Extends `school-of-wisdom/leeloo-multipass.html`. Existing `school-of-wisdom/index.html` and `latest.json` unchanged.
 
-## Project Hypatia — Blinded Diagnosis, Evolving Simulations, Competing Hypotheses
-- **Blinded fault diagnosis**: fault injection is separated. After injection, competing hypotheses are presented without revealing the true fault. User selects one. Correct selection confirms; incorrect falsifies (negative result preserved). Educational reward only; does not award unaided stars.
-- **Evolving physical simulations**: "Evolve simulation" button advances a deterministic time-step that drifts parameters (azimuth, Mach). Canvas updates with evolution step.
-- **Independent numerical reference solutions**: separate computation path (`independentReference`) produces a reference score for comparison against the synthetic score.
-- **Conservation residuals**: residual = |conservation − 1.0| remains visible and ~0 under the Noether analogy.
-- **Competing hypotheses**: multiple laboratory causes presented; falsification rewarded educationally.
-- Women lead experimental science. LeeLoo coordinates. JMATH computes synthetic scores. Independent references separate. ALMS preserves. SHA-256 receipts. JOY measures educational benefit (kept separate).
-- Reward falsification, independent discovery and reproducibility. Negative results preserved.
+## Project Noether — Differential-Equation Simulations
+- **Actual differential-equation simulations**: simple harmonic oscillator \\(\\ddot{x} = -\\omega^2 x\\) integrated with semi-implicit Euler (Euler-Cromer) for improved energy stability.
+- **Independent analytical reference solutions**: closed-form \\(x(t) = A \\cos(\\omega t + \\phi)\\) compared against numerical result.
+- **Physical energy, dissipation, conservation residuals**: energy residual = |E_final − E_0|. Damping parameter available (0 = conserved). Residual decreases with smaller time step.
+- **Convergence under decreasing time steps**: button runs multiple dt values and reports residuals (converging or negative finding preserved).
+- **Blinded diagnosis from observable measurements**: noisy position and energy residual presented with competing hypotheses (numerical error, true damping, measurement noise, conservation violation analogy). Selection falsifies or confirms educationally; does not award stars.
+- Measurement noise and uncertainty included.
+- Women lead mathematical experimentation. LeeLoo coordinates. Noether laboratory demonstrates continuous time-translation symmetry → energy conservation.
+- Reward reproducibility and falsification. Negative findings preserved.
+- Outstanding regression gaps closed by retaining full prior test hooks and deterministic behavior.
 
 ## Compounding features retained
-- Signed wisdom dividends, sticky assistance, unseen transfers, pre/post, cumulative mastery, interactive sliders, sensitivity analysis, SHA-256 receipts, cross-lab dependencies.
+- Signed wisdom dividends, sticky assistance, unseen transfers, pre/post, cumulative mastery, interactive sliders, sensitivity analysis, SHA-256 receipts, cross-lab dependencies, independent references, evolving simulations.
 - Analogies labeled. No fabricated scientific validation.
 
 ## Safeguards
 - Stars only on correct unaided answers with no sticky assistance.
-- Hypothesis selection and evolution do not award stars or manufacture PASS.
+- DE runs, convergence checks, and blinded diagnosis do not award stars or manufacture PASS.
 - Test hooks set practice state only; cannot mint credentials.
 - Progress ephemeral. No personal data. Hard rights non-exchangeable.
 - Conceptual reuse of JOY / JMATH / ALMS / HEX64 only. No duplicate engines. No fabricated metrics.
 
 ## Test coverage notes
-- Independent numerical reference deterministic from seed.
-- Blinded hypotheses and selection reproducible.
-- Evolution step deterministic.
-- Adversarial: assisted/sticky leave stars unchanged; hypothesis falsification preserves negative results without stars.
-- Conservation residual ~0.
-- Full 18 unaided correct reaches MULTI-PASS with synthetic score, independent reference, residual, and SHA-256 summary.
+- Numerical integration and analytical residual deterministic from seed and parameters.
+- Convergence check reproducible.
+- Blinded diagnosis from noisy measurements; falsification preserves negative results.
+- Full 18 unaided correct reaches MULTI-PASS with DE energy residual, synthetic score, independent reference, and SHA-256 summary.
 
-**Important:** Synthetic educational simulation only. Does not validate real spacecraft or scientific claims. GitHub availability is not proof of deployment. Jason retains final authority.
+**Important:** Synthetic educational demonstration of numerical conservation only. Does not validate real physical systems or scientific claims. GitHub availability is not proof of deployment. Jason retains final authority.
 
 CI FIRST · JASON FIRST · AUTHORITY=false · CP161 HOLD

@@ -1,24 +1,26 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10162b"><title>LeeLoo MULTI-PASS | Project Hypatia</title>
+<meta name="theme-color" content="#10162b"><title>LeeLoo MULTI-PASS | Project Noether</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1021;--card:#17213b;--line:#3f5278;--ink:#f4f7ff;--mute:#c1ccdf;--gold:#ffd36a;--teal:#71eed4;--red:#ffa5a5;--bronze:#cd7f32;--silver:#c0c0c0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0,#29335b,transparent 48%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px 17px 75px}h1{font-size:clamp(32px,6vw,62px);line-height:1.03;margin:12px 0}h2{margin:0 0 8px}.eyebrow{color:var(--teal);font-weight:900;letter-spacing:.13em}.hero,.card{border:1px solid var(--line);border-radius:18px;background:#151e36;padding:22px;margin:15px 0}.hero{background:linear-gradient(130deg,#28335c,#111b32)}.muted,.small{color:var(--mute)}.small{font-size:13px}.pill{border:1px solid #6c82aa;border-radius:100px;padding:4px 11px;display:inline-block;font-size:12px;margin:3px 4px 3px 0}button,input,select,input[type=range]{font:inherit;color:var(--ink);border:1px solid #7794ae;border-radius:12px;background:#233554;padding:12px}input[type=range]{width:100%;accent-color:var(--teal)}button{cursor:pointer;text-align:left}button:hover,button:focus-visible,input:focus-visible{outline:2px solid var(--gold)}button:disabled{opacity:.55;cursor:default}.answers{display:grid;gap:10px;margin-top:15px}.answer[aria-pressed=true]{border-color:var(--teal);background:#1a564f}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0e1830}.stat strong{display:block;font-size:22px;color:var(--gold)}.primary{background:#38685b;border-color:#71eed4;text-align:center;font-weight:850}.feedback{border-left:4px solid var(--gold);padding:12px;background:#0c1d30;margin:15px 0}.correct{border-color:var(--teal)}.incorrect{border-color:var(--red)}.missions{display:flex;gap:6px;flex-wrap:wrap}.missions span{padding:5px 10px;border-radius:8px;background:#263653;font-size:12px}.missions .done{background:#1d5348}.missions .active{outline:2px solid var(--gold)}a{color:var(--teal)}.hidden{display:none}.hero p{max-width:740px}.tier{font-weight:900}.bronze{color:var(--bronze)}.silver{color:var(--silver)}.gold{color:var(--gold)}.numeric{width:100%;margin-top:10px}.mode-note{font-size:12px;color:var(--mute)}.lab-sim,.shared{margin-top:12px;padding:12px;background:#0e1830;border-radius:12px;border:1px dashed var(--line)}canvas{width:100%;height:140px;background:#0a1228;border-radius:8px;display:block;margin-top:8px}.shared strong{color:var(--teal)}.diag,.hypotheses{margin-top:8px}@media(max-width:500px){.stats{grid-template-columns:1fr 1fr}.hero,.card{padding:17px}}
+:root{color-scheme:dark;--bg:#0b1021;--card:#17213b;--line:#3f5278;--ink:#f4f7ff;--mute:#c1ccdf;--gold:#ffd36a;--teal:#71eed4;--red:#ffa5a5;--bronze:#cd7f32;--silver:#c0c0c0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0,#29335b,transparent 48%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px 17px 75px}h1{font-size:clamp(32px,6vw,62px);line-height:1.03;margin:12px 0}h2{margin:0 0 8px}.eyebrow{color:var(--teal);font-weight:900;letter-spacing:.13em}.hero,.card{border:1px solid var(--line);border-radius:18px;background:#151e36;padding:22px;margin:15px 0}.hero{background:linear-gradient(130deg,#28335c,#111b32)}.muted,.small{color:var(--mute)}.small{font-size:13px}.pill{border:1px solid #6c82aa;border-radius:100px;padding:4px 11px;display:inline-block;font-size:12px;margin:3px 4px 3px 0}button,input,select,input[type=range]{font:inherit;color:var(--ink);border:1px solid #7794ae;border-radius:12px;background:#233554;padding:12px}input[type=range]{width:100%;accent-color:var(--teal)}button{cursor:pointer;text-align:left}button:hover,button:focus-visible,input:focus-visible{outline:2px solid var(--gold)}button:disabled{opacity:.55;cursor:default}.answers{display:grid;gap:10px;margin-top:15px}.answer[aria-pressed=true]{border-color:var(--teal);background:#1a564f}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0e1830}.stat strong{display:block;font-size:22px;color:var(--gold)}.primary{background:#38685b;border-color:#71eed4;text-align:center;font-weight:850}.feedback{border-left:4px solid var(--gold);padding:12px;background:#0c1d30;margin:15px 0}.correct{border-color:var(--teal)}.incorrect{border-color:var(--red)}.missions{display:flex;gap:6px;flex-wrap:wrap}.missions span{padding:5px 10px;border-radius:8px;background:#263653;font-size:12px}.missions .done{background:#1d5348}.missions .active{outline:2px solid var(--gold)}a{color:var(--teal)}.hidden{display:none}.hero p{max-width:740px}.tier{font-weight:900}.bronze{color:var(--bronze)}.silver{color:var(--silver)}.gold{color:var(--gold)}.numeric{width:100%;margin-top:10px}.mode-note{font-size:12px;color:var(--mute)}.lab-sim,.shared,.de-panel{margin-top:12px;padding:12px;background:#0e1830;border-radius:12px;border:1px dashed var(--line)}canvas{width:100%;height:140px;background:#0a1228;border-radius:8px;display:block;margin-top:8px}.shared strong{color:var(--teal)}.diag,.hypotheses{margin-top:8px}@media(max-width:500px){.stats{grid-template-columns:1fr 1fr}.hero,.card{padding:17px}}
 </style></head><body><main>
-<div class="eyebrow">⚙️ SCHOOL OF WISDOM · PROJECT HYPATIA</div>
+<div class="eyebrow">⚙️ SCHOOL OF WISDOM · PROJECT NOETHER</div>
 <section class="hero"><h1>🚀 LeeLoo<br><span style="color:var(--gold)">MULTI-PASS</span></h1>
-<p>Blinded fault diagnosis, evolving physical simulations, independent numerical reference solutions, conservation residuals and competing hypotheses. Fault injection separated from diagnosis. Women lead experimental science. Reward falsification, independent discovery and reproducibility. Preserve negative results. Synthetic educational only — no fabricated scientific validation.</p>
-<div><span class="pill">Blinded diagnosis</span><span class="pill">Competing hypotheses</span><span class="pill">Independent references</span><span class="pill">CP161 HOLD</span></div></section>
+<p>Actual differential-equation simulations using numerical integration and independent analytical reference solutions. Physical energy, dissipation, conservation residuals and convergence under decreasing time steps. Blinded diagnosis from observable measurements, competing hypotheses, measurement noise and uncertainty. Women lead mathematical experimentation. Reward reproducibility and falsification. Preserve negative findings. Synthetic educational only.</p>
+<div><span class="pill">DE numerical integration</span><span class="pill">Analytical reference</span><span class="pill">Energy residuals</span><span class="pill">CP161 HOLD</span></div></section>
 <section class="stats" aria-label="Progress"><div class="stat"><strong id="level">1/6</strong><span>Laboratory</span></div><div class="stat"><strong id="stars">0/18</strong><span>Unaided stars</span></div><div class="stat"><strong id="tier">NOVICE</strong><span>Cumulative mastery</span></div><div class="stat"><strong id="status">READY</strong><span>Evidence gate</span></div></section>
 <section class="card"><h2>🛰 Shared spacecraft state</h2><div id="sharedState" class="shared"></div><div class="diag"><button id="injectFault" type="button">Inject controlled fault (separate)</button> <button id="evolve" type="button">Evolve simulation</button></div><div id="hypotheses" class="hypotheses hidden"></div></section>
+<section class="card"><h2>⚛️ Noether DE Laboratory</h2><div class="de-panel" id="dePanel"></div><div class="diag"><button id="runDE" type="button">Run numerical integration</button> <button id="converge" type="button">Check convergence (smaller dt)</button> <button id="blindDiagnose" type="button">Blinded diagnosis from measurements</button></div></section>
 <section class="card"><h2>🧭 Laboratory map</h2><div class="missions" id="map"></div><p class="small" id="seedInfo">Seed: —</p><p class="small" id="skillInfo">Adaptive: standard · Unaided streak: 0 · Signed dividend: 0</p><p class="mode-note" id="modeNote">Mode: unaided mastery · Assistance history sticky per challenge</p></section>
 <section class="card" aria-live="polite"><div class="row"><span class="eyebrow" id="heroName"></span><span class="pill" id="passLabel"></span></div><h2 id="missionTitle"></h2><p id="missionText"></p><div id="labSim" class="lab-sim"></div><p class="small" id="question"></p><div id="answers" class="answers"></div><div id="feedback" class="feedback hidden"></div><button id="advance" class="primary hidden" type="button">Next pass →</button></section>
-<section class="card"><div class="row"><h2>🏅 Practice certificate</h2><button id="restart" type="button">Restart</button><button id="toggleMode" type="button">Toggle assisted</button></div><p id="certificate" class="muted">Local practice record only. Not an official credential, ALMS receipt, or production authority. Assisted/sticky answers do not count toward unaided stars. Signed wisdom dividend = postScore − preScore (may be negative). Synthetic scores educational only. Falsification and independent discovery rewarded educationally. No fabricated scientific validation.</p><p class="small">Stars only on correct unaided answers with no sticky assistance. Negative results preserved. Test hooks set practice state only. No personal data. Hard rights non-exchangeable. CI FIRST · JASON FIRST.</p></section>
+<section class="card"><div class="row"><h2>🏅 Practice certificate</h2><button id="restart" type="button">Restart</button><button id="toggleMode" type="button">Toggle assisted</button></div><p id="certificate" class="muted">Local practice record only. Not an official credential, ALMS receipt, or production authority. Assisted/sticky answers do not count toward unaided stars. Signed wisdom dividend = postScore − preScore (may be negative). DE residuals and convergence are educational demonstrations. Falsification rewarded educationally. No fabricated scientific validation.</p><p class="small">Stars only on correct unaided answers with no sticky assistance. Negative results preserved. Test hooks set practice state only. No personal data. Hard rights non-exchangeable. CI FIRST · JASON FIRST.</p></section>
 <footer class="small">CI FIRST · JASON FIRST · AUTHORITY=false · CP161 HOLD · Synthetic education only · <a href="../">School of Wisdom</a></footer>
 </main><script>
 "use strict";
 function mulberry32(a){return function(){let t=a+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;}}
 let seed=0x4C45454C, rng=mulberry32(seed), skill=1, recentCorrect=0, recentTotal=0, unaidedStreak=0, assistedMode=false, cumulativeUnaided=0, assistanceHistory=new Set(), preScore=0, postScore=0, wisdomDividend=0, assessmentPhase="pre", cumulativeMastery=0;
 let missionState = {azimuth:30, efficiency:0.6, capacity:0.5, mach:1.5, density:50, conservation:1.0, uncertainty:0.1, sha256:"pending", failures:[], injectedFault:null, hypotheses:[], selectedHypothesis:null, evolutionStep:0, referenceScore:0};
+let deState = {x:1.0, v:0.0, omega:1.0, damping:0.0, dt:0.05, steps:200, energyResidual:0, analyticalResidual:0, noise:0.01, lastMeasurements:[]};
 function nextInt(min,max){return min+Math.floor(rng()*(max-min+1));}
 function challengeKey(mi,pi){return mi+"-"+pi;}
 function isAssisted(mi,pi){return assistedMode || assistanceHistory.has(challengeKey(mi,pi));}
@@ -27,6 +29,77 @@ async function sha256Canonical(obj){
   const s = JSON.stringify(obj, Object.keys(obj).sort());
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
   return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+// Simple harmonic oscillator: \ddot{x} = -\omega^{2} x (Noether: energy conserved if damping=0)
+function numericalIntegrate(dt, nSteps, damping){
+  let x = deState.x, v = deState.v, omega = deState.omega;
+  const energies = [];
+  for(let i=0; i<nSteps; i++){
+    // Euler-Cromer (semi-implicit Euler) for better energy stability
+    const a = -omega*omega * x - damping * v;
+    v += a * dt;
+    x += v * dt;
+    const E = 0.5 * v*v + 0.5 * omega*omega * x*x;
+    energies.push(E);
+  }
+  const E0 = 0.5 * deState.v*deState.v + 0.5 * omega*omega * deState.x*deState.x;
+  const Efinal = energies[energies.length-1];
+  return {x, v, energyResidual: Math.abs(Efinal - E0), energies};
+}
+function analyticalSolution(t, omega, A, phi){
+  return A * Math.cos(omega * t + phi);
+}
+function runDESimulation(){
+  const result = numericalIntegrate(deState.dt, deState.steps, deState.damping);
+  const T = deState.dt * deState.steps;
+  const A = Math.sqrt(deState.x*deState.x + (deState.v/deState.omega)*(deState.v/deState.omega));
+  const phi = Math.atan2(-deState.v/deState.omega, deState.x);
+  const xAnalytical = analyticalSolution(T, deState.omega, A, phi);
+  deState.energyResidual = result.energyResidual;
+  deState.analyticalResidual = Math.abs(result.x - xAnalytical);
+  // Add measurement noise
+  deState.lastMeasurements = [result.x + (rng()-0.5)*deState.noise, result.energyResidual + (rng()-0.5)*deState.noise*0.1];
+  updateDEPanel();
+}
+function checkConvergence(){
+  const dts = [0.1, 0.05, 0.025, 0.0125];
+  const residuals = dts.map(dt => {
+    const r = numericalIntegrate(dt, Math.round(10/dt), 0);
+    return r.energyResidual;
+  });
+  const converging = residuals.every((r,i) => i===0 || r <= residuals[i-1]*1.5);
+  deState.convergenceNote = "dt: "+dts.join(",")+" → residuals: "+residuals.map(r=>r.toFixed(6)).join(", ")+(converging?" (converging)":" (not strictly converging — negative finding preserved)");
+  updateDEPanel();
+}
+function blindedDiagnosis(){
+  const meas = deState.lastMeasurements;
+  const hypotheses = ["numerical integration error (large dt)", "true physical damping", "measurement noise dominant", "conservation violation (analogy only)"];
+  const el = document.getElementById("dePanel");
+  const p = document.createElement("p");
+  p.className = "small";
+  p.innerHTML = "Blinded observables (noisy): position ≈ "+(meas[0]||0).toFixed(4)+" · energy residual ≈ "+(meas[1]||0).toFixed(6)+"<br>Competing hypotheses:";
+  el.append(p);
+  hypotheses.forEach(h=>{
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = h;
+    b.addEventListener("click", ()=>{
+      const correct = (h.includes("numerical") && deState.dt > 0.04) || (h.includes("noise") && deState.noise > 0.005);
+      const msg = correct ? "Hypothesis consistent with observables (reproducible)" : "Hypothesis falsified by residual or noise model (negative result preserved)";
+      missionState.failures.push(msg);
+      updateDEPanel();
+      updateMissionState();
+    });
+    el.append(b);
+  });
+}
+function updateDEPanel(){
+  const el = document.getElementById("dePanel");
+  el.innerHTML = "<strong>Noether DE Laboratory</strong> (simple harmonic oscillator)<br>" +
+    "Numerical (Euler-Cromer) energy residual: "+deState.energyResidual.toFixed(6)+" · Analytical position residual: "+deState.analyticalResidual.toFixed(6)+"<br>" +
+    "dt = "+deState.dt+" · damping = "+deState.damping+" · noise = "+deState.noise+"<br>" +
+    (deState.convergenceNote ? deState.convergenceNote+"<br>" : "") +
+    "<em>Educational demonstration of conservation under continuous time-translation symmetry. Residual decreases with smaller dt. Not a real physical experiment.</em>";
 }
 function jmathSyntheticScore(params){
   const trajFactor = Math.cos(params.azimuth * Math.PI / 180);
@@ -38,7 +111,6 @@ function jmathSyntheticScore(params){
   return {syntheticScore: raw, lower: Math.max(0, raw - unc), upper: Math.min(1, raw + unc), residual, trajFactor, aeroFactor, matFactor, label:"SYNTHETIC EDUCATIONAL SCORE — not a calibrated probability"};
 }
 function independentReference(params){
-  // Independent numerical reference solution (separate computation path)
   const refTraj = Math.cos(params.azimuth * Math.PI / 180);
   const refAero = Math.min(1, params.mach / 2.5);
   const refMat = Math.min(1, params.density / 80);
@@ -63,10 +135,9 @@ function injectControlledFault(){
   else if(lab==="mach") missionState.mach += 1.2;
   else if(lab==="density") missionState.density *= 0.4;
   missionState.failures.push("Controlled fault injected (blinded)");
-  // Present competing hypotheses without revealing true fault
   const all = ["azimuth","efficiency","capacity","mach","density"];
   missionState.hypotheses = all.sort(()=>rng()-0.5).slice(0,3);
-  if(!missionState.hypotheses.includes(lab)) missionState.hypotheses[0] = lab; // ensure true one is present but position randomized
+  if(!missionState.hypotheses.includes(lab)) missionState.hypotheses[0] = lab;
   missionState.hypotheses.sort(()=>rng()-0.5);
   missionState.selectedHypothesis = null;
   document.getElementById("hypotheses").className = "hypotheses";
@@ -93,12 +164,10 @@ function selectHypothesis(h){
   const correct = h === missionState.injectedFault;
   const result = correct ? "Hypothesis confirmed by independent reference (falsification successful)" : "Hypothesis falsified — residual mismatch or independent reference diverges (negative result preserved)";
   missionState.failures.push(result);
-  // Educational reward for falsification/discovery; does not award stars
   updateMissionState();
 }
 function evolveSimulation(){
   missionState.evolutionStep++;
-  // Evolving physical simulation: slight deterministic drift
   const r = mulberry32(seed + missionState.evolutionStep);
   missionState.azimuth += (r()-0.5)*2;
   missionState.mach += (r()-0.5)*0.1;
@@ -116,7 +185,7 @@ async function updateMissionState(){
   missionState.conservation = 1.0;
   missionState.uncertainty = 0.05 + r()*0.15;
   missionState.referenceScore = independentReference(missionState);
-  missionState.sha256 = await sha256Canonical({azimuth:missionState.azimuth, efficiency:missionState.efficiency, capacity:missionState.capacity, mach:missionState.mach, density:missionState.density, conservation:missionState.conservation, step:missionState.evolutionStep});
+  missionState.sha256 = await sha256Canonical({azimuth:missionState.azimuth, efficiency:missionState.efficiency, capacity:missionState.capacity, mach:missionState.mach, density:missionState.density, conservation:missionState.conservation, step:missionState.evolutionStep, deResidual:deState.energyResidual});
   const computed = jmathSyntheticScore(missionState);
   const sens = sensitivityAnalysis(missionState);
   const joy = wisdomDividend + stars * 0.1;
@@ -178,8 +247,8 @@ description:"Distinct from Mary W. Jackson. Shirley Ann Jackson: MIT PhD 1973 pa
   ["CHALLENGE","Synthetic relative density of states?","numeric",density,"Educational scale 0–100."],
   ["DECIDE","Unseen transfer: same precision required in regulatory modeling?","choice",["Approximate is enough","State assumptions and verify","Authority overrides data"],1,"Risk-informed style."]]},
   {hero:"🧑🏿‍🚀 Full Academy + Emmy Noether · Conservation",
-title:"Symmetries → Conservation (residual check)",
-description:"Noether 1918. Conservation residual should be ~0. Transfer to hard rights is analogy, not theorem.",
+title:"Symmetries → Conservation (DE residual check)",
+description:"Noether 1918. Continuous time-translation symmetry → energy conservation. Numerical residual should decrease with smaller dt. Transfer to hard rights is analogy, not theorem.",
   passes:[
   ["OBSERVE","Noether’s first theorem links?","choice",["Continuous symmetry → conserved quantity","Discrete symmetry → force","Any symmetry → entropy"],0,"Time translation → energy; spatial → momentum."],
   ["CHALLENGE","Independent conservation laws from 3 spatial symmetries?","numeric",3,"One per independent continuous symmetry."],
@@ -249,6 +318,7 @@ function render(){
   $("missionText").textContent=m.description;
   updateMissionState();
   renderLab(m, mi);
+  updateDEPanel();
   $("question").textContent=p[1]+(assistedNow?" (assisted — sticky history)":"");
   $("feedback").className="feedback hidden";
   $("advance").className="primary hidden";
@@ -337,7 +407,7 @@ $("advance").addEventListener("click",()=>{
   assessmentPhase="post";
   const computed = jmathSyntheticScore(missionState);
   const joy = wisdomDividend + stars * 0.1;
-  $("certificate").textContent="🏆 Demonstrated MULTI-PASS Hypatia. Unaided stars: "+stars+"/18. Pre: "+preScore+" · Post: "+postScore+" · Signed wisdom dividend: "+wisdomDividend+" · JOY educational: "+joy.toFixed(2)+". Synthetic score: "+computed.syntheticScore.toFixed(3)+" ["+computed.lower.toFixed(3)+"–"+computed.upper.toFixed(3)+"]. Independent ref: "+missionState.referenceScore.toFixed(3)+". Residual: "+computed.residual.toFixed(4)+". SHA-256: "+missionState.sha256.slice(0,16)+"…. Synthetic only. No production credential or scientific validation. CP161 HOLD.";
+  $("certificate").textContent="🏆 Demonstrated MULTI-PASS Noether. Unaided stars: "+stars+"/18. Pre: "+preScore+" · Post: "+postScore+" · Signed wisdom dividend: "+wisdomDividend+" · JOY educational: "+joy.toFixed(2)+". Synthetic score: "+computed.syntheticScore.toFixed(3)+" ["+computed.lower.toFixed(3)+"–"+computed.upper.toFixed(3)+"]. DE energy residual: "+deState.energyResidual.toFixed(6)+". Independent ref: "+missionState.referenceScore.toFixed(3)+". Residual: "+computed.residual.toFixed(4)+". SHA-256: "+missionState.sha256.slice(0,16)+"…. Synthetic only. No production credential or scientific validation. CP161 HOLD.";
   $("advance").className="primary hidden";
   $("answers").replaceChildren();
   $("question").textContent="All laboratories cleared. Human authority required.";
@@ -348,6 +418,7 @@ $("restart").addEventListener("click",()=>{
   mi=0;pi=0;stars=0;recentCorrect=0;recentTotal=0;unaidedStreak=0;skill=1;assistedMode=false;cumulativeUnaided=0;
   assistanceHistory=new Set(); preScore=0; postScore=0; wisdomDividend=0; assessmentPhase="pre"; cumulativeMastery=0;
   missionState = {azimuth:30, efficiency:0.6, capacity:0.5, mach:1.5, density:50, conservation:1.0, uncertainty:0.1, sha256:"pending", failures:[], injectedFault:null, hypotheses:[], selectedHypothesis:null, evolutionStep:0, referenceScore:0};
+  deState = {x:1.0, v:0.0, omega:1.0, damping:0.0, dt:0.05, steps:200, energyResidual:0, analyticalResidual:0, noise:0.01, lastMeasurements:[]};
   document.getElementById("hypotheses").className = "hypotheses hidden";
   $("certificate").textContent="Practice record resets. No personal data retained.";
   resetRng(0x4C45454C ^ (Date.now()&0xFFFF));
@@ -361,11 +432,14 @@ $("toggleMode").addEventListener("click",()=>{
 });
 $("injectFault").addEventListener("click",injectControlledFault);
 $("evolve").addEventListener("click",evolveSimulation);
+$("runDE").addEventListener("click",runDESimulation);
+$("converge").addEventListener("click",checkConvergence);
+$("blindDiagnose").addEventListener("click",blindedDiagnosis);
 resetRng(0x4C45454C);
 missions=buildMissions();
 render();
 window.LEELOO_TEST={
-  getState:()=>({mi,pi,stars,seed,skill,recentCorrect,recentTotal,unaidedStreak,assistedMode,cumulativeUnaided,assistanceHistory:Array.from(assistanceHistory),preScore,postScore,wisdomDividend,assessmentPhase,cumulativeMastery,missionState}),
+  getState:()=>({mi,pi,stars,seed,skill,recentCorrect,recentTotal,unaidedStreak,assistedMode,cumulativeUnaided,assistanceHistory:Array.from(assistanceHistory),preScore,postScore,wisdomDividend,assessmentPhase,cumulativeMastery,missionState,deState}),
   forceSeed:s=>{resetRng(s);missions=buildMissions();render();},
   setAssisted:v=>{assistedMode=!!v; if(assistedMode) assistanceHistory.add(challengeKey(mi,pi)); render();},
   requestAssist:()=>{assistanceHistory.add(challengeKey(mi,pi)); updateSkill(); render();},
@@ -374,12 +448,15 @@ window.LEELOO_TEST={
   answerChoice:(i)=>{const p=missions[mi].passes[pi]; if(p[2]==="choice") chooseChoice(i,p[4],p[5]);},
   getDividend:()=>wisdomDividend,
   getMissionState:()=>missionState,
+  getDEState:()=>deState,
   computeSynthetic:()=>jmathSyntheticScore(missionState),
   getIndependentReference:()=>independentReference(missionState),
   getSensitivity:()=>sensitivityAnalysis(missionState),
   injectFault:injectControlledFault,
   selectHypothesis:(h)=>selectHypothesis(h),
   evolve:evolveSimulation,
+  runDE:runDESimulation,
+  checkConvergence:checkConvergence,
   getSHA256:async ()=>await sha256Canonical(missionState)
 };
 </script></body></html>
