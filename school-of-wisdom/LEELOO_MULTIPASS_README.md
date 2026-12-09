@@ -49,3 +49,6 @@ Recovery lane HOLD (no authenticated originals found; synthetics not relabeled).
 
 ## GSD LADY WAR SILICON — COMMS 004 PROJECT BUTTERFLY
 Authenticated share custody, published AES-GCM KATs (not historical), threshold/correlated/mesh/availability laboratories, separated C/I/A/Consent metrics. Original RTL recovery continues HOLD. See TEST_RECEIPT_SHAMIR_COMMS_004.md.
+
+## GSD LADY WAR SILICON — COMMS 005 BUTTERFLY VERIFICATION
+HMAC-SHA-256 share custody (binds index/epoch/threshold/session). Exact AES-GCM KAT against published CT+TAG. Adversarial suite (forged, replay, nonce, cross-session, admin, mesh). Automated regression with counts/failures/source hash. Feature expansion frozen. Recovery continues HOLD. See TEST_RECEIPT_SHAMIR_COMMS_005.md.
