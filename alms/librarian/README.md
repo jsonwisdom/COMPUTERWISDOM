@@ -13,7 +13,13 @@ Requires Node.js 22+, no NPM dependencies.
     node --test alms/librarian/tests/librarian.test.mjs
     node alms/librarian/librarian.mjs alms/librarian/fixtures.json ./librarian-output
 
-The second command writes pulse-0001.json and history.json to a local directory. Each subsequent run increments the checkpoint. Inputs are read-only. Reports are metadata only; they contain hashes and provenance pointers, not original source bodies.
+The second command writes pulse-0001.json and history.json to a local directory. Each subsequent run increments the checkpoint.
+
+Search the verified local index without regenerating a pulse:
+
+    node alms/librarian/librarian.mjs --query ./librarian-output council-A
+
+Search returns provenance pointers, hashes and disposition, never verdicts. It checks local checkpoint history and stored report integrity before displaying results. Inputs are read-only. Reports are metadata only; they contain hashes and provenance pointers, not original source bodies.
 
 ## Input fields
 JSON array. Each artifact requires:
