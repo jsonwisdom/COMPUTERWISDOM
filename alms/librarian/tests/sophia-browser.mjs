@@ -52,6 +52,17 @@ try{
   check('restart-revokes-local-selection',!(await page.locator('#consent').isChecked()));
   check('no-browser-errors',result.errors.length===0);
   check('no-external-requests',result.externalRequests.length===0);
+  await page.locator('#listen').click();
+  check('mic-consent-required',(await page.locator('#voice-status').innerText()).includes('Explicit consent'));
+  await page.locator('#transcript').fill('next');
+  await page.locator('#apply-command').click();
+  await page.waitForFunction(()=>document.querySelector('#voice-receipt').textContent.length===64);
+  check('typed-confirmed-command',(await page.locator('#stage').innerText())==='FOLD');
+  check('hex64-command-receipt',/^[a-f0-9]{64}$/.test(await page.locator('#voice-receipt').innerText()));
+  await page.locator('#transcript').fill('deploy');
+  await page.locator('#apply-command').click();
+  check('privileged-command-rejected',(await page.locator('#voice-status').innerText()).includes('Unsupported'));
+  check('no-external-requests-after-commands',result.externalRequests.length===0);
   result.passed=true;
 }catch(e){result.errors.push(e.stack||String(e));process.exitCode=1}
 finally{
