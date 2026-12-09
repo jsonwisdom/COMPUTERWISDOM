@@ -51,3 +51,7 @@ export function integrateRK4(x0, v0, omega, damping, dt, nSteps) {
   }
   return { x, v, energies, ops };
 }
+
+function acceleration(x, v, omega, damping) {
+  return -omega * omega * x - damping * v;
+}
