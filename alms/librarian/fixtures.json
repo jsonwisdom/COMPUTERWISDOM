@@ -1,0 +1,50 @@
+[
+  {
+    "id": "synthetic-council-A",
+    "source": "synthetic/council-metric.json",
+    "revision": "rev-1",
+    "title": "Council figure January",
+    "content": "Council declared 10 accepted records",
+    "claim_id": "accepted-records",
+    "scope": "council-A",
+    "valid_from": "2026-01-01",
+    "valid_to": "2026-01-31",
+    "value": 10,
+    "unit": "records",
+    "denominator": 100,
+    "disposition": "PASS",
+    "links": [
+      "synthetic-council-B"
+    ]
+  },
+  {
+    "id": "synthetic-council-B",
+    "source": "synthetic/council-metric-B.json",
+    "revision": "rev-1",
+    "title": "Council figure conflicting",
+    "content": "Council declared 12 accepted records",
+    "claim_id": "accepted-records",
+    "scope": "council-A",
+    "valid_from": "2026-01-01",
+    "valid_to": "2026-01-31",
+    "value": 12,
+    "unit": "records",
+    "denominator": 100,
+    "disposition": "HOLD"
+  },
+  {
+    "id": "synthetic-council-C",
+    "source": "synthetic/council-metric.json",
+    "revision": "rev-2",
+    "title": "Council February update",
+    "content": "Council declared 14 accepted records",
+    "claim_id": "accepted-records",
+    "scope": "council-A",
+    "valid_from": "2026-02-01",
+    "valid_to": "2026-02-28",
+    "value": 14,
+    "unit": "records",
+    "denominator": 100,
+    "disposition": "PASS"
+  }
+]
