@@ -79,3 +79,15 @@ test('query rejects tampered previous report and accepts intact persisted index'
     assert.throws(()=>searchLocal(dir,'Constitutional'),/content mismatch/);
   }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+import {informationExperiment} from '../information.mjs';
+test('014 exact information, redundancy, replay and fair allocation',()=>{
+ const a=informationExperiment(.8,true),b=informationExperiment(.8,false),rev=informationExperiment(.8,false,[6,5,4,3,2,1,0]);
+ const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-12);
+ near(a.mutualInformation,1+.8*Math.log2(.8)+.2*Math.log2(.2));
+ near(a.mass,1);near(b.mass,1);near(b.mutualInformation,rev.mutualInformation);
+ for(const z of [a,b,rev]){near(z.marginal.reduce((s,v)=>s+v.bits,0),z.mutualInformation);near(z.fair.reduce((s,v)=>s+v.bits,0),z.mutualInformation);for(const v of z.fair)near(v.bits,z.mutualInformation/7)}
+ assert.deepEqual(b,informationExperiment(.8,false));assert.ok(b.mutualInformation>a.mutualInformation);
+ near(informationExperiment(.5).mutualInformation,0);near(informationExperiment(1).mutualInformation,1);
+ assert.throws(()=>informationExperiment(NaN));assert.throws(()=>informationExperiment(.8,false,[0,0,1,2,3,4,5]));
+});
