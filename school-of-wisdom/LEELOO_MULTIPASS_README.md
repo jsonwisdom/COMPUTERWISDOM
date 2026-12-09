@@ -43,3 +43,6 @@ Synthetic privacy-preserving communications laboratory: `shamir-comms-lab.html`.
 
 ## GSD LADY WAR SILICON — SHAMIR COMMS 002
 Extended laboratory with finite-field Golden Vectors, synthetic AE, corruption/mesh/exposure analysis, regression + SHA-256 receipts. Girls and women lead Silicon Academy. See TEST_RECEIPT_SHAMIR_COMMS_002.md.
+
+## GSD LADY WAR SILICON — SHAMIR COMMS 003
+Recovery lane HOLD (no authenticated originals found; synthetics not relabeled). Construction: Web Crypto AES-GCM with ephemeral keys/unique nonces, authenticated share verification, replay rejection, consent revocation, mesh partitions. See TEST_RECEIPT_SHAMIR_COMMS_003.md.

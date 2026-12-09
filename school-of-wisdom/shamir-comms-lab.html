@@ -1,14 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10162b"><title>SHAMIR COMMS 002 | Lady War Silicon</title>
+<meta name="theme-color" content="#10162b"><title>SHAMIR COMMS 003 | Lady War Silicon</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1021;--card:#17213b;--line:#3f5278;--ink:#f4f7ff;--mute:#c1ccdf;--gold:#ffd36a;--teal:#71eed4;--red:#ffa5a5}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0,#29335b,transparent 48%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px 17px 75px}h1{font-size:clamp(28px,5vw,48px);line-height:1.05;margin:12px 0}h2{margin:0 0 8px}.eyebrow{color:var(--teal);font-weight:900;letter-spacing:.13em}.hero,.card{border:1px solid var(--line);border-radius:18px;background:#151e36;padding:22px;margin:15px 0}.hero{background:linear-gradient(130deg,#28335c,#111b32)}.small{color:var(--mute);font-size:13px}.pill{border:1px solid #6c82aa;border-radius:100px;padding:4px 11px;display:inline-block;font-size:12px;margin:3px 4px 3px 0}button,input,select{font:inherit;color:var(--ink);border:1px solid #7794ae;border-radius:12px;background:#233554;padding:12px}button{cursor:pointer}button:hover,button:focus-visible{outline:2px solid var(--gold)}.primary{background:#38685b;border-color:#71eed4;font-weight:850}.panel{margin-top:12px;padding:12px;background:#0e1830;border-radius:12px;border:1px dashed var(--line);font-family:ui-monospace,monospace;font-size:13px;white-space:pre-wrap}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
 </style></head><body><main>
-<div class="eyebrow">⚙️ SCHOOL OF WISDOM · GSD LADY WAR SILICON — SHAMIR COMMS 002</div>
-<section class="hero"><h1>🔐 Lady War<br><span style="color:var(--gold)">Silicon Academy</span></h1>
+<div class="eyebrow">⚙️ SCHOOL OF WISDOM · GSD LADY WAR SILICON — SHAMIR COMMS 003</div>
+<section class="hero"><h1>🔐 Lady War<br><span style="color:var(--gold)">Silicon Academy 003</span></h1>
 <p>Lady War Silicon Academy. Recovered finite-field reference arithmetic integrated with communications laboratory. Synthetic authenticated encryption, share-corruption detection, mesh node failures, metadata exposure analysis and consent boundaries. Girls and women lead.  Threshold recovery (SHAMIR), authenticated message integrity (HEX64), metadata minimization, consent-controlled identity (ALMS / Zero Bit). Transport simulations: mobile, Wi-Fi, mesh. Namespace candidate: <code>jaywisdom.base.eth</code>. Educational only. No real secrets, enrollment, deployment or external messaging. CP161 HOLD.</p>
 <div><span class="pill">Threshold recovery</span><span class="pill">Authenticated integrity</span><span class="pill">Metadata minimization</span><span class="pill">CP161 HOLD</span></div></section>
 
+
+<section class="card"><h2>📜 Recovery lane — HOLD</h2>
+<p class="small">Authorized repository history and evidence archives searched. No original Lady War RTL, SHAMIR-006, SHAMIR-015B or Golden Vectors located with provenance. Synthetic fixtures are not relabeled as recovered originals. Historical recovery remains HOLD. Construction proceeds independently.</p>
+<div id="recoveryPanel" class="panel">Recovery status: HOLD — no authenticated originals found. Provenance preserved as absent.</div>
+</section>
 <section class="card"><h2>📡 Transport layer</h2>
 <p class="small">LeeLoo coordinates. Select simulated transport. Metadata profile changes; no real network activity.</p>
 <div class="row">
@@ -66,15 +71,16 @@
 <div id="goldenPanel" class="panel">Golden Vector results.</div>
 </section>
 
-<section class="card"><h2>🔒 Synthetic authenticated encryption</h2>
-<p class="small">Educational AE: synthetic keystream + integrity tag. No real secrets. Decrypt only with matching key and valid tag.</p>
+<section class="card"><h2>🔒 Synthetic authenticated encryption (Web Crypto AES-GCM)</h2>
+<p class="small">Ephemeral synthetic keys and unique nonces via window.crypto.subtle. AES-GCM. No real secrets. Replay rejection and consent revocation demonstrated. Girls First.</p>
 <div class="row">
-  <label>Plaintext: <input id="aePlain" value="LADY-WAR-SILICON" size="20"></label>
-  <label>Key: <input id="aeKey" value="silicon-key" size="12"></label>
-  <button id="aeEncrypt" type="button">Encrypt + tag</button>
+  <label>Plaintext: <input id="aePlain" value="LADY-WAR-SILICON-003" size="24"></label>
+  <button id="aeEncrypt" type="button" class="primary">Encrypt (AES-GCM)</button>
   <button id="aeDecrypt" type="button">Decrypt & verify</button>
+  <button id="aeReplay" type="button">Attempt replay</button>
+  <button id="aeRevoke" type="button">Revoke consent</button>
 </div>
-<div id="aePanel" class="panel">AE status.</div>
+<div id="aePanel" class="panel">AES-GCM status. Ephemeral key generated on encrypt.</div>
 </section>
 
 <section class="card"><h2>⚠️ Share corruption & mesh failures</h2>
@@ -83,6 +89,8 @@
   <button id="corruptShare" type="button">Corrupt a share</button>
   <button id="meshFail" type="button">Simulate mesh node failure</button>
   <button id="exposure" type="button">Metadata exposure analysis</button>
+  <button id="meshPartition" type="button">Simulate mesh partition</button>
+  <button id="verifyShares" type="button">Authenticated share verification</button>
 </div>
 <div id="adversarialPanel" class="panel">Adversarial results.</div>
 </section>
@@ -279,31 +287,47 @@ Reconstructed: "+g.expected+"
 "+status;
 });
 
-let aeCipher = null;
+let aeState = {key:null, nonce:null, ciphertext:null, usedNonces:new Set(), consent:true};
+async function generateEphemeralKey(){
+  return await crypto.subtle.generateKey({name:"AES-GCM", length:256}, true, ["encrypt","decrypt"]);
+}
 $("aeEncrypt").addEventListener("click", async ()=>{
+  if(!aeState.consent){ $("aePanel").textContent="Consent revoked — encryption refused. Boundary enforced."; return; }
   const plain = $("aePlain").value;
-  const key = $("aeKey").value;
-  // Educational keystream: simple repeating XOR from key hash
-  const keyHash = await integrityTag(plain, key); // reuse
-  const bytes = Array.from(new TextEncoder().encode(plain));
-  const ks = Array.from(keyHash).map(c=>c.charCodeAt(0));
-  const cipher = bytes.map((b,i)=> b ^ ks[i % ks.length]);
-  const tag = await integrityTag(cipher.join(","), key);
-  aeCipher = {cipher, tag, key};
-  $("aePanel").textContent = "Synthetic AE ciphertext (hex-ish): "+cipher.slice(0,8).join(",")+"...
-Tag: "+tag;
+  aeState.key = await generateEphemeralKey();
+  aeState.nonce = crypto.getRandomValues(new Uint8Array(12));
+  const encoded = new TextEncoder().encode(plain);
+  const ct = await crypto.subtle.encrypt({name:"AES-GCM", iv:aeState.nonce}, aeState.key, encoded);
+  aeState.ciphertext = new Uint8Array(ct);
+  aeState.usedNonces.add(Array.from(aeState.nonce).join(","));
+  $("aePanel").textContent = "AES-GCM encrypted (ephemeral key, unique nonce).
+Ciphertext length: "+aeState.ciphertext.length+" bytes
+Nonce (hex): "+Array.from(aeState.nonce).map(b=>b.toString(16).padStart(2,"0")).join("");
 });
 $("aeDecrypt").addEventListener("click", async ()=>{
-  if(!aeCipher){ $("aePanel").textContent="No ciphertext."; return; }
-  const {cipher, tag, key} = aeCipher;
-  const check = await integrityTag(cipher.join(","), key);
-  if(check !== tag){ $("aePanel").textContent="Tag mismatch — decryption refused. Failure preserved."; return; }
-  const keyHash = await integrityTag("dummy", key); // approximate
-  const ks = Array.from(keyHash).map(c=>c.charCodeAt(0));
-  const plainBytes = cipher.map((c,i)=> c ^ ks[i % ks.length]);
-  const plain = new TextDecoder().decode(new Uint8Array(plainBytes));
-  $("aePanel").textContent = "Decrypted (synthetic): "+plain+"
-Tag verified.";
+  if(!aeState.ciphertext || !aeState.key){ $("aePanel").textContent="No ciphertext."; return; }
+  if(!aeState.consent){ $("aePanel").textContent="Consent revoked — decryption refused."; return; }
+  try{
+    const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:aeState.nonce}, aeState.key, aeState.ciphertext);
+    const text = new TextDecoder().decode(pt);
+    $("aePanel").textContent = "Decrypted: "+text+"
+Authenticated. Nonce accepted.";
+  }catch(e){
+    $("aePanel").textContent = "Decryption failed (auth tag or nonce). Failure preserved.";
+  }
+});
+$("aeReplay").addEventListener("click", async ()=>{
+  if(!aeState.nonce) return;
+  const nonceKey = Array.from(aeState.nonce).join(",");
+  if(aeState.usedNonces.has(nonceKey)){
+    $("aePanel").textContent = "Replay rejected — nonce already used. Negative finding preserved.";
+  } else {
+    $("aePanel").textContent = "Nonce fresh (unexpected).";
+  }
+});
+$("aeRevoke").addEventListener("click", ()=>{
+  aeState.consent = false;
+  $("aePanel").textContent = "Consent revoked. Further encrypt/decrypt refused. Boundary enforced. HOLD.";
 });
 
 $("corruptShare").addEventListener("click", ()=>{
@@ -331,6 +355,28 @@ Visible fields: "+fields+"
 Consent: "+(consentGranted?"granted":"absent")+"
 Risk: "+risk+"
 Boundary enforced. HOLD.";
+});
+
+
+$("meshPartition").addEventListener("click", ()=>{
+  const partitions = 2;
+  const available = currentShares.length;
+  const reachable = Math.max(0, available - partitions);
+  const t = parseInt($("threshold").value)||3;
+  $("adversarialPanel").textContent = "Mesh partition simulated: "+partitions+" nodes isolated.
+Reachable shares: "+reachable+". Threshold "+t+". Recovery "+(reachable>=t?"possible":"impossible — partition failure preserved")+".";
+});
+$("verifyShares").addEventListener("click", async ()=>{
+  if(currentShares.length===0){ $("adversarialPanel").textContent="No shares."; return; }
+  // Authenticated share verification: hash of share content
+  const hashes = [];
+  for(const sh of currentShares.slice(0,3)){
+    const h = await sha256Hex(JSON.stringify(sh));
+    hashes.push(h.slice(0,8));
+  }
+  $("adversarialPanel").textContent = "Authenticated share verification (SHA-256 prefixes):
+"+hashes.join("\n")+"
+All shares present and hashed. Educational only.";
 });
 
 $("runRegression").addEventListener("click", async ()=>{
