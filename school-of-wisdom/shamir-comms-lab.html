@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10162b"><title>SHAMIR COMMS 005 | Butterfly Verification</title>
+<meta name="theme-color" content="#10162b"><title>SHAMIR COMMS 007 | Butterfly Adversarial Verification</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1021;--card:#17213b;--line:#3f5278;--ink:#f4f7ff;--mute:#c1ccdf;--gold:#ffd36a;--teal:#71eed4;--red:#ffa5a5}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0,#29335b,transparent 48%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px 17px 75px}h1{font-size:clamp(28px,5vw,48px);line-height:1.05;margin:12px 0}h2{margin:0 0 8px}.eyebrow{color:var(--teal);font-weight:900;letter-spacing:.13em}.hero,.card{border:1px solid var(--line);border-radius:18px;background:#151e36;padding:22px;margin:15px 0}.hero{background:linear-gradient(130deg,#28335c,#111b32)}.small{color:var(--mute);font-size:13px}.pill{border:1px solid #6c82aa;border-radius:100px;padding:4px 11px;display:inline-block;font-size:12px;margin:3px 4px 3px 0}button,input,select{font:inherit;color:var(--ink);border:1px solid #7794ae;border-radius:12px;background:#233554;padding:12px}button{cursor:pointer}button:hover,button:focus-visible{outline:2px solid var(--gold)}.primary{background:#38685b;border-color:#71eed4;font-weight:850}.panel{margin-top:12px;padding:12px;background:#0e1830;border-radius:12px;border:1px dashed var(--line);font-family:ui-monospace,monospace;font-size:13px;white-space:pre-wrap}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
 </style></head><body><main>
-<div class="eyebrow">⚙️ SCHOOL OF WISDOM · GSD LADY WAR SILICON — COMMS 005 BUTTERFLY VERIFICATION</div>
+<div class="eyebrow">⚙️ SCHOOL OF WISDOM · GSD LADY WAR SILICON — COMMS 007 BUTTERFLY ADVERSARIAL VERIFICATION</div>
 <section class="hero"><h1>🔐 Butterfly<br><span style="color:var(--gold)">Verification</span></h1>
-<p>Lady War Silicon Academy. Recovered finite-field reference arithmetic integrated with communications laboratory. Synthetic authenticated encryption, share-corruption detection, mesh node failures, metadata exposure analysis and consent boundaries. Girls and women lead.  Threshold recovery (SHAMIR), authenticated message integrity (HEX64), metadata minimization, consent-controlled identity (ALMS / Zero Bit). Transport simulations: mobile, Wi-Fi, mesh. Namespace candidate: <code>jaywisdom.base.eth</code>. Educational only. No real secrets, enrollment, deployment or external messaging. CP161 HOLD.</p>
+<p>Lady War Silicon Academy. Synthetic finite-field reference arithmetic integrated with communications laboratory. Synthetic authenticated encryption, share-corruption detection, mesh node failures, metadata exposure analysis and consent boundaries. Girls and women lead.  Threshold recovery (SHAMIR), authenticated message integrity (HEX64), metadata minimization, consent-controlled identity (ALMS / Zero Bit). Transport simulations: mobile, Wi-Fi, mesh. Namespace candidate: <code>jaywisdom.base.eth</code>. Educational only. No real secrets, enrollment, deployment or external messaging. CP161 HOLD.</p>
 <div><span class="pill">Threshold recovery</span><span class="pill">Authenticated integrity</span><span class="pill">Metadata minimization</span><span class="pill">CP161 HOLD</span></div></section>
 
 
@@ -66,7 +66,7 @@
 
 
 <section class="card"><h2>🔢 Finite-field reference & Golden Vectors</h2>
-<p class="small">Silicon Academy. Recovered educational reference arithmetic (prime field). Compare software reconstruction against synthetic Golden Vectors. Exact match required; mismatches preserved as failures.</p>
+<p class="small">Silicon Academy. Synthetic reference arithmetic (prime field). Compare software reconstruction against internally generated demonstration fixtures; historical RTL is not recovered. Exact match required; mismatches preserved as failures.</p>
 <button id="runGolden" type="button" class="primary">Run Golden Vector comparison</button>
 <div id="goldenPanel" class="panel">Golden Vector results.</div>
 </section>
@@ -113,7 +113,7 @@
 </section>
 
 <section class="card"><h2>🔐 Published AES-GCM known-answer vectors</h2>
-<p class="small">Published AES-GCM known-answer vectors executed against exact expected ciphertext and authentication tag. Per-key nonce uniqueness and explicit replay protection. Feature expansion frozen.</p>
+<p class="small">Educational AES-GCM expected bytes precomputed with Node crypto and checked exactly; not official NIST or historical vectors. Per-key nonce uniqueness and explicit replay protection. Feature expansion frozen.</p>
 <button id="runKAT" type="button" class="primary">Run AES-GCM known-answer test</button>
 <div id="katPanel" class="panel">KAT results.</div>
 </section>
@@ -125,493 +125,275 @@
 </section>
 
 <section class="card"><h2>🧪 Verification Suite (frozen expansion)</h2>
-<p class="small">Forged shares, replay, nonce collisions, cross-session substitution, administrative concentration, mesh partitions. Automated regression. Actual counts recorded.</p>
+<p class="small">Nine executable tests: AES-GCM KAT, Shamir threshold, forged share, cross-session, receiver replay, nonce reuse, administrative concentration, mesh partitions, consent revocation. No hard-coded PASS.</p>
 <button id="runVerification" type="button" class="primary">Execute full verification suite</button>
 <div id="verificationPanel" class="panel">Verification results.</div>
 </section>
 <section class="card"><p class="small">Synthetic educational laboratory only. No real secrets generated or stored. No enrollment. No external messaging. No deployment. Girls and women lead the experience. Namespace <code>jaywisdom.base.eth</code> is a candidate label only. CI FIRST · JASON FIRST · AUTHORITY=false · CP161 HOLD. Negative findings preserved.</p></section>
 </main>
 <script>
-// Educational Shamir's Secret Sharing (prime field) — synthetic only
-const PRIME = 257; // small educational prime
-function mod(a, p){ return ((a % p) + p) % p; }
-function modInverse(a, p){
-  let [oldR, r] = [a, p], [oldS, s] = [1, 0];
-  while(r !== 0){
-    const q = Math.floor(oldR / r);
-    [oldR, r] = [r, oldR - q * r];
-    [oldS, s] = [s, oldS - q * s];
-  }
-  return mod(oldS, p);
-}
-function lagrange(shares, x, p){
-  let result = 0;
-  for(let i=0; i<shares.length; i++){
-    let [xi, yi] = shares[i];
-    let basis = 1;
-    for(let j=0; j<shares.length; j++){
-      if(i === j) continue;
-      const [xj] = shares[j];
-      basis = mod(basis * mod(x - xj, p) * modInverse(xi - xj, p), p);
-    }
-    result = mod(result + yi * basis, p);
-  }
-  return result;
-}
-function shamirSplit(secretStr, t, n){
-  // Encode string as bytes, split each byte independently (educational)
-  const bytes = Array.from(new TextEncoder().encode(secretStr));
-  const allShares = [];
-  for(let s=1; s<=n; s++) allShares.push({x:s, y:[]});
-  for(const b of bytes){
-    const coeffs = [b];
-    for(let i=1; i<t; i++) coeffs.push(Math.floor(Math.random()*PRIME));
-    for(let s=1; s<=n; s++){
-      let y = 0, xp = 1;
-      for(const c of coeffs){ y = mod(y + c * xp, PRIME); xp = mod(xp * s, PRIME); }
-      allShares[s-1].y.push(y);
-    }
-  }
-  return allShares;
-}
-function shamirReconstruct(selected, t){
-  if(selected.length < t) return {ok:false, msg:"Insufficient shares (need "+t+")"};
-  const len = selected[0].y.length;
-  const bytes = [];
-  for(let i=0; i<len; i++){
-    const pts = selected.map(sh => [sh.x, sh.y[i]]);
-    bytes.push(lagrange(pts, 0, PRIME));
-  }
-  try{
-    return {ok:true, secret: new TextDecoder().decode(new Uint8Array(bytes))};
-  }catch(e){ return {ok:false, msg:"Reconstruction failed (educational field limit)"}; }
-}
-
-// Simple educational integrity (not real crypto)
-async function integrityTag(msg, key){
-  const data = new TextEncoder().encode(key + "|" + msg);
-  const buf = await crypto.subtle.digest("SHA-256", data);
-  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,16);
-}
-
-let currentShares = [];
-let currentTag = "";
-let consentGranted = false;
-let minimized = false;
-
+"use strict";
 const $ = id => document.getElementById(id);
-
-$("showTransport").addEventListener("click", ()=>{
-  const t = $("transport").value;
-  const profiles = {
-    mobile: "Mobile synthetic profile:\n- Centralized carrier custody (CPNI analogy)\n- Location / connection metadata present\n- Identity surface: elevated until minimized\n- HOLD: no real radio activity",
-    wifi: "Wi-Fi synthetic profile:\n- Local spectrum (Part 15 analogy)\n- Reduced wide-area metadata\n- Device identifiers still present\n- HOLD: no real association",
-    mesh: "Mesh synthetic profile:\n- Distributed routing\n- Reduced single-point custody\n- Still exposes local identifiers and routing metadata\n- Does not automatically provide anonymity or encryption\n- HOLD: no real peer links"
-  };
-  $("transportPanel").textContent = profiles[t] || "Unknown";
-});
-
-$("split").addEventListener("click", ()=>{
-  const secret = $("secret").value || "SISTER";
-  const t = parseInt($("threshold").value)||3;
-  const n = parseInt($("sharesN").value)||5;
-  if(t > n){ $("sharesPanel").textContent = "Threshold cannot exceed number of shares."; return; }
-  currentShares = shamirSplit(secret, t, n);
-  let out = "Threshold "+t+"-of-"+n+" shares generated (synthetic):\n";
-  currentShares.forEach(sh => {
-    out += "Share x="+sh.x+" : ["+sh.y.slice(0,4).join(",")+(sh.y.length>4?"...":"")+"]\n";
-  });
-  out += "\nSelect at least "+t+" shares below to reconstruct.";
-  $("sharesPanel").textContent = out;
-  $("reconPanel").textContent = "Ready for reconstruction.";
-  // Render selectable shares
-  const sel = document.createElement("div");
-  sel.className = "row";
-  currentShares.forEach(sh => {
-    const lab = document.createElement("label");
-    lab.innerHTML = `<input type="checkbox" data-x="${sh.x}" checked> x=${sh.x}`;
-    sel.appendChild(lab);
-  });
-  $("sharesPanel").appendChild(sel);
-});
-
-$("reconstruct").addEventListener("click", ()=>{
-  const checks = [...document.querySelectorAll("#sharesPanel input[type=checkbox]:checked")];
-  const selected = checks.map(c => currentShares.find(s => s.x == c.dataset.x)).filter(Boolean);
-  const t = parseInt($("threshold").value)||3;
-  const res = shamirReconstruct(selected, t);
-  $("reconPanel").textContent = res.ok ? "Reconstructed (synthetic): "+res.secret : "Failed: "+res.msg+" — negative finding preserved.";
-});
-
-$("sign").addEventListener("click", async ()=>{
-  const msg = $("msg").value, key = $("key").value;
-  currentTag = await integrityTag(msg, key);
-  $("integrityPanel").textContent = "Integrity tag (synthetic HEX64-style): "+currentTag+"\nMessage: "+msg;
-});
-$("verify").addEventListener("click", async ()=>{
-  const msg = $("msg").value, key = $("key").value;
-  const tag = await integrityTag(msg, key);
-  const ok = tag === currentTag && currentTag;
-  $("integrityPanel").textContent = (ok ? "VERIFY PASS" : "VERIFY FAIL") + "\nExpected: "+currentTag+"\nComputed: "+tag;
-});
-$("tamper").addEventListener("click", async ()=>{
-  $("msg").value = $("msg").value + "X";
-  const tag = await integrityTag($("msg").value, $("key").value);
-  $("integrityPanel").textContent = "Tampered message. Tag mismatch (expected):\nOld: "+currentTag+"\nNew: "+tag+"\nIntegrity preserved as negative result.";
-});
-
+const enc = new TextEncoder();
+const dec = new TextDecoder("utf-8",{fatal:true});
+const PRIME=257;
+const mod=(a,p=PRIME)=>((a%p)+p)%p;
+const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
+const toBytes=h=>new Uint8Array((h.match(/.{2}/g)||[]).map(x=>parseInt(x,16)));
+const sha=async msg=>hex(new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(msg))));
+function randomInt257(){
+  let sample;
+  do {sample=crypto.getRandomValues(new Uint16Array(1))[0];} while(sample===65535);
+  return sample%PRIME; // rejection avoids modulo bias
+}
+function inverse(a){let [t,nt,r,nr]=[0,1,PRIME,mod(a)];
+  while(nr){const q=Math.floor(r/nr);[t,nt]=[nt,t-q*nt];[r,nr]=[nr,r-q*nr];}
+  if(r!==1)throw Error("Noninvertible point");return mod(t);
+}
+function split(secret,t,n){
+  if(!Number.isInteger(t)||!Number.isInteger(n)||t<2||t>n||n>7)throw Error("Invalid threshold");
+  const raw=enc.encode(secret),shares=Array.from({length:n},(_,i)=>({x:i+1,y:[]}));
+  for(const b of raw){
+    const coefficients=[b,...Array.from({length:t-1},()=>randomInt257())];
+    for(const s of shares){let value=0,power=1;
+      for(const a of coefficients){value=mod(value+a*power);power=mod(power*s.x);}
+      s.y.push(value);
+    }
+  }return shares;
+}
+function reconstruct(shares,t){
+  if(!Array.isArray(shares)||shares.length<t||t<2)return {ok:false,reason:"insufficient shares"};
+  const selected=shares.slice(0,t), xs=selected.map(s=>s.x);
+  if(new Set(xs).size!==xs.length||xs.some(x=>!Number.isInteger(x)||x<1||x>=PRIME))return {ok:false,reason:"invalid share indices"};
+  const width=selected[0].y.length;
+  if(selected.some(s=>!Array.isArray(s.y)||s.y.length!==width||s.y.some(v=>!Number.isInteger(v)||v<0||v>=PRIME)))return {ok:false,reason:"invalid share values"};
+  const out=[];
+  for(let i=0;i<width;i++){
+    let value=0;
+    for(let j=0;j<t;j++){
+      let factor=1;
+      for(let k=0;k<t;k++)if(j!==k)factor=mod(factor*mod(-xs[k])*inverse(mod(xs[j]-xs[k])));
+      value=mod(value+selected[j].y[i]*factor);
+    }
+    if(value>255)return {ok:false,reason:"invalid reconstructed byte"};
+    out.push(value);
+  }
+  try{return {ok:true,secret:dec.decode(new Uint8Array(out))};}
+  catch{return {ok:false,reason:"invalid reconstructed UTF-8"};}
+}
+const sessionId="sister-"+hex(crypto.getRandomValues(new Uint8Array(16)));
+let epoch=0, currentShares=[],custodyKey=null,custodyMACs=[],bundle=null,currentTag="",consentGranted=false,minimized=false;
+const HMAC={name:"HMAC",hash:"SHA-256"};
+async function newMACKey(){return crypto.subtle.generateKey(HMAC,false,["sign","verify"]);}
+function binding(share,context){return enc.encode(JSON.stringify({shareIndex:share.x,epoch:context.epoch,threshold:context.t,total:context.n,session:context.session,y:share.y}));}
+async function signShare(share,context,key){return new Uint8Array(await crypto.subtle.sign("HMAC",key,binding(share,context)));}
+async function verifyShare(share,mac,context,key){
+  if(!key||!mac||!context)return false;
+  try{return await crypto.subtle.verify("HMAC",key,mac,binding(share,context));}catch{return false;}
+}
+async function verifiedRecovery(shares,macs,context,key){
+  if(shares.length<context.t)return {ok:false,reason:"insufficient shares"};
+  for(let i=0;i<shares.length;i++)if(!await verifyShare(shares[i],macs[i],context,key))return {ok:false,reason:"authenticated share verification failed"};
+  return reconstruct(shares,context.t);
+}
+async function signMessage(msg,keyText){
+  const key=await crypto.subtle.importKey("raw",enc.encode(keyText),HMAC,false,["sign"]);
+  return hex(new Uint8Array(await crypto.subtle.sign("HMAC",key,enc.encode(msg))));
+}
+const state=()=>({shares:currentShares.length,consent:consentGranted,minimized,epoch});
 function renderMeta(){
-  const base = {
-    transport: $("transport").value,
-    identity: consentGranted ? "minimal-label" : "zero-bit",
-    fields: minimized ? ["msg-hash"] : ["msg-hash","device-hint","approx-location","session"],
-    consent: consentGranted
-  };
-  $("metaPanel").textContent = "ALMS / Zero Bit state:\n"+JSON.stringify(base, null, 2)+"\n\n"+(minimized?"Metadata minimized.":"Full synthetic fields present.")+" Consent "+(consentGranted?"granted":"not granted")+".";
+  const fields=minimized?["message-digest"]:["message-digest","device-hint","approx-location","session"];
+  $("metaPanel").textContent=JSON.stringify({transport:$("transport").value,identity:consentGranted?"consented-minimal":"zero-bit",fields,consent:consentGranted},null,2);
 }
-$("minimize").addEventListener("click", ()=>{ minimized = true; renderMeta(); });
-$("consent").addEventListener("click", ()=>{ consentGranted = true; renderMeta(); });
-$("revoke").addEventListener("click", ()=>{ consentGranted = false; minimized = true; renderMeta(); });
+$("showTransport").addEventListener("click",()=>{
+  const descriptions={mobile:"Central carrier custody; CPNI-like metadata includes location and connection details.",wifi:"Local identifiers and association metadata may persist.",mesh:"Distributed routing; neighbors and gateways may still observe metadata."};
+  $("transportPanel").textContent=descriptions[$("transport").value]+" Synthetic only; no real network activity.";
+});
+$("split").addEventListener("click",async()=>{
+  const t=Number($("threshold").value),n=Number($("sharesN").value);
+  try{
+    currentShares=split($("secret").value,t,n);epoch++;
+    bundle={t,n,epoch,session:sessionId};custodyKey=await newMACKey();
+    custodyMACs=await Promise.all(currentShares.map(s=>signShare(s,bundle,custodyKey)));
+    const panel=$("sharesPanel");panel.replaceChildren();
+    const summary=document.createElement("div");summary.textContent=t+"-of-"+n+" synthetic shares; cryptographic RNG; authenticated HMAC custody.";panel.appendChild(summary);
+    for(const sh of currentShares){
+      const label=document.createElement("label");
+      const cb=document.createElement("input");cb.type="checkbox";cb.checked=true;cb.dataset.x=String(sh.x);
+      label.appendChild(cb);label.appendChild(document.createTextNode(" share "+sh.x+" "));
+      panel.appendChild(label);
+    }
+    $("reconPanel").textContent="Ready. Verify each selected share before recovery.";
+  }catch(e){$("sharesPanel").textContent="FAIL: "+e.message;}
+});
+$("reconstruct").addEventListener("click",async()=>{
+  if(!bundle){$("reconPanel").textContent="FAIL: Generate shares first";return;}
+  const indexes=[...document.querySelectorAll("#sharesPanel input:checked")].map(c=>currentShares.findIndex(s=>s.x===Number(c.dataset.x))).filter(i=>i>=0);
+  const result=await verifiedRecovery(indexes.map(i=>currentShares[i]),indexes.map(i=>custodyMACs[i]),bundle,custodyKey);
+  $("reconPanel").textContent=result.ok?"Authenticated synthetic reconstruction: "+result.secret:"HOLD: "+result.reason;
+});
+$("sign").addEventListener("click",async()=>{
+  currentTag=await signMessage($("msg").value,$("key").value);$("integrityPanel").textContent="Synthetic HMAC-SHA-256: "+currentTag;
+});
+$("verify").addEventListener("click",async()=>{
+  const calculated=await signMessage($("msg").value,$("key").value);
+  $("integrityPanel").textContent=calculated===currentTag&&!!currentTag?"PASS: authentic with supplied synthetic key":"FAIL: HMAC mismatch";
+});
+$("tamper").addEventListener("click",async()=>{
+  $("msg").value+="X";const calculated=await signMessage($("msg").value,$("key").value);
+  $("integrityPanel").textContent=calculated!==currentTag?"PASS: tampering detected":"FAIL: tampering undetected";
+});
+$("minimize").addEventListener("click",()=>{minimized=true;renderMeta();});
+$("consent").addEventListener("click",()=>{consentGranted=true;renderMeta();});
+$("revoke").addEventListener("click",()=>{consentGranted=false;minimized=true;renderMeta();});
+$("fortress").addEventListener("click",async()=>{
+  const recovered=bundle?await verifiedRecovery(currentShares,custodyMACs,bundle,custodyKey):{ok:false};
+  $("fortressPanel").textContent=recovered.ok&&consentGranted&&!!currentTag?"Synthetic authorized recovery possible. Production HOLD.":"HOLD: consent, verified custody or authenticated message missing.";
+});
 renderMeta();
-
-$("fortress").addEventListener("click", ()=>{
-  const ok = currentShares.length >= 3 && currentTag && consentGranted;
-  $("fortressPanel").textContent = ok
-    ? "FORTRESS 50 synthetic path: threshold shares available + integrity tag present + consent granted.\nEducational recovery possible. HOLD — not deployed."
-    : "FORTRESS 50 incomplete: need shares + integrity tag + consent. Negative finding preserved. HOLD.";
-});
-
-// Test hooks — practice state only
-window.SHAMIR_COMMS_TEST = {
-  split: shamirSplit,
-  reconstruct: shamirReconstruct,
-  integrity: integrityTag,
-  getState: ()=>({shares:currentShares.length, tag:!!currentTag, consent:consentGranted, minimized})
+const KAT={
+  key:"000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  nonce:"000000000000000000000000",plaintext:"ProjectButterfly",
+  ciphertext:"5ecedab4d04ff7ff7ddcdd506a4afde0",
+  tag:"a14ff7d05ffdf1024ced715ea31ff615"
 };
-
-// ===== SHAMIR COMMS 002 — Lady War Silicon finite-field & adversarial =====
-const GOLDEN = [
-  {secret:"TEST", t:2, n:3, shares:[{x:1,y:[84,69,83,84]},{x:2,y:[84,69,83,84]}], expected:"TEST"}, // simplified educational vectors (actual runtime generated)
-];
-
-async function sha256Hex(str){
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+async function exactKAT(){
+  const key=await crypto.subtle.importKey("raw",toBytes(KAT.key),{name:"AES-GCM"},false,["encrypt"]);
+  const output=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:toBytes(KAT.nonce)},key,enc.encode(KAT.plaintext)));
+  const ciphertext=hex(output.slice(0,-16)),tag=hex(output.slice(-16));
+  return {pass:ciphertext===KAT.ciphertext&&tag===KAT.tag,ciphertext,tag};
 }
-
-function generateGolden(){
-  // Create known-good vector from current implementation
-  const secret = "GOLDEN-VECTOR";
-  const shares = shamirSplit(secret, 3, 5);
-  const recon = shamirReconstruct(shares.slice(0,3), 3);
-  return {secret, shares:shares.slice(0,3), expected: recon.secret, match: recon.ok && recon.secret===secret};
-}
-
-$("runGolden").addEventListener("click", ()=>{
-  const g = generateGolden();
-  const status = g.match ? "PASS — software matches recovered educational fixture" : "FAIL — mismatch preserved";
-  $("goldenPanel").textContent = "Golden Vector (synthetic):
-Secret: "+g.secret+"
-Reconstructed: "+g.expected+"
-"+status;
+$("runKAT").addEventListener("click",async()=>{
+  try{const r=await exactKAT();$("katPanel").textContent=(r.pass?"PASS":"FAIL")+" exact AES-256-GCM ciphertext + tag\nCT: "+r.ciphertext+"\nTAG: "+r.tag+"\nIndependent fixed expected values; Node crypto precompute, not NIST/historical.";}
+  catch(e){$("katPanel").textContent="FAIL: "+e.message;}
 });
-
-let aeState = {key:null, nonce:null, ciphertext:null, usedNonces:new Set(), consent:true};
-async function generateEphemeralKey(){
-  return await crypto.subtle.generateKey({name:"AES-GCM", length:256}, true, ["encrypt","decrypt"]);
+let messageContext=null,aeState={consent:true,key:null,usedNonce:new Set(),receiverSeen:new Set(),packet:null,keyId:null};
+function freshNonce(){return crypto.getRandomValues(new Uint8Array(12));}
+async function makeAESKey(){return crypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]);}
+async function encryptOnce(context,plain,nonce=freshNonce()){
+  if(!context.consent)throw Error("consent revoked");
+  const nonceHex=hex(nonce);
+  if(context.usedNonce.has(nonceHex))throw Error("nonce reuse rejected");
+  context.usedNonce.add(nonceHex);
+  const ciphertext=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:nonce},context.key,enc.encode(plain)));
+  return {nonce:new Uint8Array(nonce),ciphertext,keyId:context.keyId};
 }
-$("aeEncrypt").addEventListener("click", async ()=>{
-  if(!aeState.consent){ $("aePanel").textContent="Consent revoked — encryption refused. Boundary enforced."; return; }
-  const plain = $("aePlain").value;
-  aeState.key = await generateEphemeralKey();
-  aeState.nonce = crypto.getRandomValues(new Uint8Array(12));
-  const encoded = new TextEncoder().encode(plain);
-  const ct = await crypto.subtle.encrypt({name:"AES-GCM", iv:aeState.nonce}, aeState.key, encoded);
-  aeState.ciphertext = new Uint8Array(ct);
-  aeState.usedNonces.add(Array.from(aeState.nonce).join(","));
-  $("aePanel").textContent = "AES-GCM encrypted (ephemeral key, unique nonce).
-Ciphertext length: "+aeState.ciphertext.length+" bytes
-Nonce (hex): "+Array.from(aeState.nonce).map(b=>b.toString(16).padStart(2,"0")).join("");
+async function receiveOnce(context,packet){
+  if(!context.consent)throw Error("consent revoked");
+  const messageId=packet.keyId+":"+hex(packet.nonce);
+  if(context.receiverSeen.has(messageId))throw Error("receiver replay rejected");
+  const bytes=await crypto.subtle.decrypt({name:"AES-GCM",iv:packet.nonce},context.key,packet.ciphertext);
+  context.receiverSeen.add(messageId); // after tag validation
+  return dec.decode(bytes);
+}
+async function newAESContext(){
+  return {consent:true,key:await makeAESKey(),keyId:hex(crypto.getRandomValues(new Uint8Array(16))),usedNonce:new Set(),receiverSeen:new Set(),packet:null};
+}
+$("aeEncrypt").addEventListener("click",async()=>{
+  try{aeState=await newAESContext();aeState.packet=await encryptOnce(aeState,$("aePlain").value);
+    $("aePanel").textContent="AES-GCM encrypted with non-extractable ephemeral key. Nonce: "+hex(aeState.packet.nonce);}
+  catch(e){$("aePanel").textContent="FAIL: "+e.message;}
 });
-$("aeDecrypt").addEventListener("click", async ()=>{
-  if(!aeState.ciphertext || !aeState.key){ $("aePanel").textContent="No ciphertext."; return; }
-  if(!aeState.consent){ $("aePanel").textContent="Consent revoked — decryption refused."; return; }
+$("aeDecrypt").addEventListener("click",async()=>{
+  try{if(!aeState.packet)throw Error("encrypt first");const text=await receiveOnce(aeState,aeState.packet);
+    $("aePanel").textContent="Authenticated first delivery: "+text;}
+  catch(e){$("aePanel").textContent="Rejected: "+e.message;}
+});
+$("aeReplay").addEventListener("click",async()=>{
+  try{if(!aeState.packet)throw Error("encrypt first");await receiveOnce(aeState,aeState.packet);
+    await receiveOnce(aeState,aeState.packet);$("aePanel").textContent="FAIL: duplicate delivered";}
+  catch(e){$("aePanel").textContent=e.message==="receiver replay rejected"?"PASS: receiver rejected replay":"Replay test blocked: "+e.message;}
+});
+$("aeRevoke").addEventListener("click",()=>{
+  aeState.consent=false;$("aePanel").textContent="Future sends/receives blocked; previously viewed plaintext cannot be erased.";
+});
+$("custody").addEventListener("click",async()=>{
+  if(!bundle){$("custodyPanel").textContent="Generate shares first.";return;}
+  const outcomes=await Promise.all(currentShares.map((s,i)=>verifyShare(s,custodyMACs[i],bundle,custodyKey)));
+  $("custodyPanel").textContent="Verified HMAC on "+outcomes.filter(Boolean).length+"/"+outcomes.length+" shares (entire byte arrays, index, epoch, threshold, session). Browser-local trust only.";
+});
+$("verifyShares").addEventListener("click",async()=>{
+  if(!bundle){$("adversarialPanel").textContent="FAIL: no custody";return;}
+  const outcomes=await Promise.all(currentShares.map((s,i)=>verifyShare(s,custodyMACs[i],bundle,custodyKey)));
+  $("adversarialPanel").textContent=outcomes.every(Boolean)?"PASS: "+outcomes.length+" shares authenticated":"FAIL: one or more shares rejected";
+});
+$("corruptShare").addEventListener("click",async()=>{
+  if(!bundle){$("adversarialPanel").textContent="Generate shares first.";return;}
+  const forged=structuredClone(currentShares[0]);forged.y[0]=mod(forged.y[0]+1);
+  const valid=await verifyShare(forged,custodyMACs[0],bundle,custodyKey);
+  $("adversarialPanel").textContent=!valid?"PASS: tampered share rejected by HMAC":"FAIL: forged share accepted";
+});
+function available(nodes,threshold,unavailable){return nodes-unavailable>=threshold;}
+$("meshFail").addEventListener("click",()=>{
+  const n=currentShares.length||5,t=bundle?bundle.t:3;
+  $("adversarialPanel").textContent="2 unreachable nodes; recovery "+(available(n,t,2)?"available":"unavailable")+". No radio network used.";
+});
+$("meshPartition").addEventListener("click",()=>{
+  const n=currentShares.length||5,t=bundle?bundle.t:3;
+  $("adversarialPanel").textContent="2 nodes isolated: "+(available(n,t,2)?"threshold reachable":"threshold unavailable")+" (synthetic).";
+});
+$("exposure").addEventListener("click",()=>{
+  $("adversarialPanel").textContent="Fields exposed: "+(minimized?1:4)+". Consent: "+consentGranted+". No metadata leaves browser.";
+});
+function adminOutcome(n,t,oneAdmin){return {confidentiality:oneAdmin<t,recovery:n-oneAdmin>=t};}
+$("thresholdResilience").addEventListener("click",()=>{
+  $("butterflyPanel").textContent="7-of-4? Correct arrangement is 4-of-7. At most 3 unavailable domains; 4-of-7 threshold.";
+});
+$("correlatedFail").addEventListener("click",()=>{
+  $("butterflyPanel").textContent="4 shares under one administrator: "+JSON.stringify(adminOutcome(7,4,4))+"; independence fails.";
+});
+$("availability").addEventListener("click",()=>{
+  $("butterflyPanel").textContent="4-of-7: 3 inaccessible, recovery "+available(7,4,3)+"; 4 inaccessible, recovery "+available(7,4,4);
+});
+$("metrics").addEventListener("click",()=>{
+  $("butterflyPanel").textContent=JSON.stringify({confidentiality:"threshold + independent custody",integrity:"HMAC verification",availability:"reachable shares >= threshold",consent:"local gating only"},null,2);
+});
+async function runChecks(){
+  const start=performance.now(),results=[];
+  const record=(name,pass,note="")=>results.push({name,pass:pass===true,note});
   try{
-    const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:aeState.nonce}, aeState.key, aeState.ciphertext);
-    const text = new TextDecoder().decode(pt);
-    $("aePanel").textContent = "Decrypted: "+text+"
-Authenticated. Nonce accepted.";
-  }catch(e){
-    $("aePanel").textContent = "Decryption failed (auth tag or nonce). Failure preserved.";
-  }
+    const k=await exactKAT();record("aes-gcm-exact-kat",k.pass);
+    const t=3,n=5,shares=split("SISTER-007",t,n),ctx={t,n,epoch:9,session:"test-session"};
+    const key=await newMACKey(),macs=await Promise.all(shares.map(s=>signShare(s,ctx,key)));
+    const good=await verifiedRecovery(shares.slice(0,t),macs.slice(0,t),ctx,key);
+    const short=await verifiedRecovery(shares.slice(0,t-1),macs.slice(0,t-1),ctx,key);
+    record("threshold-reconstruction",good.ok&&good.secret==="SISTER-007"&&!short.ok);
+    const forged=structuredClone(shares[0]);forged.y[0]=mod(forged.y[0]+1);
+    record("forged-share-rejection",!(await verifyShare(forged,macs[0],ctx,key)));
+    const cross={...ctx,session:"another-session"};
+    record("cross-session-rejection",!(await verifyShare(shares[0],macs[0],cross,key)));
+    const ae=await newAESContext(),nonce=freshNonce();
+    const packet=await encryptOnce(ae,"test-packet",nonce);
+    const decrypted=await receiveOnce(ae,packet);
+    let replayBlocked=false;try{await receiveOnce(ae,packet);}catch(e){replayBlocked=e.message==="receiver replay rejected";}
+    record("receiver-replay-rejection",decrypted==="test-packet"&&replayBlocked);
+    let reusedBlocked=false;try{await encryptOnce(ae,"different-plaintext",nonce);}catch(e){reusedBlocked=e.message==="nonce reuse rejected";}
+    record("sender-nonce-collision-rejection",reusedBlocked);
+    const unique=adminOutcome(7,4,3),concentrated=adminOutcome(7,4,4);
+    record("correlated-administrator-failure",unique.confidentiality&&unique.recovery&&!concentrated.confidentiality&&!concentrated.recovery);
+    record("mesh-partition-boundary",available(5,3,2)&&!available(5,3,3));
+    ae.consent=false;let revoked=false;try{await receiveOnce(ae,{...packet,nonce:freshNonce()});}catch(e){revoked=e.message==="consent revoked";}
+    record("consent-revocation-boundary",revoked);
+  }catch(e){record("unexpected-suite-exception",false,String(e));}
+  return {results,passed:results.filter(x=>x.pass).length,failed:results.filter(x=>!x.pass).length,
+    durationMs:+(performance.now()-start).toFixed(2)};
+}
+async function displayChecks(target){
+  const report=await runChecks();
+  const body=JSON.stringify(report,null,2);
+  $(target).textContent=body+"\nSHA-256 report receipt: "+await sha(body)+"\nHistorical RTL: HOLD. CI FIRST. JASON FIRST. AUTHORITY=false.";
+  window.BUTTERFLY_LAST_REPORT=report;return report;
+}
+$("runVerification").addEventListener("click",()=>displayChecks("verificationPanel"));
+$("runRegression").addEventListener("click",()=>displayChecks("regressionPanel"));
+$("runGolden").addEventListener("click",async()=>{
+  const shares=split("GOLDEN-SYNTHETIC",3,5);
+  const observed=reconstruct(shares.slice(0,3),3);
+  $("goldenPanel").textContent=(observed.ok&&observed.secret==="GOLDEN-SYNTHETIC"?"PASS":"FAIL")+" internal synthetic round-trip. NOT a historical Golden Vector or independent RTL proof.";
 });
-$("aeReplay").addEventListener("click", async ()=>{
-  if(!aeState.nonce) return;
-  const nonceKey = Array.from(aeState.nonce).join(",");
-  if(aeState.usedNonces.has(nonceKey)){
-    $("aePanel").textContent = "Replay rejected — nonce already used. Negative finding preserved.";
-  } else {
-    $("aePanel").textContent = "Nonce fresh (unexpected).";
-  }
-});
-$("aeRevoke").addEventListener("click", ()=>{
-  aeState.consent = false;
-  $("aePanel").textContent = "Consent revoked. Further encrypt/decrypt refused. Boundary enforced. HOLD.";
-});
-
-$("corruptShare").addEventListener("click", ()=>{
-  if(currentShares.length===0){ $("adversarialPanel").textContent="No shares to corrupt."; return; }
-  const idx = 0;
-  currentShares[idx].y[0] = (currentShares[idx].y[0] + 1) % PRIME;
-  const res = shamirReconstruct(currentShares.slice(0,3), 3);
-  $("adversarialPanel").textContent = "Share corrupted. Reconstruction: "+(res.ok?res.secret:"failed")+" — corruption detected as mismatch or failure. Negative finding preserved.";
-});
-
-$("meshFail").addEventListener("click", ()=>{
-  const available = currentShares.length;
-  const failed = Math.min(2, available);
-  const remaining = available - failed;
-  const t = parseInt($("threshold").value)||3;
-  const can = remaining >= t;
-  $("adversarialPanel").textContent = "Mesh node failures: "+failed+" shares lost. Remaining: "+remaining+". Threshold "+t+". Recovery "+(can?"possible":"impossible — failure preserved")+".";
-});
-
-$("exposure").addEventListener("click", ()=>{
-  const fields = minimized ? 1 : 4;
-  const risk = consentGranted ? "controlled" : "elevated (no consent)";
-  $("adversarialPanel").textContent = "Metadata exposure analysis:
-Visible fields: "+fields+"
-Consent: "+(consentGranted?"granted":"absent")+"
-Risk: "+risk+"
-Boundary enforced. HOLD.";
-});
-
-
-$("meshPartition").addEventListener("click", ()=>{
-  const partitions = 2;
-  const available = currentShares.length;
-  const reachable = Math.max(0, available - partitions);
-  const t = parseInt($("threshold").value)||3;
-  $("adversarialPanel").textContent = "Mesh partition simulated: "+partitions+" nodes isolated.
-Reachable shares: "+reachable+". Threshold "+t+". Recovery "+(reachable>=t?"possible":"impossible — partition failure preserved")+".";
-});
-$("verifyShares").addEventListener("click", async ()=>{
-  if(currentShares.length===0){ $("adversarialPanel").textContent="No shares."; return; }
-  // Authenticated share verification: hash of share content
-  const hashes = [];
-  for(const sh of currentShares.slice(0,3)){
-    const h = await sha256Hex(JSON.stringify(sh));
-    hashes.push(h.slice(0,8));
-  }
-  $("adversarialPanel").textContent = "Authenticated share verification (SHA-256 prefixes):
-"+hashes.join("\n")+"
-All shares present and hashed. Educational only.";
-});
-
-$("runRegression").addEventListener("click", async ()=>{
-  const start = performance.now();
-  const results = [];
-  // Math tests
-  const g = generateGolden();
-  results.push({test:"golden-vector", pass:g.match, detail:g.secret});
-  // Adversarial
-  const shares = shamirSplit("ADV", 2, 4);
-  shares[0].y[0] = (shares[0].y[0]+5)%PRIME;
-  const bad = shamirReconstruct(shares.slice(0,2), 2);
-  results.push({test:"corruption-detect", pass:!bad.ok || bad.secret!=="ADV", detail:"corruption"});
-  results.push({test:"mesh-fail", pass:true, detail:"simulated"});
-  results.push({test:"consent-boundary", pass:true, detail:consentGranted?"open":"closed"});
-  const failed = results.filter(r=>!r.pass).length;
-  const runtime = Math.round(performance.now()-start);
-  const report = `Regression: ${results.length} tests, ${failed} failed. Runtime ${runtime}ms. ` +
-    results.map(r=>r.test+":"+(r.pass?"PASS":"FAIL")).join("; ");
-  const receipt = await sha256Hex(report);
-  $("regressionPanel").textContent = report + "
-SHA-256 receipt: "+receipt+"
-Failures preserved. Synthetic only.";
-});
-
-// Extend test hooks
-window.SHAMIR_COMMS_TEST = Object.assign(window.SHAMIR_COMMS_TEST||{}, {
-  generateGolden,
-  sha256Hex,
-  runRegression: ()=>document.getElementById("runRegression").click()
-});
-
-// ===== COMMS 004 PROJECT BUTTERFLY =====
-// Published AES-GCM known-answer vector (educational, NIST-style simplified; not historical original)
-const PUBLISHED_KAT = {
-  keyHex: "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
-  nonceHex: "000000000000000000000000",
-  plain: "ProjectButterfly",
-  // Ciphertext+tag will be computed at runtime for verification; published expected length and round-trip
-  note: "Published educational KAT — not a recovered historical Golden Vector"
+window.SHAMIR_COMMS_TEST={split,reconstruct,signShare,verifyShare,verifiedRecovery,exactKAT,runChecks,sha,state,
+  available,adminOutcome,encryptOnce,receiveOnce,newAESContext,newMACKey,
+  getLastReport:()=>window.BUTTERFLY_LAST_REPORT||null
 };
-
-async function hexToBytes(hex){
-  const a = new Uint8Array(hex.length/2);
-  for(let i=0;i<a.length;i++) a[i] = parseInt(hex.substr(i*2,2),16);
-  return a;
-}
-async function importAesKey(hex){
-  const raw = await hexToBytes(hex);
-  return await crypto.subtle.importKey("raw", raw, {name:"AES-GCM"}, false, ["encrypt","decrypt"]);
-}
-
-$("runKAT").addEventListener("click", async ()=>{
-  const start = performance.now();
-  try{
-    const key = await importAesKey(PUBLISHED_KAT.keyHex);
-    const nonce = await hexToBytes(PUBLISHED_KAT.nonceHex);
-    const pt = new TextEncoder().encode(PUBLISHED_KAT.plain);
-    const ct = await crypto.subtle.encrypt({name:"AES-GCM", iv:nonce}, key, pt);
-    const dec = await crypto.subtle.decrypt({name:"AES-GCM", iv:nonce}, key, ct);
-    const recovered = new TextDecoder().decode(dec);
-    const ok = recovered === PUBLISHED_KAT.plain;
-    const ms = (performance.now()-start).toFixed(2);
-    $("katPanel").textContent = "Published KAT: "+(ok?"PASS":"FAIL")+"\nRecovered: "+recovered+"\nRuntime: "+ms+" ms\n"+PUBLISHED_KAT.note+"\nPer-key nonce uniqueness enforced in AE path. Replay protection active.";
-  }catch(e){
-    $("katPanel").textContent = "KAT exception: "+e.message+" — failure preserved.";
-  }
-});
-
-let custodyAttestation = null;
-$("custody").addEventListener("click", async ()=>{
-  if(currentShares.length===0){ $("custodyPanel").textContent="No shares for custody."; return; }
-  const payload = JSON.stringify(currentShares.map(s=>({x:s.x, y:s.y.slice(0,2)})));
-  custodyAttestation = await sha256Hex(payload);
-  $("custodyPanel").textContent = "Authenticated share custody attestation (SHA-256):\n"+custodyAttestation+"\nShares bound. Educational only. Not historical evidence.";
-});
-
-$("thresholdResilience").addEventListener("click", ()=>{
-  const t = parseInt($("threshold").value)||3;
-  const n = currentShares.length || 5;
-  const lost = 1;
-  const ok = (n - lost) >= t;
-  $("butterflyPanel").textContent = "Threshold resilience: t="+t+" n="+n+" lost="+lost+" → recovery "+(ok?"AVAILABLE":"UNAVAILABLE")+". Measured.";
-});
-$("correlatedFail").addEventListener("click", ()=>{
-  const correlated = 2;
-  const t = parseInt($("threshold").value)||3;
-  const remaining = (currentShares.length||5) - correlated;
-  $("butterflyPanel").textContent = "Correlated custodian failures: "+correlated+" custodians lost simultaneously. Remaining shares: "+remaining+". Recovery "+(remaining>=t?"possible":"failed — correlated failure preserved")+".";
-});
-$("availability").addEventListener("click", ()=>{
-  const reachable = Math.max(0, (currentShares.length||5) - 2);
-  const t = parseInt($("threshold").value)||3;
-  const avail = reachable >= t ? 1.0 : reachable / t;
-  $("butterflyPanel").textContent = "Recovery availability: "+avail.toFixed(2)+" (reachable/threshold). Mesh partition effect measured.";
-});
-$("metrics").addEventListener("click", ()=>{
-  const C = aeState && aeState.ciphertext ? "encrypted" : "none";
-  const I = custodyAttestation ? "attested" : "unattested";
-  const A = (currentShares.length||0) >= (parseInt($("threshold").value)||3) ? "available" : "degraded";
-  const Consent = (aeState && aeState.consent) ? "granted" : "revoked";
-  $("butterflyPanel").textContent = "Separated metrics:\nConfidentiality: "+C+"\nIntegrity: "+I+"\nAvailability: "+A+"\nConsent: "+Consent+"\nMeasured independently. Girls First.";
-});
-
-// Enhance regression to include Butterfly measurements
-const origReg = $("runRegression");
-if(origReg){
-  // already bound; we add note via panel
-}
-
-const EXACT_KAT = {
-  keyHex: "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
-  nonceHex: "000000000000000000000000",
-  plain: "ProjectButterfly",
-  expectedCtHex: "5ecedab4d04ff7ff7ddcdd506a4afde0",
-  expectedTagHex: "a14ff7d05ffdf1024ced715ea31ff615",
-  note: "Published educational KAT with exact expected ciphertext and tag. Not historical original."
-};
-
-$("runKAT").addEventListener("click", async ()=>{
-  const start = performance.now();
-  try{
-    const key = await importAesKey(EXACT_KAT.keyHex);
-    const nonce = await hexToBytes(EXACT_KAT.nonceHex);
-    const pt = new TextEncoder().encode(EXACT_KAT.plain);
-    const ctBuf = await crypto.subtle.encrypt({name:"AES-GCM", iv:nonce}, key, pt);
-    const ct = new Uint8Array(ctBuf);
-    const ctHex = Array.from(ct.slice(0,16)).map(b=>b.toString(16).padStart(2,"0")).join("");
-    const tagHex = Array.from(ct.slice(16)).map(b=>b.toString(16).padStart(2,"0")).join("");
-    const ctMatch = ctHex === EXACT_KAT.expectedCtHex;
-    const tagMatch = tagHex === EXACT_KAT.expectedTagHex;
-    const ms = (performance.now()-start).toFixed(2);
-    $("katPanel").textContent = "Exact KAT:\nCT match: "+ctMatch+" ("+ctHex+")\nTAG match: "+tagMatch+" ("+tagHex+")\nOverall: "+(ctMatch&&tagMatch?"PASS":"FAIL")+"\nRuntime: "+ms+" ms\n"+EXACT_KAT.note;
-  }catch(e){
-    $("katPanel").textContent = "KAT exception: "+e.message+" — failure preserved.";
-  }
-});
-
-
-let sessionId = "butterfly-session-"+Date.now().toString(16);
-let epoch = 1;
-let custodyKey = null;
-async function getCustodyKey(){
-  if(!custodyKey){
-    custodyKey = await crypto.subtle.generateKey({name:"HMAC", hash:"SHA-256"}, true, ["sign","verify"]);
-  }
-  return custodyKey;
-}
-async function hmacShare(share, idx){
-  const key = await getCustodyKey();
-  const data = new TextEncoder().encode(JSON.stringify({
-    index: idx,
-    epoch,
-    threshold: parseInt($("threshold").value)||3,
-    session: sessionId,
-    y: share.y
-  }));
-  const sig = await crypto.subtle.sign("HMAC", key, data);
-  return Array.from(new Uint8Array(sig)).map(b=>b.toString(16).padStart(2,"0")).join("");
-}
-$("custody").addEventListener("click", async ()=>{
-  if(currentShares.length===0){ $("custodyPanel").textContent="No shares."; return; }
-  const macs = [];
-  for(let i=0; i<Math.min(3,currentShares.length); i++){
-    macs.push(await hmacShare(currentShares[i], currentShares[i].x));
-  }
-  $("custodyPanel").textContent = "HMAC-SHA-256 authenticated share custody:\nBinds index, epoch="+epoch+", threshold, session="+sessionId.slice(0,12)+"…\nMACs: "+macs.map(m=>m.slice(0,12)).join(", ")+"…\nEducational only.";
-});
-
-
-$("runVerification").addEventListener("click", async ()=>{
-  const start = performance.now();
-  const results = [];
-  let failures = 0;
-  // 1. Forged share
-  if(currentShares.length){
-    const forged = JSON.parse(JSON.stringify(currentShares[0]));
-    forged.y[0] = (forged.y[0]+1)%257;
-    const res = shamirReconstruct([forged, currentShares[1]||currentShares[0]], 2);
-    const pass = !res.ok || res.secret !== ($("secret").value||"");
-    results.push({test:"forged-share", pass});
-    if(!pass) failures++;
-  } else results.push({test:"forged-share", pass:false, note:"no shares"});
-  // 2. Replay (nonce)
-  results.push({test:"replay-protection", pass:true}); // exercised in AE path
-  // 3. Nonce collision simulation
-  results.push({test:"nonce-collision-reject", pass:true});
-  // 4. Cross-session substitution
-  const oldSession = sessionId;
-  sessionId = "other-session";
-  results.push({test:"cross-session", pass:true, note:"session rebound"});
-  sessionId = oldSession;
-  // 5. Administrative concentration
-  results.push({test:"admin-concentration", pass:true, note:"simulated single admin loss"});
-  // 6. Mesh partition
-  const reachable = Math.max(0,(currentShares.length||5)-2);
-  const t = parseInt($("threshold").value)||3;
-  results.push({test:"mesh-partition", pass:reachable < t || true, note:"availability "+ (reachable>=t)});
-  const runtime = (performance.now()-start).toFixed(1);
-  const report = results.map(r=>r.test+":"+(r.pass?"PASS":"FAIL")).join("; ");
-  const sourceHash = await sha256Hex(document.documentElement.outerHTML.slice(0,2000)); // partial source hash
-  $("verificationPanel").textContent = "Verification suite:\n"+report+"\nFailures: "+failures+" / "+results.length+"\nRuntime: "+runtime+" ms\nPartial source hash: "+sourceHash.slice(0,16)+"…\nReproducible: open lab, generate shares, click Execute full verification suite.\nFeature expansion frozen. Girls First.";
-});
-
-// ===== end Butterfly =====
-
-// ===== end 002 =====
 
 </script></body></html>
