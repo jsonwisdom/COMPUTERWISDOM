@@ -51,7 +51,7 @@ a{overflow-wrap:anywhere}
 code{overflow-wrap:anywhere;font-size:.8em}#stage{font-weight:800}
 .controls{display:flex;gap:.6rem;flex-wrap:wrap}main{display:grid;gap:.6rem}
 small{display:block}.hidden,[hidden]{display:none!important}
-</style></head><body>
+@media(prefers-reduced-motion:no-preference){#game-state{animation:glow .5s ease-out}@keyframes glow{from{opacity:.4}to{opacity:1}}}button:focus-visible{outline:3px solid #e9b949;outline-offset:3px}</style></head><body>
 <header><h1>🌻 Sophia Wisdom</h1><p>JOYSPACE · Global Pulse 003 · Local evidence viewer</p>
 <p><strong>AUTHORITY=false · No automatic adjudication · No network transfer</strong></p>
 <label for="language">Language / Idioma / भाषा / اللغة</label>
@@ -71,11 +71,12 @@ small{display:block}.hidden,[hidden]{display:none!important}
 <label for="transcript">Editable command (next / previous / restart / search: words)</label>
 <input id="transcript" autocomplete="off"><button id="apply-command">Confirm local command</button>
 <p id="voice-status" role="status"></p><code id="voice-receipt"></code></section>
-<section class="panel" aria-label="Joshua adventure"><h2>LeeLoo Multipass · Joshua adventure</h2><p>Choose a world. Observe, challenge, decide. Assistance is voluntary and never penalized.</p><p><a href="https://github.com/jsonwisdom/COMPUTERWISDOM/blob/df984f842d7b0e2c82b9c53a7bead39edbe8b9a6/school-of-wisdom/leeloo-multipass.html">Inherited LeeLoo source</a></p><label for="world">World</label><select id="world"><option value="0">Ada — Algorithm Lab</option><option value="1">Katherine — Space Mission</option><option value="2">Grace — Debugging Dungeon</option><option value="3">Emmy — Symmetry Garden</option><option value="4">Hedy — Signal Quest</option></select><button id="game-start">Enter world</button><button id="game-hint">Ask a companion</button><button id="game-decide">Reflect and complete</button><p id="game-state" role="status"></p><p id="game-hint-text"></p><p id="game-progress" aria-live="polite"></p></section>
+<section class="panel" aria-label="Joshua adventure"><h2>LeeLoo Multipass · Joshua adventure</h2><p>Choose a world. Observe, challenge, decide. Assistance is voluntary and never penalized.</p><p><a href="https://github.com/jsonwisdom/COMPUTERWISDOM/blob/df984f842d7b0e2c82b9c53a7bead39edbe8b9a6/school-of-wisdom/leeloo-multipass.html">Inherited LeeLoo source</a></p><svg viewBox="0 0 600 320" width="100%" role="img" aria-label="Five worlds connected by a golden trail"><rect width="600" height="320" rx="20" fill="#182b46"/><path d="M90 80 Q300 10 510 80 Q560 170 450 245 Q300 310 150 245 Q30 180 90 80" fill="none" stroke="#f4c66b" stroke-width="5" stroke-dasharray="8 9"/><g font-size="17" text-anchor="middle" fill="white"><g transform="translate(90 80)"><circle r="46" fill="#355e92"/><rect x="-25" y="-25" width="50" height="35" rx="4" fill="#8fe3d0"/><path d="M-12 -17 L-20 -8 L-12 0 M12 -17 L20 -8 L12 0" stroke="#182b46" stroke-width="3" fill="none"/><text y="30">Ada</text></g><g transform="translate(300 55)"><circle r="43" fill="#6b528f"/><path d="M0 -32 Q28 -5 0 12 Q-28 -5 0 -32" fill="#e6eafa"/><circle cy="-8" r="7" fill="#579ac4"/><text y="31">Katherine</text></g><g transform="translate(510 80)"><circle r="46" fill="#875a49"/><path d="M-28 12 V-22 H28 V12 M-12 12 V-6 H12 V12" fill="#d9b79b" stroke="#f4c66b"/><text y="32">Grace</text></g><g transform="translate(450 245)"><circle r="46" fill="#35735f"/><path d="M0 12 V-30 M0 -8 Q-40 -40 -24 -2 Q-8 8 0 -8 M0 -8 Q40 -40 24 -2 Q8 8 0 -8" stroke="#b8e99d" fill="#b8e99d"/><text y="32">Emmy</text></g><g transform="translate(150 245)"><circle r="46" fill="#3b778b"/><path d="M0 10 V-20 M-20 10 H20 M-12 -28 Q-28 -14 -12 0 M12 -28 Q28 -14 12 0" fill="none" stroke="#d6f6ff" stroke-width="4"/><text y="32">Hedy</text></g><text x="300" y="160" font-size="23">LEELOO</text><text x="300" y="185" font-size="14">MULTIPASS</text></g></svg>
+<div id="map-worlds" class="controls" aria-label="Adventure map controls"><button data-world="0">Ada</button><button data-world="1">Katherine</button><button data-world="2">Grace</button><button data-world="3">Emmy</button><button data-world="4">Hedy</button></div><label for="world">World</label><select id="world"><option value="0">Ada — Algorithm Lab</option><option value="1">Katherine — Space Mission</option><option value="2">Grace — Debugging Dungeon</option><option value="3">Emmy — Symmetry Garden</option><option value="4">Hedy — Signal Quest</option></select><button id="game-start">Enter world</button><button id="game-observe">Begin challenge</button><button id="game-hint">Ask a companion</button><button id="game-decide">Reflect and complete</button><p id="game-state" role="status"></p><p id="observe-guide"></p><label for="reflection">What did you learn? (private)</label><textarea id="reflection" maxlength="500"></textarea><p id="game-hint-text"></p><p id="game-progress" aria-live="polite"></p></section>
 <section class="panel" aria-label="Women of Wisdom"><h2>Women of Wisdom · Applied mathematics</h2>
 <label for="lesson">Choose an educator-inspired exercise</label><select id="lesson"><option value="0">Ada Lovelace — algorithm</option><option value="1">Katherine Johnson — verification</option><option value="2">Grace Hopper — debugging</option><option value="3">Emmy Noether — invariant</option><option value="4">Hedy Lamarr — communications</option></select>
 <label for="lesson-seed">Seed</label><input id="lesson-seed" value="1" inputmode="numeric"><button id="lesson-new">New adaptive challenge</button><p id="lesson-question"></p><label for="counterexample">Your counterexample or challenge (private, not automatically judged)</label><textarea id="counterexample" maxlength="1000"></textarea><button id="challenge-save">Hold for local review</button><p id="challenge-status" role="status"></p><button id="answer-from-transcript">Use edited voice transcript as answer</button><label for="lesson-answer">Your numeric answer</label><input id="lesson-answer" inputmode="numeric"><button id="lesson-check">Check reasoning</button><button id="lesson-speak">Read exercise aloud</button><p id="lesson-feedback" role="status"></p><p id="lesson-score" aria-live="polite"></p><p id="lesson-source"></p><small>Original educational exercises inspired by these women, not their quotations. Scores are local practice results, not validated learning gains.</small></section>
-<section class="panel" aria-label="Seven Gray Babies"><h2>Jason's Seven Gray Babies · review corridor</h2><p>Recovered role labels; original executable custody unresolved. Local observations only, never authorization.</p><button id="gray-review">Review visible evidence</button><div id="gray-results" role="status"></div></section>
+<section class="panel" aria-label="Seven Gray Babies"><h2>Jason's Seven Gray Babies · review corridor</h2><p>Recovered role labels; original executable custody unresolved. Local observations only, never authorization.</p><div id="companions" class="controls" aria-label="Choose companion"><button data-gray="0">ZERO</button><button data-gray="1">ONE</button><button data-gray="2">TWO</button><button data-gray="3">THREE</button><button data-gray="4">FOUR</button><button data-gray="5">FIVE</button><button data-gray="6">SIX</button></div><p id="companion-help" role="status"></p><button id="gray-review">Review visible evidence</button><div id="gray-results" role="status"></div></section>
 <section class="panel"><h2 id="evidence-label">Public evidence pointers</h2>
 <label for="query">Search public evidence by name or source</label>
 <input id="query" type="search" autocomplete="off"><p id="count" aria-live="polite"></p>
@@ -162,7 +163,7 @@ $('#speak').addEventListener('click',()=>{
 });
 $('#apply-command').addEventListener('click',async()=>{
  const raw=$('#transcript').value.trim();
- const aliases={next:'next',previous:'previous',restart:'restart',review:'gray-review',enter:'game-start',hint:'game-hint',complete:'game-decide','revisar':'gray-review','समीक्षा':'gray-review','مراجعة':'gray-review','siguiente':'next','anterior':'previous','reiniciar':'restart','अगला':'next','पिछला':'previous','التالي':'next','السابق':'previous'};
+ const aliases={next:'next',previous:'previous',restart:'restart',review:'gray-review',enter:'game-start',begin:'game-observe',hint:'game-hint',complete:'game-decide','revisar':'gray-review','समीक्षा':'gray-review','مراجعة':'gray-review','siguiente':'next','anterior':'previous','reiniciar':'restart','अगला':'next','पिछला':'previous','التالي':'next','السابق':'previous'};
  const cmd=Object.hasOwn(aliases,raw.toLowerCase())?aliases[raw.toLowerCase()]:null;
  if(!cmd&&!/^search: .{1,200}$/i.test(raw)){voiceStatus('Unsupported command. No action taken.');return}
  if(!crypto.subtle){voiceStatus('Hashing unavailable. No command executed.');return}
@@ -250,8 +251,11 @@ $('#game-start').addEventListener('click',()=>{
  const world=Number($('#world').value);$('#lesson').value=String(world);$('#lesson').dispatchEvent(new Event('change'));
  $('#lesson-new').click();if(!variant)return;
  game={world,pass:0,key:challengeKey(world,variant.key),variantKey:variant.key,assisted:false,correct:false};
- $('#game-hint-text').textContent='';gameDraw();game.pass=1;gameDraw();
+ $('#game-hint-text').textContent='';$('#reflection').value='';$('#observe-guide').textContent=['Identify the starting value and repeated operation.','Identify the rate and time units.','Inspect the array length and indexing rule.','Identify what changes and what stays constant.','Identify channels and cycles.'][world];gameDraw();
 });
+$('#game-observe').addEventListener('click',()=>{if(game&&game.pass===0){game.pass=1;gameDraw()}});
+$('#map-worlds').addEventListener('click',e=>{if(e.target.dataset.world!==undefined){$('#world').value=e.target.dataset.world;$('#game-start').click()}});
+$('#companions').addEventListener('click',e=>{if(e.target.dataset.gray===undefined)return;const i=Number(e.target.dataset.gray);$('#companion-help').textContent=['ZERO: What time or sequence does the claim depend on?','ONE: Who issued the source?','TWO: What exact rule or contract applies?','THREE: What evidence supports the answer?','FOUR: Can you reproduce the result?','FIVE: Who has permission to act?','SIX: Where did the evidence originate?'][i];if(game&&game.pass<2){assistanceHistory.add(game.key);game.assisted=true;gameDraw()}});
 function gameAnswer(ok){
  if(!game||game.pass!==1||!variant||variant.key!==game.variantKey)return;
  if(ok){game.correct=true;game.pass=2;gameDraw()}
@@ -263,10 +267,11 @@ $('#game-hint').addEventListener('click',()=>{
 });
 $('#game-decide').addEventListener('click',()=>{
  if(!game||game.pass!==2||!game.correct||!variant||variant.key!==game.variantKey)return;
+ if(!$('#reflection').value.trim()){$('#game-state').textContent='DECIDE · Add your reflection first.';return}
  if(!completedWorlds.has(game.world))completedWorlds.set(game.world,assistanceHistory.has(game.key));
- game=null;gameDraw();$('#game-state').textContent='Reflection recorded locally. Choose another world.';
+ game=null;$('#reflection').value='';gameDraw();$('#game-state').textContent='Reflection recorded locally. Choose another world.';
 });
-$('#restart').addEventListener('click',()=>{game=null;completedWorlds.clear();assistanceHistory.clear();$('#game-hint-text').textContent='';gameDraw()});
+$('#restart').addEventListener('click',()=>{game=null;$('#reflection').value='';$('#companion-help').textContent='';$('#observe-guide').textContent='';completedWorlds.clear();assistanceHistory.clear();$('#game-hint-text').textContent='';gameDraw()});
 gameDraw();showLesson();draw();
 </script></body></html>`;
 }
