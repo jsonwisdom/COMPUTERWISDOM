@@ -1,45 +1,41 @@
-# LeeLoo MULTI-PASS — American Mathematics Academy (GSD 054)
+# LeeLoo MULTI-PASS — Project Athena (GSD 055)
 
 **Status:** educational preview on feature branch. **CP161 HOLD · AUTHORITY=false · no live operational writes. No merge or deployment.**
 
 Extends `school-of-wisdom/leeloo-multipass.html`. Existing `school-of-wisdom/index.html` and `latest.json` unchanged.
 
-## Six interactive scientific laboratories
-1. **Katherine Johnson Orbital Lab** — azimuth-at-burnout slider and arc simulation (1960 Skopinski report). Explicit denominator N.
-2. **Grace Hopper Compiler Lab** — reusable-subroutine efficiency bars. Algorithmic efficiency analogy.
-3. **Dorothy Vaughan FORTRAN Lab** — capacity-building parameter (teaching staff).
-4. **Mary Jackson Supersonic Lab** — Mach-number wave simulation (1958 boundary-layer report, 4×4 tunnel).
-5. **Shirley Ann Jackson Condensed-Matter Lab** — distinct from Mary W. Jackson. First African-American woman PhD MIT (particle physics 1973); Bell Labs 2D condensed-matter systems; NRC Chair; RPI President. Carrier-density analogy.
-6. **Emmy Noether Conservation Lab** — continuous-symmetry invariant line. Transfer to hard rights explicitly labeled as mathematical analogy, not a proven theorem.
+## Project Athena — Cooperative Spacecraft Simulation
+Six laboratories integrated into one shared mission state:
+- **LeeLoo coordinates** overall progression and crew.
+- **JMATH computes** dimensionally consistent synthetic equations (trajectory factor from azimuth, efficiency, capacity, aero from Mach, materials from density, conservation invariant). Uncertainty propagated as [lower, upper] interval around successProb.
+- **ALMS preserves** receipt-style log of state.
+- **HEX64 verifies integrity** via simple deterministic checksum of shared state (not cryptographic).
+- **JOY measures educational benefit** from signed wisdom dividend + unaided stars.
 
-LeeLoo, Maya, Rosa and Ada remain the investigative crew leading laboratories.
+Cross-laboratory dependencies: each lab contributes a factor. Reproducible failure scenarios triggered by seed + stage (e.g., high Mach early, low efficiency mid, low density late).
 
-## Compounding features (054)
-- **Signed wisdom dividends**: `wisdomDividend = postScore - preScore` (can be negative). Negative findings preserved. No forced non-negativity.
-- **Interactive equations & parameter sliders**: each laboratory renders a live slider + canvas simulation driven by seed-reproducible defaults. Outputs update in real time.
-- **Explicit denominators**: N, trained/total, Mach scale, 3 symmetries / 3 conserved quantities shown in descriptions.
-- **Cumulative mathematical mastery**: tracked alongside unaided stars and signed dividend.
-- **Cooperative problem-solving**: cross-checks and joint verification required in engineering and academy labs.
-- Sticky assistance history, unseen transfer examinations, comparable pre/post assessments retained.
-- Deterministic adaptive-state replay via `LEELOO_TEST.replayState`.
+Women lead: Katherine Johnson (orbital/azimuth), Grace Hopper (algorithms/efficiency), Dorothy Vaughan (capacity/FORTRAN), Mary Jackson (aero/Mach), Shirley Ann Jackson (materials/density — distinct), Emmy Noether (conservation invariant).
+
+## Compounding features retained
+- Signed wisdom dividends (postScore − preScore, can be negative).
+- Sticky assistance history, unseen transfers, pre/post assessments.
+- Interactive sliders that update shared state and canvas.
+- Explicit denominators and cumulative mastery.
+- Analogies labeled as such; no fabricated scientific validation of the spacecraft.
 
 ## Safeguards
-- Stars only on correct unaided answers with no sticky assistance on that challenge.
-- Test hooks set practice state only; cannot mint credentials or contaminate scores.
-- Mathematical analogies clearly distinguished from proven theorems (especially Noether → rights).
-- Progress ephemeral. No personal data. Hard rights constraints non-exchangeable.
-- Conceptual reuse of JOY / JMATH / ALMS / HEX64 only. No duplicate engines. No fabricated metrics.
-
-## Historical verification
-Claims grounded in NASA records (Johnson, Vaughan, Mary Jackson), IEEE/Hopper sources, MIT/NRC/RPI records for Shirley Ann Jackson, and Noether 1918. Synthetic numbers and simulations are educational analogies only.
+- Stars only on correct unaided answers with no sticky assistance.
+- Test hooks set practice state only; cannot mint credentials.
+- Progress ephemeral. No personal data. Hard rights non-exchangeable.
+- Conceptual reuse of JOY / JMATH / ALMS / HEX64 only. No duplicate engines. No fabricated metrics or scientific claims.
 
 ## Test coverage notes
-- 18-question path (6 labs × 3 passes).
-- Adversarial: assisted/sticky correct leave unaided stars unchanged; negative dividend possible and preserved.
-- Slider interactions do not award stars or alter scores.
-- ReplayState restores seed, counters, assistanceHistory, pre/post.
-- Constitutional: rights-violating options rejected; analogy labeled.
+- Numerical reference: JMATH successProb and uncertainty interval deterministic from seed.
+- Conservation check: conservation remains 1.0.
+- Adversarial gates: assisted/sticky do not award stars; seeded failures reproducible; negative dividend preserved.
+- Full regression path: 18 unaided correct reaches MULTI-PASS with shared state summary.
+- HEX64 integrity and ALMS preserve available via test hooks.
 
-**Important:** Synthetic examples do not establish institutional effectiveness or device performance. GitHub availability is not proof of deployment. Jason retains final authority.
+**Important:** Synthetic educational simulation only. Does not validate real spacecraft, trajectories, materials, or institutional outcomes. GitHub availability is not proof of deployment. Jason retains final authority.
 
 CI FIRST · JASON FIRST · AUTHORITY=false · CP161 HOLD
