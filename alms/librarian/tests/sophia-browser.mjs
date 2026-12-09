@@ -104,6 +104,14 @@ try{
   await page.locator('#restart').click();
   check('private-challenge-cleared',await page.locator('#counterexample').inputValue()==='');
   check('no-new-errors-007',result.errors.length===0);
+  await page.locator('#transcript').fill('revisar');
+  await page.locator('#apply-command').click();
+  await page.waitForFunction(()=>document.querySelectorAll('#gray-results p').length===7);
+  check('seven-recovered-labels',await page.locator('#gray-results p').count()===7);
+  check('five-unresolved-holds',await page.locator('#gray-results p').filter({hasText:'HOLD'}).count()===5);
+  check('no-authority-promotion',(await page.locator('#gray-results').innerText()).includes('No execution authority'));
+  await page.locator('#restart').click();
+  check('gray-review-reset',await page.locator('#gray-results p').count()===0);
   result.passed=true;
 }catch(e){result.errors.push(e.stack||String(e));process.exitCode=1}
 finally{
