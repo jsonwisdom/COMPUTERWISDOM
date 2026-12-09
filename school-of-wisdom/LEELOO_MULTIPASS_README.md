@@ -1,38 +1,30 @@
-# LeeLoo MULTI-PASS — American Wisdom Engine (GSD 051)
+# LeeLoo MULTI-PASS — Compounding American Wisdom (GSD 052)
 
 **Status:** educational preview on feature branch. **CP161 HOLD · AUTHORITY=false · no live operational writes. No merge or deployment.**
 
-Extends the single-file game at `school-of-wisdom/leeloo-multipass.html`. Existing `school-of-wisdom/index.html` and `latest.json` remain unchanged.
+Extends `school-of-wisdom/leeloo-multipass.html`. Existing `school-of-wisdom/index.html` and `latest.json` unchanged.
 
-## Demonstrated mastery (not score alone)
-- **NOVICE** → **SILVER** → **GOLD** → **MULTI-PASS**
-- Advancement requires correct numeric answers and explicit assumption statements.
-- Adaptive difficulty adjusts numeric ranges solely from in-session accuracy (skill-only). No demographic data used or stored.
-
-## Challenges
-- Numeric entry for partial-identification bounds and causal deltas.
-- Assumption discovery: learner must state what is assumed (counterfactual, missingness, etc.).
-- Collaborative final mission: LeeLoo, Maya, Rosa and Ada jointly review.
-- Women lead as scientists, engineers, mathematicians and constitutional investigators throughout.
+## Compounding features
+- **Knowledge-transfer examinations**: each mission ends with a transfer question applying the concept to a new domain (civic budgeting, engineering sensors, economic surplus, civic dashboards).
+- **Assisted learning vs unaided mastery**: toggle assisted mode for hints. Assisted correct answers do not award unaided stars. Unaided stars and cumulative unaided correct count only correct unaided responses.
+- **Deterministic adaptive-state replay**: `LEELOO_TEST.replayState({seed, skill, recentCorrect, recentTotal, ...})` restores exact adaptive counters and regenerates identical challenges.
+- **Cumulative skill progression**: tracks unaided streak and cumulative unaided correct. Adaptive ranges scale from in-session accuracy only. No intelligence scores invented. No personal data stored.
+- Collaborative missions: women (LeeLoo, Maya, Rosa, Ada) lead discovery across cryptography, economics, engineering and civic mathematics.
+- Hard rights constraints remain non-exchangeable. Final mission reports infeasibility.
 
 ## Safeguards
-- Stars awarded only on correct answers. Incorrect attempts set RETRY with explanation; no score increase.
-- Progress ephemeral. No localStorage, no personal data, no tracking.
-- Seeded examinations (default `0x4C45454C`) for reproducible fixtures.
-- Test hooks (`LEELOO_TEST`) set state for testing only. They cannot mint credentials, alter the practice certificate into an authority receipt, or bypass hard rights constraints.
-- Final mission reports infeasibility on rights violations. Constraints remain hard.
-- Conceptual reuse of JOY / JMATH / ALMS / HEX64 only. No duplicate engines. No fabricated verification receipts.
+- Stars only on correct unaided answers. Retries do not increase score.
+- Test hooks set practice state only; cannot mint credentials or convert the practice certificate into an authority receipt.
+- Progress ephemeral. No localStorage of learner identity.
+- Conceptual reuse of JOY / JMATH / ALMS / HEX64 only. No duplicate engines.
 
-## Browser test checklist (executed this session)
-1. Load: NOVICE, 0/15, seed 4c45454c, LeeLoo hero.
-2. Incorrect numeric / choice: RETRY, stars unchanged.
-3. Correct numeric (within 0.05) and choice: star awarded, advance shown.
-4. Full path through 15 questions possible via sequential correct answers.
-5. Reset: returns to 0/15, NOVICE, new seed, skill reset.
-6. Seed replay: `forceSeed` regenerates identical numbers.
-7. Completion: practice certificate explicitly states no production credential.
-8. Adaptive skill label updates only from accuracy counters.
+## Test coverage notes
+- 15-question path: sequential correct unaided answers advance all passes and missions.
+- Adversarial score tests: incorrect answers and assisted-mode answers leave unaided stars unchanged.
+- Independent seeded holdouts: `forceSeed` / `replayState` reproduce identical numeric targets.
+- Constitutional constraint tests: rights-violating options rejected with hard-constraint explanation.
+- Mobile accessibility: focus-visible outlines, ARIA labels, responsive stats grid preserved.
 
-**Important:** Synthetic examples do not establish institutional effectiveness. GitHub availability is not proof of deployment or independent audit. Jason retains final authority.
+**Important:** Synthetic examples do not establish institutional effectiveness. GitHub availability is not proof of deployment. Jason retains final authority.
 
 CI FIRST · JASON FIRST · AUTHORITY=false · CP161 HOLD
