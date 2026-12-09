@@ -63,6 +63,23 @@ try{
   await page.locator('#apply-command').click();
   check('privileged-command-rejected',(await page.locator('#voice-status').innerText()).includes('Unsupported'));
   check('no-external-requests-after-commands',result.externalRequests.length===0);
+  for(const [i,answer] of [23,84,4,13,8].entries()){
+    await page.locator('#lesson').selectOption(String(i));
+    await page.locator('#lesson-answer').fill(String(answer));
+    await page.locator('#lesson-check').click();
+    check('lesson-'+i,(await page.locator('#lesson-feedback').innerText()).startsWith('Correct.'));
+    check('lesson-source-'+i,await page.locator('#lesson-source a').count()===1);
+  }
+  check('first-attempt-metric',(await page.locator('#lesson-score').innerText()).includes('5/5'));
+  await page.evaluate(()=>{window.SpeechRecognition=class{constructor(){window.mockRec=this}start(){}abort(){this.aborted=true}}});
+  await page.locator('#mic-consent').check();
+  await page.locator('#listen').click();
+  await page.locator('#stop-listen').click();
+  await page.evaluate(()=>window.mockRec.onresult({results:[[{transcript:'STALE'}]]}));
+  check('revoked-stale-callback-ignored',await page.locator('#transcript').inputValue()!=='STALE');
+  check('mock-aborted',await page.evaluate(()=>window.mockRec.aborted===true));
+  check('mic-revoked',!(await page.locator('#mic-consent').isChecked()));
+  check('no-new-browser-errors',result.errors.length===0);
   result.passed=true;
 }catch(e){result.errors.push(e.stack||String(e));process.exitCode=1}
 finally{
