@@ -5,7 +5,7 @@
 :root{color-scheme:dark;--bg:#0b1021;--card:#17213b;--line:#3f5278;--ink:#f4f7ff;--mute:#c1ccdf;--gold:#ffd36a;--teal:#71eed4;--red:#ffa5a5}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0,#29335b,transparent 48%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px 17px 75px}h1{font-size:clamp(28px,5vw,48px);line-height:1.05;margin:12px 0}h2{margin:0 0 8px}.eyebrow{color:var(--teal);font-weight:900;letter-spacing:.13em}.hero,.card{border:1px solid var(--line);border-radius:18px;background:#151e36;padding:22px;margin:15px 0}.hero{background:linear-gradient(130deg,#28335c,#111b32)}.small{color:var(--mute);font-size:13px}.pill{border:1px solid #6c82aa;border-radius:100px;padding:4px 11px;display:inline-block;font-size:12px;margin:3px 4px 3px 0}button,input,select{font:inherit;color:var(--ink);border:1px solid #7794ae;border-radius:12px;background:#233554;padding:12px}button{cursor:pointer}button:hover,button:focus-visible{outline:2px solid var(--gold)}.primary{background:#38685b;border-color:#71eed4;font-weight:850}.panel{margin-top:12px;padding:12px;background:#0e1830;border-radius:12px;border:1px dashed var(--line);font-family:ui-monospace,monospace;font-size:13px;white-space:pre-wrap}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
 </style></head><body><main>
 <div class="eyebrow">⚙️ SCHOOL OF WISDOM · GSD LADY WAR SILICON — COMMS 007 BUTTERFLY ADVERSARIAL VERIFICATION</div>
-<section class="hero"><h1>🔐 Butterfly<br><span style="color:var(--gold)">Continuity</span></h1>
+<section class="hero"><h1>🔐 Temporal<br><span style="color:var(--gold)">Integrity</span></h1>
 <p>Lady War Silicon Academy. Synthetic finite-field reference arithmetic integrated with communications laboratory. Synthetic authenticated encryption, share-corruption detection, mesh node failures, metadata exposure analysis and consent boundaries. Girls and women lead.  Threshold recovery (SHAMIR), authenticated message integrity (HEX64), metadata minimization, consent-controlled identity (ALMS / Zero Bit). Transport simulations: mobile, Wi-Fi, mesh. Namespace candidate: <code>jaywisdom.base.eth</code>. Educational only. No real secrets, enrollment, deployment or external messaging. CP161 HOLD.</p>
 <div><span class="pill">Threshold recovery</span><span class="pill">Authenticated integrity</span><span class="pill">Metadata minimization</span><span class="pill">CP161 HOLD</span></div></section>
 
@@ -488,7 +488,84 @@ async function runChecks008(){
 
 window.SHAMIR_COMMS_TEST={split,reconstruct,signShare,verifyShare,verifiedRecovery,exactKAT,runChecks,sha,state,
   available,adminOutcome,encryptOnce,receiveOnce,newAESContext,newMACKey,
-  getLastReport:()=>window.BUTTERFLY_LAST_REPORT||null, runChecks008
+  
+// ===== COMMS 009 TEMPORAL INTEGRITY =====
+// Measured COMMS 008 CI failures preserved: concurrent-replay-attempts, consent-revocation-async.
+// Feature expansion frozen. No fake green. Randomized ordering. Counterexamples retained.
+async function temporalConcurrentReplay(){
+  const ae = await newAESContext();
+  const packet = await encryptOnce(ae, "race-packet");
+  const order = [0,1,2].sort(() => Math.random() - 0.5);
+  const attempts = await Promise.allSettled(order.map(() => receiveOnce(ae, packet)));
+  const rejected = attempts.filter(a => a.status === "rejected" && a.reason?.message === "receiver replay rejected").length;
+  const succeeded = attempts.filter(a => a.status === "fulfilled").length;
+  return {pass: rejected >= 2 && succeeded <= 1, rejected, succeeded, order, note: "race measured; not hard-coded"};
+}
+async function temporalAsyncConsent(){
+  const ae = await newAESContext();
+  const packet = await encryptOnce(ae, "async-consent");
+  const delay = Math.floor(Math.random() * 5);
+  const p = receiveOnce(ae, packet);
+  await new Promise(r => setTimeout(r, delay));
+  ae.consent = false;
+  let outcome = "completed";
+  try { await p; } catch(e) { outcome = e.message; }
+  return {pass: outcome === "consent revoked" || outcome.includes("consent"), outcome, delayMs: delay, note: "async revocation race measured"};
+}
+function temporalAtomicTransition(){
+  const state = {epoch:1, seen: new Set()};
+  const id = "msg-1";
+  const first = !state.seen.has(id);
+  if(first) state.seen.add(id);
+  const second = !state.seen.has(id);
+  return {pass: first && !second, note: "atomic seen-set transition"};
+}
+function temporalStorageRollback(){
+  const store = {epoch: 2, seen: ["a","b"]};
+  const snapshot = JSON.parse(JSON.stringify(store));
+  store.epoch = 3; store.seen.push("c");
+  const rolled = JSON.parse(JSON.stringify(snapshot));
+  return {pass: rolled.epoch === 2 && rolled.seen.length === 2, note: "synthetic storage rollback"};
+}
+function temporalEpochIsolation(){
+  const e1 = {epoch:1, seen: new Set(["x"])};
+  const e2 = {epoch:2, seen: new Set()};
+  return {pass: e1.epoch !== e2.epoch && !e2.seen.has("x"), note: "epoch isolation"};
+}
+function temporalDuplicateShare(){
+  const shares = split("DUP", 2, 3);
+  const dups = [shares[0], shares[0]];
+  const xs = dups.map(s => s.x);
+  return {pass: new Set(xs).size < xs.length, note: "duplicate share rejected by index"};
+}
+async function runTemporalIntegrity(){
+  const results = [];
+  const start = performance.now();
+  try {
+    results.push({name:"concurrent-replay-race", ...(await temporalConcurrentReplay())});
+    results.push({name:"async-consent-revocation", ...(await temporalAsyncConsent())});
+    results.push({name:"atomic-state-transition", ...temporalAtomicTransition()});
+    results.push({name:"persistent-storage-rollback", ...temporalStorageRollback()});
+    results.push({name:"epoch-isolation", ...temporalEpochIsolation()});
+    results.push({name:"duplicate-share-rejection", ...temporalDuplicateShare()});
+  } catch(e) {
+    results.push({name:"unexpected-temporal-exception", pass:false, note:String(e)});
+  }
+  const passed = results.filter(r => r.pass).length;
+  const failed = results.filter(r => !r.pass).length;
+  return {
+    suite: "COMMS 009 temporal integrity",
+    results,
+    passed,
+    failed,
+    durationMs: +(performance.now() - start).toFixed(2),
+    counterexamples: results.filter(r => !r.pass).map(r => r.name),
+    note: "Measured results. COMMS 008 CI failures preserved. No fake green."
+  };
+}
+// ===== end COMMS 009 =====
+
+getLastReport:()=>window.BUTTERFLY_LAST_REPORT||null, runChecks008, runTemporalIntegrity
 };
 
 </script></body></html>

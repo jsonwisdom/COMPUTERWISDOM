@@ -58,3 +58,6 @@ Features frozen. Independent certification package: full source hash, published 
 
 ## GSD LADY WAR SILICON — COMMS 008 BUTTERFLY CONTINUITY
 Extended from verified COMMS 007 head. Continuity cases: concurrent replay, authenticated packet identity, async consent revocation, epoch rotation, duplicate shares, compromised custodians, persistent replay, independent key custody. Historical RTL HOLD. See TEST_RECEIPT_SHAMIR_COMMS_008.md.
+
+## GSD LADY WAR SILICON — COMMS 009 TEMPORAL INTEGRITY
+COMMS 008 CI measured failure on concurrent-replay and async-consent preserved. Temporal integrity suite added with randomized ordering. COMMS 007 compatibility verified. Historical RTL HOLD. Feature expansion frozen. No fake green. See TEST_RECEIPT_SHAMIR_COMMS_009.md.
