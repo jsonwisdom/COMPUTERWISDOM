@@ -40,3 +40,31 @@ jobs:
           name: alms-librarian-001-synthetic-receipt
           path: /tmp/alms-librarian-001/
           retention-days: 7
+
+  joyspace-browser:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: alms-librarian-001-synthetic-receipt
+          path: /tmp/sophia-evidence
+      - name: Install the existing LeeLoo Chromium test stack
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Independently exercise generated Sophia demo
+        run: node alms/librarian/tests/sophia-browser.mjs /tmp/sophia-evidence/sophia/joyspace.html
+      - name: Preserve browser regression evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sophia-global-003-browser-evidence
+          path: sophia-browser-report.json
+          if-no-files-found: warn
+          retention-days: 7
