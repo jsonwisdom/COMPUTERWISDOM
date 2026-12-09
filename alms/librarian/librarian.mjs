@@ -49,7 +49,7 @@ function flag(kind,a,b,detail) {
 export function analyze(input, vectors={}) {
   if (!Array.isArray(input)) throw Error('Corpus must be array');
   if (input.length > 2048) throw Error('Corpus exceeds bounded 2048-artifact limit');
-  const indexed = input.map(normalize).sort((a,b)=>a.id.localeCompare(b.id)||a.sha256.localeCompare(b.sha256));
+  const indexed = input.filter(r=>!r?.sophia || (r.sophia.access_scope==='public' && r.sophia.consent_status==='not_applicable')).map(normalize).sort((a,b)=>a.id.localeCompare(b.id)||a.sha256.localeCompare(b.sha256));
   const ids=new Set();
   for (const r of indexed) { if (ids.has(r.id)) throw Error('Duplicate artifact id: '+r.id); ids.add(r.id); }
   const flags=[], updates=[], relations=[];
