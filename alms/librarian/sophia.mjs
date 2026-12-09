@@ -101,7 +101,10 @@ function renderResults(){
  rows.forEach(a=>{
   const article=document.createElement('article');
   const title=document.createElement('h3');title.textContent=a.id;
-  const link=document.createElement('a');link.href=a.P.source;link.textContent='Pinned source · '+a.P.revision;
+  const link=document.createElement('a');const url=new URL(a.P.source,'https://invalid.example/');
+  const trusted=url.protocol==='https:'&&url.hostname==='github.com'&&url.pathname.startsWith('/jsonwisdom/COMPUTERWISDOM/blob/');
+  if(trusted)link.href=url.href;
+  link.textContent=(trusted?'Pinned source · ':'Source pointer (not linked) · ')+a.P.revision;
   link.rel='noopener noreferrer';link.target='_blank';
   const status=document.createElement('p');status.textContent='Uncertainty: '+a.U.status+' · '+a.P.integrity;
   const hash=document.createElement('code');hash.textContent='SHA-256: '+a.K.sha256;
