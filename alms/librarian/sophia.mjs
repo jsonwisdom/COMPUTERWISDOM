@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {performance} from 'node:perf_hooks';
-import {analyze,checkpoint,sha256,searchReport,verifiedHistory} from './librarian.mjs';
+import {analyze,checkpoint,sha256,searchReport} from './librarian.mjs';
+import {wikiAtoms,globalPulse} from './wiki-atom.mjs';
 export const parent='ebcea750514912c0858b1c2f49177ddf14f84b5c';
 export const corpusPaths=['docs/PURPOSE.md','receipts/alms/ALMS_BASELINE_RECEIPT_V0_1.json','alms/ALMS_REPLAY_MEMORY_9_ROUTE_V0_1.md','docs/alms_fetch_spec_v1.md','alms/librarian/tests/librarian.test.mjs'];
 export function ingest(root,manifest){
@@ -31,8 +32,93 @@ export function view(report,q){
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function dashboard(report){
-  const data=view(report,'repository-document');
-  return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Sophia Wisdom</title><style>body{font:18px system-ui;max-width:900px;margin:2rem auto;padding:1rem}input{font:inherit;width:95%}article{border-bottom:1px solid #aaa;padding:1rem 0}a{overflow-wrap:anywhere}</style><h1>JOYSPACE · Sophia Wisdom</h1><p>Evidence index · Authority=false · Human review required</p><label for="q">Search evidence</label><input id="q"><main>'+data.results.map(a=>'<article><h2>'+esc(a.id)+'</h2><a href="'+esc(a.source)+'">Pinned source</a><p>'+esc(a.disposition)+' · '+esc(a.integrity)+'</p><p>'+esc(a.sha256)+'</p></article>').join('')+'</main><h2>HOLD flags</h2><pre>'+esc(JSON.stringify(data.flags,null,2))+'</pre><script>document.querySelector("#q").addEventListener("input",e=>{for(const a of document.querySelectorAll("article"))a.hidden=!a.textContent.toLowerCase().includes(e.target.value.toLowerCase())})</script></html>';
+  const atoms=wikiAtoms(report);
+  const holds=report.flags.filter(f=>f.disposition==='HOLD'&&f.ids.every(id=>atoms.some(a=>a.id===id)));
+  const safeJson=JSON.stringify({atoms,holds}).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');
+  const original='https://github.com/jsonwisdom/COMPUTERWISDOM/blob/df984f842d7b0e2c82b9c53a7bead39edbe8b9a6/school-of-wisdom/leeloo-multipass.html';
+  return String.raw`<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>JOYSPACE · Sophia Wisdom · LeeLoo MULTI-PASS</title>
+<style>
+body{font:17px/1.5 system-ui;max-width:950px;margin:auto;padding:1rem}
+header,.panel{border:1px solid #888;border-radius:12px;padding:1rem;margin:1rem 0}
+button,input,select{font:inherit;padding:.55rem;max-width:100%}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d09d00;outline-offset:3px}
+article{border-bottom:1px solid #aaa;padding:1rem 0;overflow-wrap:anywhere}
+a{overflow-wrap:anywhere}
+code{overflow-wrap:anywhere;font-size:.8em}#stage{font-weight:800}
+.controls{display:flex;gap:.6rem;flex-wrap:wrap}main{display:grid;gap:.6rem}
+small{display:block}.hidden,[hidden]{display:none!important}
+</style></head><body>
+<header><h1>🌻 Sophia Wisdom</h1><p>JOYSPACE · Global Pulse 003 · Local evidence viewer</p>
+<p><strong>AUTHORITY=false · No automatic adjudication · No network transfer</strong></p>
+<label for="language">Language / Idioma / भाषा / اللغة</label>
+<select id="language"><option value="en">English</option><option value="es">Español</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select>
+<p><a href="${esc(original)}">LeeLoo MULTI-PASS existing educational source (PR #791)</a></p></header>
+<section class="panel" aria-label="LeeLoo guided review">
+<h2>LeeLoo MULTI-PASS · Sophia Fold</h2>
+<p id="counter" aria-live="polite"></p><h3 id="stage"></h3><p id="explain"></p>
+<div id="choice" hidden><label><input id="consent" type="checkbox"> <span id="consent-label"></span></label></div>
+<div class="controls"><button type="button" id="previous">Previous</button><button type="button" id="next">Next pass</button><button type="button" id="restart">Restart</button></div>
+<p id="outcome" role="status" aria-live="polite"></p></section>
+<section class="panel"><h2 id="evidence-label">Public evidence pointers</h2>
+<label for="query">Search public evidence by name or source</label>
+<input id="query" type="search" autocomplete="off"><p id="count" aria-live="polite"></p>
+<main id="evidence"></main></section>
+<section class="panel"><h2>HOLD · Human review</h2><p id="hold-count"></p><div id="holds"></div></section>
+<p>Source bodies and identifying records are not embedded here. This is a local demonstration, not a public publishing channel.</p>
+<script type="application/json" id="initial">${safeJson}</script>
+<script>
+'use strict';
+const payload=JSON.parse(document.querySelector('#initial').textContent);
+const translations={
+en:{steps:['OBSERVE','FOLD','CHALLENGE','CHOOSE','RADIATE'],details:['Inspect source pointers; hashes are not proof of truth.','Consider uncertainty, dignity and personal boundaries.','Compare differing evidence without equating different populations.','Choose whether to simulate a voluntary contribution.','Reflection complete. No information has been sent.'],consent:'Authorize this local rehearsal only',nothing:'Knowledge retained privately. No information transmitted.',selected:'Local rehearsal selected. External attestation and human review are still required. No information transmitted.',records:'Public evidence pointers',search:'Search public evidence by name or source',count:' visible public records',hold:'HOLD flags awaiting human review',prev:'Previous',next:'Next pass',restart:'Restart',language:'Language'},
+es:{steps:['OBSERVAR','REFLEXIONAR','CUESTIONAR','ELEGIR','COMPARTIR (SIMULACIÓN)'],details:['Inspeccione las fuentes; los hashes no demuestran la verdad.','Considere la incertidumbre, la dignidad y la privacidad.','Compare pruebas sin equiparar distintas poblaciones.','Elija si desea simular una contribución voluntaria.','Reflexión terminada. No se envió información.'],consent:'Autorizar solo esta simulación local',nothing:'Conocimiento privado. No se transmitió información.',selected:'Simulación seleccionada. Falta verificación independiente y revisión humana. Nada transmitido.',records:'Fuentes públicas',search:'Buscar fuentes públicas',count:' registros públicos visibles',hold:'Alertas HOLD para revisión humana',prev:'Anterior',next:'Siguiente paso',restart:'Reiniciar',language:'Idioma'},
+hi:{steps:['अवलोकन','चिंतन','परीक्षण','चयन','प्रसार (डेमो)'],details:['स्रोत देखें; हैश सत्य का प्रमाण नहीं है।','अनिश्चितता, गरिमा और निजता पर विचार करें।','अलग आबादी के प्रमाणों को एक जैसा न मानें।','केवल स्थानीय अभ्यास की अनुमति चुनें।','अभ्यास पूरा। कोई जानकारी भेजी नहीं गई।'],consent:'केवल स्थानीय अभ्यास की अनुमति',nothing:'ज्ञान निजी रहा। कुछ भेजा नहीं गया।',selected:'स्थानीय अभ्यास चुना गया। स्वतंत्र पुष्टि और मानवीय समीक्षा आवश्यक है। कुछ नहीं भेजा गया।',records:'सार्वजनिक स्रोत',search:'सार्वजनिक स्रोत खोजें',count:' दृश्य सार्वजनिक रिकॉर्ड',hold:'मानवीय समीक्षा हेतु HOLD संकेत',prev:'पिछला',next:'अगला चरण',restart:'फिर शुरू',language:'भाषा'},
+ar:{steps:['ملاحظة','تأمل','اختبار','اختيار','مشاركة افتراضية'],details:['افحص المصادر؛ البصمات الرقمية لا تثبت الحقيقة.','راع عدم اليقين والكرامة والخصوصية.','لا تساو بين أدلة تخص فئات مختلفة.','اختر السماح بمحاكاة محلية فقط.','انتهى التأمل. لم تُرسل أي معلومات.'],consent:'أسمح بهذه المحاكاة المحلية فقط',nothing:'بقيت المعرفة خاصة. لم تُرسل معلومات.',selected:'اختيرت محاكاة محلية. يلزم تحقق مستقل ومراجعة بشرية. لم تُرسل معلومات.',records:'مصادر الأدلة العامة',search:'ابحث في المصادر العامة',count:' سجلات عامة مرئية',hold:'إشارات HOLD بانتظار مراجعة بشرية',prev:'السابق',next:'المرحلة التالية',restart:'إعادة البدء',language:'اللغة'}
+};
+const $=q=>document.querySelector(q);
+let pass=0,permission=false;
+function draw(){
+ const locale=$('#language').value,t=translations[locale];
+ document.documentElement.lang=locale;document.documentElement.dir=locale==='ar'?'rtl':'ltr';
+ $('#counter').textContent=(pass+1)+' / 5';
+ $('#stage').textContent=t.steps[pass];$('#explain').textContent=t.details[pass];
+ $('#choice').hidden=pass!==3;
+ $('#consent-label').textContent=t.consent;
+ $('#consent').checked=permission;
+ $('#previous').disabled=pass===0;$('#next').disabled=pass===4;
+ $('#previous').textContent=t.prev;$('#next').textContent=t.next;$('#restart').textContent=t.restart;
+ $('#evidence-label').textContent=t.records;$('label[for=query]').textContent=t.search;
+ $('#hold-count').textContent=payload.holds.length+' '+t.hold;
+ $('#outcome').textContent=pass===4?(permission?t.selected:t.nothing):'';
+ renderResults();
+}
+function renderResults(){
+ const locale=$('#language').value,q=$('#query').value.toLocaleLowerCase();
+ const rows=payload.atoms.filter(a=>(a.id+' '+a.P.source+' '+a.U.status).toLocaleLowerCase().includes(q));
+ const area=$('#evidence');area.replaceChildren();
+ rows.forEach(a=>{
+  const article=document.createElement('article');
+  const title=document.createElement('h3');title.textContent=a.id;
+  const link=document.createElement('a');link.href=a.P.source;link.textContent='Pinned source · '+a.P.revision;
+  link.rel='noopener noreferrer';link.target='_blank';
+  const status=document.createElement('p');status.textContent='Uncertainty: '+a.U.status+' · '+a.P.integrity;
+  const hash=document.createElement('code');hash.textContent='SHA-256: '+a.K.sha256;
+  article.append(title,link,status,hash);area.append(article);
+ });
+ $('#count').textContent=rows.length+translations[locale].count;
+ const holds=$('#holds');holds.replaceChildren();
+ payload.holds.forEach(f=>{const p=document.createElement('p');p.textContent=f.kind+' · HOLD · '+f.ids.join(', ');holds.append(p)});
+}
+$('#next').addEventListener('click',()=>{if(pass<4){pass++;draw()}});
+$('#previous').addEventListener('click',()=>{if(pass>0){pass--;draw()}});
+$('#restart').addEventListener('click',()=>{pass=0;permission=false;$('#query').value='';draw()});
+$('#consent').addEventListener('change',e=>{permission=e.target.checked});
+$('#language').addEventListener('change',draw);
+$('#query').addEventListener('input',renderResults);
+draw();
+</script></body></html>`;
 }
 export function pulse(root,out,manifest){
  const rows=ingest(root,manifest),report=analyze(rows);
@@ -40,8 +126,9 @@ export function pulse(root,out,manifest){
  const cp=checkpoint(out,report);
  const t=performance.now();for(let i=0;i<1000;i++)view(report,'repository-document');
  const ms=performance.now()-t;
+ const projection=globalPulse(report);
  fs.writeFileSync(path.join(out,'joyspace.html'),dashboard(report));
- fs.writeFileSync(path.join(out,'golden-fleece.json'),JSON.stringify({parent,checkpoint:cp.hash,report:report.report_sha256,documents:rows.length,query_iterations:1000,query_total_ms:ms,authority:false,benefit:'not measured'},null,2));
+ fs.writeFileSync(path.join(out,'golden-fleece.json'),JSON.stringify({parent,checkpoint:cp.hash,report:report.report_sha256,documents:rows.length,query_iterations:1000,query_total_ms:ms,wiki_atoms:projection.held.length,global_transmitted:projection.transmitted,global_published:projection.published,authority:false,benefit:'not measured'},null,2));
  return cp;
 }
 if(process.argv[2]==='--pulse'){
