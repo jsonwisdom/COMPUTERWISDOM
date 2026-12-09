@@ -110,3 +110,12 @@ test('016 held-out replay and recovered oscillator convergence',()=>{
  for(const v of Object.values(a.scores)){assert.ok(Number.isFinite(v.logLoss));assert.ok(v.brier>=0&&v.brier<=1);assert.equal(v.calibration.reduce((s,b)=>s+b.n,0),1024)}
  for(const p of a.physics)assert.ok(p.steps[2].error<p.steps[0].error);
 });
+
+import {maxwellExperiment} from '../maxwell-experiment.mjs';
+test('017 regime shift and bounded particle replay',()=>{
+ const a=evaluateObserver(),b=evaluateObserver(true);assert.equal(a.trainHash,b.trainHash);assert.notEqual(a.holdoutHash,b.holdoutHash);assert.deepEqual(b,evaluateObserver(true));
+ const m=maxwellExperiment();assert.deepEqual(m,maxwellExperiment());assert.equal(m.particles.length,128);assert.ok(m.maxDrift<.001);assert.equal(m.thermodynamicClosure,false);assert.equal(m.netWork,null);
+ const {receipt,...payload}=m;assert.equal(receipt,sha256(canonical(payload)));
+ assert.equal(maxwellExperiment(42,1).correct,128);assert.throws(()=>maxwellExperiment(-1));
+ console.log('017 measured synthetic scores',JSON.stringify({stationary:a.scores,shifted:b.scores,physics:a.physics,maxwell:{correct:m.correct,numericalResidual:m.numericalResidual,receipt:m.receipt}}));
+});
