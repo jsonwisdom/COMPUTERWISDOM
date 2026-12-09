@@ -24,5 +24,9 @@ jobs:
           node-version: '20'
       - name: Install game dependencies
         run: npm install --no-audit --no-fund
+      - name: Capture generated dependency lock for review
+        run: |
+          npm ls ajv
+          node -e 'const fs=require("node:fs");const s=JSON.stringify(JSON.parse(fs.readFileSync("package-lock.json","utf8")));for(let i=0;i<s.length;i+=2000)console.log("CW_LOCK_CHUNK_"+String(i/2000).padStart(5,"0")+" "+s.slice(i,i+2000));console.log("CW_LOCK_END "+Math.ceil(s.length/2000));'
       - name: Run renderer security tests
         run: npm test
