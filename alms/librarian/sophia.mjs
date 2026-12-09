@@ -63,6 +63,14 @@ small{display:block}.hidden,[hidden]{display:none!important}
 <div id="choice" hidden><label><input id="consent" type="checkbox"> <span id="consent-label"></span></label></div>
 <div class="controls"><button type="button" id="previous">Previous</button><button type="button" id="next">Next pass</button><button type="button" id="restart">Restart</button></div>
 <p id="outcome" role="status" aria-live="polite"></p></section>
+<section class="panel" aria-label="Voice of Wisdom"><h2>Voice of Wisdom · Sophia, LeeLoo, Ada</h2>
+<p>Women lead the review: Sophia reflects, LeeLoo challenges, Ada verifies. All participants may contribute.</p>
+<p>Speech recognition may send audio to your browser's speech provider. No background listening. This application does not store audio. Use typing instead at any time.</p>
+<label><input type="checkbox" id="mic-consent"> Allow one speech recognition session</label>
+<div class="controls"><button id="listen">Listen once</button><button id="stop-listen">Stop</button><button id="speak">Read current guidance aloud</button></div>
+<label for="transcript">Editable command (next / previous / restart / search: words)</label>
+<input id="transcript" autocomplete="off"><button id="apply-command">Confirm local command</button>
+<p id="voice-status" role="status"></p><code id="voice-receipt"></code></section>
 <section class="panel"><h2 id="evidence-label">Public evidence pointers</h2>
 <label for="query">Search public evidence by name or source</label>
 <input id="query" type="search" autocomplete="off"><p id="count" aria-live="polite"></p>
@@ -122,6 +130,43 @@ $('#restart').addEventListener('click',()=>{pass=0;permission=false;$('#query').
 $('#consent').addEventListener('change',e=>{permission=e.target.checked});
 $('#language').addEventListener('change',draw);
 $('#query').addEventListener('input',renderResults);
+let recognition=null, generation=0;
+const voiceStatus=m=>$('#voice-status').textContent=m;
+function stopVoice(){generation++;if(recognition){try{recognition.abort()}catch{} recognition=null;}$('#mic-consent').checked=false;}
+$('#mic-consent').addEventListener('change',()=>{if(!$('#mic-consent').checked)stopVoice()});
+$('#stop-listen').addEventListener('click',stopVoice);
+$('#restart').addEventListener('click',()=>{stopVoice();$('#transcript').value='';$('#voice-receipt').textContent='';});
+window.addEventListener('pagehide',stopVoice);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice()});
+$('#listen').addEventListener('click',()=>{
+ if(!$('#mic-consent').checked||recognition){voiceStatus('Explicit consent required; one session only.');return}
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){stopVoice();voiceStatus('Speech unavailable; type a command.');return}
+ const token=++generation;
+ try{
+ const rec=new R();recognition=rec;rec.continuous=false;rec.interimResults=false;rec.lang=({en:'en-US',es:'es-ES',hi:'hi-IN',ar:'ar-SA'})[$('#language').value];
+ rec.onresult=e=>{if(token===generation&&$('#mic-consent').checked)$('#transcript').value=e.results[0][0].transcript};
+ rec.onend=()=>{if(token===generation)stopVoice()};
+ rec.onerror=()=>{if(token===generation){stopVoice();voiceStatus('Speech failed; type instead.')}};
+ rec.start();voiceStatus('Listening once. Stop at any time.');
+ }catch{stopVoice();voiceStatus('Speech unavailable; type instead.')}
+});
+$('#speak').addEventListener('click',()=>{
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){voiceStatus('Spoken guidance unavailable.');return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('#explain').textContent);u.lang=$('#language').value;speechSynthesis.speak(u);
+});
+$('#apply-command').addEventListener('click',async()=>{
+ const raw=$('#transcript').value.trim();
+ const aliases={next:'next',previous:'previous',restart:'restart','siguiente':'next','anterior':'previous','reiniciar':'restart','अगला':'next','पिछला':'previous','التالي':'next','السابق':'previous'};
+ const cmd=aliases[raw.toLowerCase()];
+ if(!cmd&&!/^search: .{1,200}$/i.test(raw)){voiceStatus('Unsupported command. No action taken.');return}
+ if(!crypto.subtle){voiceStatus('Hashing unavailable. No command executed.');return}
+ const receipt=JSON.stringify({version:'HEX64_LOCAL_COMMAND_005',command:raw,authority:false});
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(receipt));
+ if(cmd)$('#'+cmd).click();else{$('#query').value=raw.slice(8);renderResults()}
+ $('#voice-receipt').textContent=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+ voiceStatus('Confirmed local command; SHA-256 receipt, no publication.');
+});
 draw();
 </script></body></html>`;
 }
