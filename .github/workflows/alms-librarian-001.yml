@@ -1,0 +1,35 @@
+name: ALMS Librarian 001 — CI First
+on:
+  push:
+    branches:
+      - feature/alms-purposeful-librarian-001
+    paths:
+      - 'alms/librarian/**'
+      - '.github/workflows/alms-librarian-001.yml'
+  pull_request:
+    paths:
+      - 'alms/librarian/**'
+      - '.github/workflows/alms-librarian-001.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run independent golden-vector and contradiction tests
+        run: node --test alms/librarian/tests/librarian.test.mjs
+      - name: Execute bounded Librarian pulse
+        run: |
+          node alms/librarian/librarian.mjs alms/librarian/fixtures.json /tmp/alms-librarian-001
+          node --input-type=module -e "import fs from 'node:fs'; const r=JSON.parse(fs.readFileSync('/tmp/alms-librarian-001/pulse-0001.json')); if(r.stats.documents!==3 || !r.flags.some(x=>x.kind==='DISPOSITION_CONFLICT') || !r.flags.some(x=>x.kind==='VALUE_CONFLICT') || r.authority!==false) process.exit(1); console.log(JSON.stringify(r.stats));"
+      - name: Upload local-only demonstration receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: alms-librarian-001-synthetic-receipt
+          path: /tmp/alms-librarian-001/
+          retention-days: 7
