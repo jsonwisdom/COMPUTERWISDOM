@@ -1,37 +1,39 @@
-# LeeLoo MULTI-PASS — Project Convergence (GSD 059)
+# LeeLoo MULTI-PASS — Project Quantum Leap (GSD 060)
 
 **Status:** educational preview on feature branch. **CP161 HOLD · AUTHORITY=false · no live operational writes. No merge or deployment.**
 
 Extends `school-of-wisdom/leeloo-multipass.html`. Existing `school-of-wisdom/index.html` and `latest.json` unchanged.
 
-## Project Convergence — Multi-Integrator Comparison
-- **Integrators implemented**: Euler-Cromer (semi-implicit Euler), Velocity Verlet (optimized for conservative systems), and classical RK4.
-- **Analytical references**: undamped \(x(t) = A \cos(\omega t + \phi)\) and underdamped \(x(t) = A e^{-\gamma t/2} \cos(\omega_d t + \phi)\).
-- **Observed convergence order**: successive refinement (dt, dt/2) yields measured order ≈ log₂(E(dt)/E(dt/2)). Theoretical: EC ~1, Verlet ~2, RK4 ~4. Negative findings preserved when order falls short.
-- **Computational cost**: operation counts recorded per integrator.
-- **Energy balance & dissipation**: physical energy loss (damping) separated from numerical residual. Accumulated dissipation tracked.
-- **Stability**: Verlet preferred for long conservative runs; RK4 higher order but more expensive.
-- **Automated regression tests**: `runAutomatedRegression()` executes cases across undamped/damped × integrators, records measured errors, failed cases, runtime, and updates report. Hooks retained but actual execution performed.
-- Women lead scientific discovery (LeeLoo coordinates laboratories). Reuse of prior engines. Negative findings preserved.
+## Project Quantum Leap — Introductory Quantum Harmonic Oscillator Laboratory
+- **Shirley Ann Jackson leads** alongside Emmy Noether, Dorothy Vaughan and the existing investigators (LeeLoo, Maya, Rosa, Ada).
+- **Normalized wavefunctions** ψ_n(x) for the quantum harmonic oscillator (units ħ = m = ω = 1). Explicit Hermite polynomials for low n.
+- **Discrete energy levels** E_n = n + ½.
+- **Probability densities** |ψ_n(x)|² visualized on canvas.
+- **Expectation values** ⟨x²⟩ computed by numerical integration and compared to analytical n + ½; ⟨x⟩ = 0 by symmetry.
+- **Numerical integration** (trapezoidal) for normalization, orthogonality and expectations; independent analytical references.
+- **Verification**: normalization ∫|ψ|² dx ≈ 1, orthogonality ∫ ψ_n ψ_m dx ≈ 0 (n≠m), energy eigenvalues exact by construction, numerical convergence (coarse vs fine grid).
+- **Automated quantum regression tests** across n = 0..3; measured errors, failed cases and runtime recorded; negative findings preserved.
+- **Classical and quantum models kept distinct**: prior Noether multi-integrator classical DE laboratory (trajectory, energy residual) remains separate from quantum stationary states and probability interpretation.
+- Prerequisites and notation explained in the laboratory panel. No claims of quantum hardware execution.
+- Women lead. Reuse of prior architecture only. No duplicate engines.
 
 ## Compounding features retained
-- Prior Noether DE laboratory, blinded diagnosis, competing hypotheses, measurement noise.
-- Signed wisdom dividends, sticky assistance, unseen transfers, pre/post, cumulative mastery, interactive sliders, sensitivity analysis, SHA-256 receipts, cross-lab dependencies, independent references, evolving simulations.
+- Multi-integrator classical lab (Euler-Cromer, Verlet, RK4), convergence order, physical vs numerical error separation, automated classical regression.
+- Signed wisdom dividends, sticky assistance, unseen transfers, pre/post, cumulative mastery, synthetic scores, fault injection, blinded diagnosis, SHA-256 receipts.
 - Analogies labeled. No fabricated scientific validation.
 
 ## Safeguards
 - Stars only on correct unaided answers with no sticky assistance.
-- Integrator runs, order measurement, and regression do not award stars or manufacture PASS.
-- Test hooks set practice state only; cannot mint credentials. Automated tests executed, not substituted by hooks.
+- Quantum runs, verifications and regressions do not award stars or manufacture PASS.
+- Test hooks set practice state only; cannot mint credentials.
 - Progress ephemeral. No personal data. Hard rights non-exchangeable.
-- Conceptual reuse of JOY / JMATH / ALMS / HEX64 only. No duplicate engines. No fabricated metrics.
+- Conceptual reuse of JOY / JMATH / ALMS / HEX64 only.
 
 ## Test coverage notes
-- Multi-integrator residuals and analytical comparisons deterministic from seed and parameters.
-- Convergence order measurement reproducible.
-- Automated regression records actual errors, failures, and runtime.
-- Full 18 unaided correct reaches MULTI-PASS with DE metrics, synthetic score, independent reference, and SHA-256 summary.
+- Quantum normalization, orthogonality and ⟨x²⟩ deterministic and verified against analytical references.
+- Regression reports measured errors and preserves any failures.
+- Full prior 18 unaided correct reaches MULTI-PASS with classical DE residual and quantum report available.
 
-**Important:** Synthetic educational demonstration of numerical methods only. Does not validate real physical systems or scientific claims. GitHub availability is not proof of deployment. Jason retains final authority.
+**Important:** Synthetic educational demonstration of introductory quantum harmonic oscillator mathematics only. Does not execute on quantum hardware or validate real physical systems. GitHub availability is not proof of deployment. Jason retains final authority.
 
 CI FIRST · JASON FIRST · AUTHORITY=false · CP161 HOLD
