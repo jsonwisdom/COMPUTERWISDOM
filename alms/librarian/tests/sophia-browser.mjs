@@ -112,6 +112,25 @@ try{
   check('no-authority-promotion',(await page.locator('#gray-results').innerText()).includes('No execution authority'));
   await page.locator('#restart').click();
   check('gray-review-reset',await page.locator('#gray-results p').count()===0);
+  await page.locator('#restart').click();
+  await page.locator('#world').selectOption('2');
+  await page.locator('#game-start').click();
+  check('game-challenge',(await page.locator('#game-state').innerText()).includes('CHALLENGE'));
+  await page.locator('#game-decide').click();
+  check('no-premature-completion',(await page.locator('#game-progress').innerText()).includes('0/5'));
+  await page.locator('#game-hint').click();
+  check('voluntary-assistance',(await page.locator('#game-state').innerText()).includes('Assisted'));
+  const question=await page.locator('#lesson-question').innerText();
+  const count=Number(question.match(/Array of (\d+) elements/)[1]);
+  await page.locator('#lesson-answer').fill(String(count-1));
+  await page.locator('#lesson-check').click();
+  check('game-decide',(await page.locator('#game-state').innerText()).includes('DECIDE'));
+  await page.locator('#game-decide').click();
+  check('assisted-completion',(await page.locator('#game-progress').innerText()).includes('1/5 · Independent: 0'));
+  await page.locator('#game-decide').click();
+  check('no-duplicate-completion',(await page.locator('#game-progress').innerText()).includes('1/5'));
+  await page.locator('#restart').click();
+  check('game-reset',(await page.locator('#game-progress').innerText()).includes('0/5'));
   result.passed=true;
 }catch(e){result.errors.push(e.stack||String(e));process.exitCode=1}
 finally{
