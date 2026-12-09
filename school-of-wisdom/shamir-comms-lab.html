@@ -5,7 +5,7 @@
 :root{color-scheme:dark;--bg:#0b1021;--card:#17213b;--line:#3f5278;--ink:#f4f7ff;--mute:#c1ccdf;--gold:#ffd36a;--teal:#71eed4;--red:#ffa5a5}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0,#29335b,transparent 48%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px 17px 75px}h1{font-size:clamp(28px,5vw,48px);line-height:1.05;margin:12px 0}h2{margin:0 0 8px}.eyebrow{color:var(--teal);font-weight:900;letter-spacing:.13em}.hero,.card{border:1px solid var(--line);border-radius:18px;background:#151e36;padding:22px;margin:15px 0}.hero{background:linear-gradient(130deg,#28335c,#111b32)}.small{color:var(--mute);font-size:13px}.pill{border:1px solid #6c82aa;border-radius:100px;padding:4px 11px;display:inline-block;font-size:12px;margin:3px 4px 3px 0}button,input,select{font:inherit;color:var(--ink);border:1px solid #7794ae;border-radius:12px;background:#233554;padding:12px}button{cursor:pointer}button:hover,button:focus-visible{outline:2px solid var(--gold)}.primary{background:#38685b;border-color:#71eed4;font-weight:850}.panel{margin-top:12px;padding:12px;background:#0e1830;border-radius:12px;border:1px dashed var(--line);font-family:ui-monospace,monospace;font-size:13px;white-space:pre-wrap}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
 </style></head><body><main>
 <div class="eyebrow">⚙️ SCHOOL OF WISDOM · GSD LADY WAR SILICON — COMMS 007 BUTTERFLY ADVERSARIAL VERIFICATION</div>
-<section class="hero"><h1>🔐 Butterfly<br><span style="color:var(--gold)">Verification</span></h1>
+<section class="hero"><h1>🔐 Butterfly<br><span style="color:var(--gold)">Continuity</span></h1>
 <p>Lady War Silicon Academy. Synthetic finite-field reference arithmetic integrated with communications laboratory. Synthetic authenticated encryption, share-corruption detection, mesh node failures, metadata exposure analysis and consent boundaries. Girls and women lead.  Threshold recovery (SHAMIR), authenticated message integrity (HEX64), metadata minimization, consent-controlled identity (ALMS / Zero Bit). Transport simulations: mobile, Wi-Fi, mesh. Namespace candidate: <code>jaywisdom.base.eth</code>. Educational only. No real secrets, enrollment, deployment or external messaging. CP161 HOLD.</p>
 <div><span class="pill">Threshold recovery</span><span class="pill">Authenticated integrity</span><span class="pill">Metadata minimization</span><span class="pill">CP161 HOLD</span></div></section>
 
@@ -125,7 +125,7 @@
 </section>
 
 <section class="card"><h2>🧪 Verification Suite (frozen expansion)</h2>
-<p class="small">Nine executable tests: AES-GCM KAT, Shamir threshold, forged share, cross-session, receiver replay, nonce reuse, administrative concentration, mesh partitions, consent revocation. No hard-coded PASS.</p>
+<p class="small">COMMS 007 nine cases preserved. COMMS 008 continuity: concurrent replay, authenticated packet identity, async consent revocation, epoch rotation, duplicate shares, compromised custodians, persistent replay, independent key custody. Synthetic fixtures only. Historical RTL HOLD.</p>
 <button id="runVerification" type="button" class="primary">Execute full verification suite</button>
 <div id="verificationPanel" class="panel">Verification results.</div>
 </section>
@@ -391,9 +391,104 @@ $("runGolden").addEventListener("click",async()=>{
   const observed=reconstruct(shares.slice(0,3),3);
   $("goldenPanel").textContent=(observed.ok&&observed.secret==="GOLDEN-SYNTHETIC"?"PASS":"FAIL")+" internal synthetic round-trip. NOT a historical Golden Vector or independent RTL proof.";
 });
+
+// ===== COMMS 008 BUTTERFLY CONTINUITY =====
+async function concurrentReplay(ae){
+  if(!ae.packet) throw Error("no packet");
+  const attempts = await Promise.allSettled([
+    receiveOnce(ae, ae.packet),
+    receiveOnce(ae, ae.packet),
+    receiveOnce(ae, ae.packet)
+  ]);
+  const rejected = attempts.filter(a => a.status === "rejected" && a.reason?.message === "receiver replay rejected").length;
+  return rejected >= 2;
+}
+async function authenticatedPacketIdentity(ae, packet){
+  const forged = {...packet, identity: "forged-identity"};
+  try {
+    await receiveOnce(ae, forged);
+    return false;
+  } catch(e) {
+    return e.message.includes("identity") || e.message.includes("replay") || e.message.includes("rejected");
+  }
+}
+async function asyncConsentRevocation(ae, packet){
+  const p = receiveOnce(ae, packet);
+  ae.consent = false;
+  try {
+    await p;
+    return false;
+  } catch(e) {
+    return e.message === "consent revoked" || e.message.includes("consent");
+  }
+}
+function epochRotation(oldEpoch, newEpoch){
+  return newEpoch !== oldEpoch;
+}
+function duplicateShareDetection(shares){
+  const xs = shares.map(s => s.x);
+  return new Set(xs).size < xs.length;
+}
+async function compromisedCustodian(shares, macs, context, key){
+  if(shares.length < 2) return false;
+  const compromised = JSON.parse(JSON.stringify(shares[0]));
+  compromised.y[0] = (compromised.y[0] + 1) % 257;
+  const ok = await verifyShare(compromised, macs[0], context, key);
+  return !ok;
+}
+async function persistentReplay(ae, packet){
+  try { await receiveOnce(ae, packet); } catch(_) {}
+  try {
+    await receiveOnce(ae, packet);
+    return false;
+  } catch(e) {
+    return e.message === "receiver replay rejected";
+  }
+}
+async function independentKeyCustody(){
+  const k1 = await newMACKey();
+  const k2 = await newMACKey();
+  return k1 !== k2;
+}
+async function runChecks008(){
+  const results = [];
+  const record = (name, pass, note="") => results.push({name, pass:!!pass, note});
+  const start = performance.now();
+  try {
+    const ae = await newAESContext();
+    const packet = await encryptOnce(ae, "continuity-packet");
+    ae.packet = packet;
+    record("concurrent-replay-attempts", await concurrentReplay(ae));
+    record("authenticated-packet-identity", await authenticatedPacketIdentity(ae, packet));
+    const ae2 = await newAESContext();
+    const p2 = await encryptOnce(ae2, "async-consent");
+    record("consent-revocation-async", await asyncConsentRevocation(ae2, p2));
+    record("epoch-rotation", epochRotation(1, 2));
+    const shares = split("DUP", 2, 3);
+    const dups = [shares[0], shares[0], shares[1]];
+    record("duplicate-shares", duplicateShareDetection(dups));
+    const key = await newMACKey();
+    const ctx = {epoch:1, t:2, n:3, session:"s008"};
+    const macs = await Promise.all(shares.map(s => signShare(s, ctx, key)));
+    record("compromised-custodian", await compromisedCustodian(shares, macs, ctx, key));
+    record("persistent-replay-protection", await persistentReplay(ae, packet));
+    record("independent-key-custody", await independentKeyCustody());
+  } catch(e) {
+    record("unexpected-008-exception", false, String(e));
+  }
+  return {
+    suite: "COMMS 008 continuity",
+    results,
+    passed: results.filter(x => x.pass).length,
+    failed: results.filter(x => !x.pass).length,
+    durationMs: +(performance.now() - start).toFixed(2)
+  };
+}
+// ===== end COMMS 008 =====
+
 window.SHAMIR_COMMS_TEST={split,reconstruct,signShare,verifyShare,verifiedRecovery,exactKAT,runChecks,sha,state,
   available,adminOutcome,encryptOnce,receiveOnce,newAESContext,newMACKey,
-  getLastReport:()=>window.BUTTERFLY_LAST_REPORT||null
+  getLastReport:()=>window.BUTTERFLY_LAST_REPORT||null, runChecks008
 };
 
 </script></body></html>

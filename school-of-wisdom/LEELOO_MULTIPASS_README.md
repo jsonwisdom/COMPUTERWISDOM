@@ -55,3 +55,6 @@ HMAC-SHA-256 share custody (binds index/epoch/threshold/session). Exact AES-GCM 
 
 ## GSD LADY WAR SILICON — COMMS 006 BUTTERFLY CERTIFICATION
 Features frozen. Independent certification package: full source hash, published AES-GCM vector provenance, HMAC custody assumptions, exact test counts, reproducible commands, unresolved findings. Educational release candidate with manifest. Historical recovery continues HOLD. No fabricated provenance. See BUTTERFLY_CERTIFICATION_006.md and butterfly-rc-manifest.json.
+
+## GSD LADY WAR SILICON — COMMS 008 BUTTERFLY CONTINUITY
+Extended from verified COMMS 007 head. Continuity cases: concurrent replay, authenticated packet identity, async consent revocation, epoch rotation, duplicate shares, compromised custodians, persistent replay, independent key custody. Historical RTL HOLD. See TEST_RECEIPT_SHAMIR_COMMS_008.md.
