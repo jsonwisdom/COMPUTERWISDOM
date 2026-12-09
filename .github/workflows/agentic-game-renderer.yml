@@ -23,6 +23,8 @@ jobs:
         with:
           node-version: '20'
       - name: Install game dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
+      - name: Verify resolved AJV version
+        run: npm ls ajv
       - name: Run renderer security tests
         run: npm test
