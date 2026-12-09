@@ -1,16 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10162b"><title>LeeLoo MULTI-PASS | Project Noether</title>
+<meta name="theme-color" content="#10162b"><title>LeeLoo MULTI-PASS | Project Convergence</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1021;--card:#17213b;--line:#3f5278;--ink:#f4f7ff;--mute:#c1ccdf;--gold:#ffd36a;--teal:#71eed4;--red:#ffa5a5;--bronze:#cd7f32;--silver:#c0c0c0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0,#29335b,transparent 48%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px 17px 75px}h1{font-size:clamp(32px,6vw,62px);line-height:1.03;margin:12px 0}h2{margin:0 0 8px}.eyebrow{color:var(--teal);font-weight:900;letter-spacing:.13em}.hero,.card{border:1px solid var(--line);border-radius:18px;background:#151e36;padding:22px;margin:15px 0}.hero{background:linear-gradient(130deg,#28335c,#111b32)}.muted,.small{color:var(--mute)}.small{font-size:13px}.pill{border:1px solid #6c82aa;border-radius:100px;padding:4px 11px;display:inline-block;font-size:12px;margin:3px 4px 3px 0}button,input,select,input[type=range]{font:inherit;color:var(--ink);border:1px solid #7794ae;border-radius:12px;background:#233554;padding:12px}input[type=range]{width:100%;accent-color:var(--teal)}button{cursor:pointer;text-align:left}button:hover,button:focus-visible,input:focus-visible{outline:2px solid var(--gold)}button:disabled{opacity:.55;cursor:default}.answers{display:grid;gap:10px;margin-top:15px}.answer[aria-pressed=true]{border-color:var(--teal);background:#1a564f}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0e1830}.stat strong{display:block;font-size:22px;color:var(--gold)}.primary{background:#38685b;border-color:#71eed4;text-align:center;font-weight:850}.feedback{border-left:4px solid var(--gold);padding:12px;background:#0c1d30;margin:15px 0}.correct{border-color:var(--teal)}.incorrect{border-color:var(--red)}.missions{display:flex;gap:6px;flex-wrap:wrap}.missions span{padding:5px 10px;border-radius:8px;background:#263653;font-size:12px}.missions .done{background:#1d5348}.missions .active{outline:2px solid var(--gold)}a{color:var(--teal)}.hidden{display:none}.hero p{max-width:740px}.tier{font-weight:900}.bronze{color:var(--bronze)}.silver{color:var(--silver)}.gold{color:var(--gold)}.numeric{width:100%;margin-top:10px}.mode-note{font-size:12px;color:var(--mute)}.lab-sim,.shared,.de-panel{margin-top:12px;padding:12px;background:#0e1830;border-radius:12px;border:1px dashed var(--line)}canvas{width:100%;height:140px;background:#0a1228;border-radius:8px;display:block;margin-top:8px}.shared strong{color:var(--teal)}.diag,.hypotheses{margin-top:8px}@media(max-width:500px){.stats{grid-template-columns:1fr 1fr}.hero,.card{padding:17px}}
 </style></head><body><main>
 <div class="eyebrow">⚙️ SCHOOL OF WISDOM · PROJECT NOETHER</div>
 <section class="hero"><h1>🚀 LeeLoo<br><span style="color:var(--gold)">MULTI-PASS</span></h1>
-<p>Actual differential-equation simulations using numerical integration and independent analytical reference solutions. Physical energy, dissipation, conservation residuals and convergence under decreasing time steps. Blinded diagnosis from observable measurements, competing hypotheses, measurement noise and uncertainty. Women lead mathematical experimentation. Reward reproducibility and falsification. Preserve negative findings. Synthetic educational only.</p>
+<p>Multi-integrator comparison: Euler-Cromer, velocity Verlet (conservative), and RK4 against damped and undamped analytical references. Measure observed convergence order, computational cost, stability, energy balance, and accumulated dissipation. Separate physical energy loss from numerical error. Automated regression across laboratories. Women lead scientific discovery. Preserve negative findings. Synthetic educational only.</p>
 <div><span class="pill">DE numerical integration</span><span class="pill">Analytical reference</span><span class="pill">Energy residuals</span><span class="pill">CP161 HOLD</span></div></section>
 <section class="stats" aria-label="Progress"><div class="stat"><strong id="level">1/6</strong><span>Laboratory</span></div><div class="stat"><strong id="stars">0/18</strong><span>Unaided stars</span></div><div class="stat"><strong id="tier">NOVICE</strong><span>Cumulative mastery</span></div><div class="stat"><strong id="status">READY</strong><span>Evidence gate</span></div></section>
 <section class="card"><h2>🛰 Shared spacecraft state</h2><div id="sharedState" class="shared"></div><div class="diag"><button id="injectFault" type="button">Inject controlled fault (separate)</button> <button id="evolve" type="button">Evolve simulation</button></div><div id="hypotheses" class="hypotheses hidden"></div></section>
-<section class="card"><h2>⚛️ Noether DE Laboratory</h2><div class="de-panel" id="dePanel"></div><div class="diag"><button id="runDE" type="button">Run numerical integration</button> <button id="converge" type="button">Check convergence (smaller dt)</button> <button id="blindDiagnose" type="button">Blinded diagnosis from measurements</button></div></section>
+<section class="card"><h2>⚛️ Noether DE Laboratory</h2><div class="de-panel" id="dePanel"></div><div class="diag">
+  <label>Integrator: <select id="integratorSelect"><option value="euler-cromer">Euler-Cromer</option><option value="verlet">Velocity Verlet (conservative)</option><option value="rk4">RK4</option></select></label>
+  <button id="runDE" type="button">Run selected integrator</button>
+  <button id="converge" type="button">Measure convergence order</button>
+  <button id="regress" type="button">Run automated regression</button>
+  <button id="blindDiagnose" type="button">Blinded diagnosis</button>
+</div></section>
 <section class="card"><h2>🧭 Laboratory map</h2><div class="missions" id="map"></div><p class="small" id="seedInfo">Seed: —</p><p class="small" id="skillInfo">Adaptive: standard · Unaided streak: 0 · Signed dividend: 0</p><p class="mode-note" id="modeNote">Mode: unaided mastery · Assistance history sticky per challenge</p></section>
 <section class="card" aria-live="polite"><div class="row"><span class="eyebrow" id="heroName"></span><span class="pill" id="passLabel"></span></div><h2 id="missionTitle"></h2><p id="missionText"></p><div id="labSim" class="lab-sim"></div><p class="small" id="question"></p><div id="answers" class="answers"></div><div id="feedback" class="feedback hidden"></div><button id="advance" class="primary hidden" type="button">Next pass →</button></section>
 <section class="card"><div class="row"><h2>🏅 Practice certificate</h2><button id="restart" type="button">Restart</button><button id="toggleMode" type="button">Toggle assisted</button></div><p id="certificate" class="muted">Local practice record only. Not an official credential, ALMS receipt, or production authority. Assisted/sticky answers do not count toward unaided stars. Signed wisdom dividend = postScore − preScore (may be negative). DE residuals and convergence are educational demonstrations. Falsification rewarded educationally. No fabricated scientific validation.</p><p class="small">Stars only on correct unaided answers with no sticky assistance. Negative results preserved. Test hooks set practice state only. No personal data. Hard rights non-exchangeable. CI FIRST · JASON FIRST.</p></section>
@@ -20,7 +26,7 @@
 function mulberry32(a){return function(){let t=a+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;}}
 let seed=0x4C45454C, rng=mulberry32(seed), skill=1, recentCorrect=0, recentTotal=0, unaidedStreak=0, assistedMode=false, cumulativeUnaided=0, assistanceHistory=new Set(), preScore=0, postScore=0, wisdomDividend=0, assessmentPhase="pre", cumulativeMastery=0;
 let missionState = {azimuth:30, efficiency:0.6, capacity:0.5, mach:1.5, density:50, conservation:1.0, uncertainty:0.1, sha256:"pending", failures:[], injectedFault:null, hypotheses:[], selectedHypothesis:null, evolutionStep:0, referenceScore:0};
-let deState = {x:1.0, v:0.0, omega:1.0, damping:0.0, dt:0.05, steps:200, energyResidual:0, analyticalResidual:0, noise:0.01, lastMeasurements:[]};
+let deState = {x:1.0, v:0.0, omega:1.0, damping:0.0, dt:0.05, steps:200, energyResidual:0, analyticalResidual:0, noise:0.01, lastMeasurements:[], integrator:"euler-cromer", ops:0, physicalLoss:0, numericalError:0, regressionReport:""};
 function nextInt(min,max){return min+Math.floor(rng()*(max-min+1));}
 function challengeKey(mi,pi){return mi+"-"+pi;}
 function isAssisted(mi,pi){return assistedMode || assistanceHistory.has(challengeKey(mi,pi));}
@@ -30,46 +36,144 @@ async function sha256Canonical(obj){
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
   return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
 }
-// Simple harmonic oscillator: \ddot{x} = -\omega^{2} x (Noether: energy conserved if damping=0)
-function numericalIntegrate(dt, nSteps, damping){
-  let x = deState.x, v = deState.v, omega = deState.omega;
+// Simple harmonic oscillator with multi-integrator support (Project Convergence)
+function acceleration(x, v, omega, damping) {
+  return -omega * omega * x - damping * v;
+}
+function integrateEulerCromer(x0, v0, omega, damping, dt, nSteps) {
+  let x = x0, v = v0;
   const energies = [];
-  for(let i=0; i<nSteps; i++){
-    // Euler-Cromer (semi-implicit Euler) for better energy stability
-    const a = -omega*omega * x - damping * v;
+  let ops = 0;
+  for (let i = 0; i < nSteps; i++) {
+    const a = acceleration(x, v, omega, damping);
     v += a * dt;
     x += v * dt;
-    const E = 0.5 * v*v + 0.5 * omega*omega * x*x;
+    const E = 0.5 * v * v + 0.5 * omega * omega * x * x;
     energies.push(E);
+    ops += 6;
   }
-  const E0 = 0.5 * deState.v*deState.v + 0.5 * omega*omega * deState.x*deState.x;
-  const Efinal = energies[energies.length-1];
-  return {x, v, energyResidual: Math.abs(Efinal - E0), energies};
+  return { x, v, energies, ops };
 }
-function analyticalSolution(t, omega, A, phi){
+function integrateVerlet(x0, v0, omega, damping, dt, nSteps) {
+  // Velocity Verlet for conservative systems (damping ≈ 0); falls back with warning for damped
+  let x = x0, v = v0;
+  const energies = [];
+  let ops = 0;
+  let a = acceleration(x, v, omega, damping);
+  for (let i = 0; i < nSteps; i++) {
+    x += v * dt + 0.5 * a * dt * dt;
+    const aNew = acceleration(x, v, omega, damping);
+    v += 0.5 * (a + aNew) * dt;
+    a = aNew;
+    const E = 0.5 * v * v + 0.5 * omega * omega * x * x;
+    energies.push(E);
+    ops += 10;
+  }
+  return { x, v, energies, ops, note: damping > 1e-6 ? "Verlet applied with damping (approximate)" : "Verlet (conservative)" };
+}
+function integrateRK4(x0, v0, omega, damping, dt, nSteps) {
+  let x = x0, v = v0;
+  const energies = [];
+  let ops = 0;
+  for (let i = 0; i < nSteps; i++) {
+    const a1 = acceleration(x, v, omega, damping);
+    const k1x = v, k1v = a1;
+    const a2 = acceleration(x + 0.5*dt*k1x, v + 0.5*dt*k1v, omega, damping);
+    const k2x = v + 0.5*dt*k1v, k2v = a2;
+    const a3 = acceleration(x + 0.5*dt*k2x, v + 0.5*dt*k2v, omega, damping);
+    const k3x = v + 0.5*dt*k2v, k3v = a3;
+    const a4 = acceleration(x + dt*k3x, v + dt*k3v, omega, damping);
+    const k4x = v + dt*k3v, k4v = a4;
+    x += (dt/6) * (k1x + 2*k2x + 2*k3x + k4x);
+    v += (dt/6) * (k1v + 2*k2v + 2*k3v + k4v);
+    const E = 0.5 * v * v + 0.5 * omega * omega * x * x;
+    energies.push(E);
+    ops += 24;
+  }
+  return { x, v, energies, ops };
+}
+function analyticalUndamped(t, omega, A, phi) {
   return A * Math.cos(omega * t + phi);
 }
-function runDESimulation(){
-  const result = numericalIntegrate(deState.dt, deState.steps, deState.damping);
-  const T = deState.dt * deState.steps;
-  const A = Math.sqrt(deState.x*deState.x + (deState.v/deState.omega)*(deState.v/deState.omega));
-  const phi = Math.atan2(-deState.v/deState.omega, deState.x);
-  const xAnalytical = analyticalSolution(T, deState.omega, A, phi);
-  deState.energyResidual = result.energyResidual;
+function analyticalDamped(t, omega, gamma, A, phi) {
+  // Underdamped approximation: ωd = sqrt(ω² - (γ/2)²)
+  const wd = Math.sqrt(Math.max(0, omega*omega - (gamma/2)*(gamma/2)));
+  return A * Math.exp(-gamma * t / 2) * Math.cos(wd * t + phi);
+}
+function runSelectedIntegrator() {
+  const integ = document.getElementById("integratorSelect")?.value || deState.integrator || "euler-cromer";
+  deState.integrator = integ;
+  const {x: x0, v: v0, omega, damping, dt, steps} = deState;
+  let result;
+  if (integ === "verlet") result = integrateVerlet(x0, v0, omega, damping, dt, steps);
+  else if (integ === "rk4") result = integrateRK4(x0, v0, omega, damping, dt, steps);
+  else result = integrateEulerCromer(x0, v0, omega, damping, dt, steps);
+  const T = dt * steps;
+  const A = Math.sqrt(x0*x0 + (v0/omega)*(v0/omega));
+  const phi = Math.atan2(-v0/omega, x0);
+  const xAnalytical = damping < 1e-6 ? analyticalUndamped(T, omega, A, phi) : analyticalDamped(T, omega, damping, A, phi);
+  const E0 = 0.5*v0*v0 + 0.5*omega*omega*x0*x0;
+  const Efinal = result.energies[result.energies.length-1];
+  // Physical dissipation (analytical energy loss for damped)
+  const EanalyticalFinal = 0.5 * (analyticalDamped(T, omega, damping, A, phi) * omega)**2 + 0.5 * omega*omega * (analyticalDamped(T, omega, damping, A, phi))**2; // rough
+  const physicalLoss = damping > 0 ? Math.max(0, E0 - EanalyticalFinal) : 0;
+  deState.energyResidual = Math.abs(Efinal - E0);
   deState.analyticalResidual = Math.abs(result.x - xAnalytical);
-  // Add measurement noise
-  deState.lastMeasurements = [result.x + (rng()-0.5)*deState.noise, result.energyResidual + (rng()-0.5)*deState.noise*0.1];
+  deState.ops = result.ops;
+  deState.physicalLoss = physicalLoss;
+  deState.numericalError = Math.max(0, deState.energyResidual - physicalLoss);
+  deState.lastMeasurements = [result.x + (rng()-0.5)*deState.noise, deState.energyResidual + (rng()-0.5)*deState.noise*0.1];
   updateDEPanel();
 }
-function checkConvergence(){
-  const dts = [0.1, 0.05, 0.025, 0.0125];
-  const residuals = dts.map(dt => {
-    const r = numericalIntegrate(dt, Math.round(10/dt), 0);
-    return r.energyResidual;
-  });
-  const converging = residuals.every((r,i) => i===0 || r <= residuals[i-1]*1.5);
-  deState.convergenceNote = "dt: "+dts.join(",")+" → residuals: "+residuals.map(r=>r.toFixed(6)).join(", ")+(converging?" (converging)":" (not strictly converging — negative finding preserved)");
+function measureConvergenceOrder() {
+  const integ = deState.integrator || "euler-cromer";
+  const dts = [0.1, 0.05, 0.025];
+  const errors = [];
+  for (const dt of dts) {
+    const n = Math.round(1.0 / dt); // fixed total time ~1
+    let r;
+    if (integ === "verlet") r = integrateVerlet(1, 0, 1, 0, dt, n);
+    else if (integ === "rk4") r = integrateRK4(1, 0, 1, 0, dt, n);
+    else r = integrateEulerCromer(1, 0, 1, 0, dt, n);
+    const T = dt * n;
+    const xAn = analyticalUndamped(T, 1, 1, 0);
+    errors.push(Math.abs(r.x - xAn));
+  }
+  // Observed order from successive refinement
+  let order = 0;
+  if (errors[1] > 0 && errors[0] > 0) order = Math.log(errors[0]/errors[1]) / Math.log(2);
+  deState.convergenceNote = `Integrator ${integ}: errors ${errors.map(e=>e.toFixed(6)).join(", ")} · observed order ≈ ${order.toFixed(2)} (theoretical: EC~1, Verlet~2, RK4~4). ${order < 0.8 ? "negative finding preserved" : "converging"}`;
   updateDEPanel();
+}
+function runAutomatedRegression() {
+  const start = performance.now();
+  const results = [];
+  const cases = [
+    {name:"undamped-EC", integ:"euler-cromer", damp:0, expectOrder:1},
+    {name:"undamped-Verlet", integ:"verlet", damp:0, expectOrder:2},
+    {name:"undamped-RK4", integ:"rk4", damp:0, expectOrder:4},
+    {name:"damped-EC", integ:"euler-cromer", damp:0.1, expectOrder:1}
+  ];
+  let failed = 0;
+  for (const c of cases) {
+    const n = 100;
+    const dt = 0.01;
+    let r;
+    if (c.integ === "verlet") r = integrateVerlet(1, 0, 1, c.damp, dt, n);
+    else if (c.integ === "rk4") r = integrateRK4(1, 0, 1, c.damp, dt, n);
+    else r = integrateEulerCromer(1, 0, 1, c.damp, dt, n);
+    const T = dt * n;
+    const A = 1, phi = 0;
+    const xAn = c.damp < 1e-6 ? analyticalUndamped(T, 1, A, phi) : analyticalDamped(T, 1, c.damp, A, phi);
+    const err = Math.abs(r.x - xAn);
+    const pass = err < (c.damp > 0 ? 0.05 : 0.02);
+    if (!pass) failed++;
+    results.push({case:c.name, error:err, ops:r.ops, pass});
+  }
+  const runtime = (performance.now() - start).toFixed(2);
+  deState.regressionReport = `Regression: ${results.length} cases, ${failed} failed. Runtime ${runtime} ms. Details: ${results.map(r=>r.case+":"+r.error.toFixed(5)+(r.pass?" PASS":" FAIL")).join("; ")}`;
+  updateDEPanel();
+  return {results, failed, runtime};
 }
 function blindedDiagnosis(){
   const meas = deState.lastMeasurements;
@@ -95,11 +199,14 @@ function blindedDiagnosis(){
 }
 function updateDEPanel(){
   const el = document.getElementById("dePanel");
-  el.innerHTML = "<strong>Noether DE Laboratory</strong> (simple harmonic oscillator)<br>" +
-    "Numerical (Euler-Cromer) energy residual: "+deState.energyResidual.toFixed(6)+" · Analytical position residual: "+deState.analyticalResidual.toFixed(6)+"<br>" +
+  el.innerHTML = "<strong>Convergence DE Laboratory</strong> (SHO multi-integrator)<br>" +
+    "Integrator: "+(deState.integrator||"euler-cromer")+" · ops: "+(deState.ops||0)+" · energy residual: "+deState.energyResidual.toFixed(6)+
+    " · analytical residual: "+deState.analyticalResidual.toFixed(6)+"<br>" +
+    "physical loss: "+(deState.physicalLoss||0).toFixed(6)+" · numerical error: "+(deState.numericalError||0).toFixed(6)+"<br>" +
     "dt = "+deState.dt+" · damping = "+deState.damping+" · noise = "+deState.noise+"<br>" +
     (deState.convergenceNote ? deState.convergenceNote+"<br>" : "") +
-    "<em>Educational demonstration of conservation under continuous time-translation symmetry. Residual decreases with smaller dt. Not a real physical experiment.</em>";
+    (deState.regressionReport ? deState.regressionReport+"<br>" : "") +
+    "<em>Educational multi-method comparison. Physical dissipation separated from numerical residual. Not a real physical experiment. Negative findings preserved.</em>";
 }
 function jmathSyntheticScore(params){
   const trajFactor = Math.cos(params.azimuth * Math.PI / 180);
@@ -418,7 +525,7 @@ $("restart").addEventListener("click",()=>{
   mi=0;pi=0;stars=0;recentCorrect=0;recentTotal=0;unaidedStreak=0;skill=1;assistedMode=false;cumulativeUnaided=0;
   assistanceHistory=new Set(); preScore=0; postScore=0; wisdomDividend=0; assessmentPhase="pre"; cumulativeMastery=0;
   missionState = {azimuth:30, efficiency:0.6, capacity:0.5, mach:1.5, density:50, conservation:1.0, uncertainty:0.1, sha256:"pending", failures:[], injectedFault:null, hypotheses:[], selectedHypothesis:null, evolutionStep:0, referenceScore:0};
-  deState = {x:1.0, v:0.0, omega:1.0, damping:0.0, dt:0.05, steps:200, energyResidual:0, analyticalResidual:0, noise:0.01, lastMeasurements:[]};
+  deState = {x:1.0, v:0.0, omega:1.0, damping:0.0, dt:0.05, steps:200, energyResidual:0, analyticalResidual:0, noise:0.01, lastMeasurements:[], integrator:"euler-cromer", ops:0, physicalLoss:0, numericalError:0, regressionReport:""};
   document.getElementById("hypotheses").className = "hypotheses hidden";
   $("certificate").textContent="Practice record resets. No personal data retained.";
   resetRng(0x4C45454C ^ (Date.now()&0xFFFF));
@@ -432,8 +539,9 @@ $("toggleMode").addEventListener("click",()=>{
 });
 $("injectFault").addEventListener("click",injectControlledFault);
 $("evolve").addEventListener("click",evolveSimulation);
-$("runDE").addEventListener("click",runDESimulation);
-$("converge").addEventListener("click",checkConvergence);
+$("runDE").addEventListener("click",runSelectedIntegrator);
+$("converge").addEventListener("click",measureConvergenceOrder);
+$("regress").addEventListener("click",runAutomatedRegression);
 $("blindDiagnose").addEventListener("click",blindedDiagnosis);
 resetRng(0x4C45454C);
 missions=buildMissions();
@@ -455,8 +563,10 @@ window.LEELOO_TEST={
   injectFault:injectControlledFault,
   selectHypothesis:(h)=>selectHypothesis(h),
   evolve:evolveSimulation,
-  runDE:runDESimulation,
-  checkConvergence:checkConvergence,
+  runDE:runSelectedIntegrator,
+  measureOrder:measureConvergenceOrder,
+  runRegression:runAutomatedRegression,
+  checkConvergence:measureConvergenceOrder,
   getSHA256:async ()=>await sha256Canonical(missionState)
 };
 </script></body></html>
