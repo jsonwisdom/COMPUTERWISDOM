@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {analyze} from '../librarian.mjs';
+import {ingest,view,dashboard,parent} from '../sophia.mjs';
+const row=(id,pop,access='public')=>({id,source:'synthetic/'+id,revision:'1',content:id,claim_id:'metric',scope:'same',disposition:id==='a'?'PASS':'HOLD',sophia:{jurisdiction:'MN',population_scope:pop,access_scope:access,consent_status:'not_applicable'}});
+test('different populations are not collapsed',()=>assert.equal(analyze([row('a','girls'),row('b','boys')]).flags.length,0));
+test('same population conflict remains HOLD regardless of population',()=>{for(const p of ['girls','boys','women','men'])assert.equal(analyze([row('a',p),row('b',p)]).flags[0].disposition,'HOLD')});
+test('restricted and unknown consent excluded before normalization',()=>{const a=row('a','girls','restricted');const b=row('b','girls');b.sophia.consent_status='unknown';assert.equal(analyze([a,b]).artifacts.length,0);assert.deepEqual(ingest('/nonexistent',[{access_scope:'restricted'}]),[])});
+test('public manifest rejects outside paths before reading',()=>assert.throws(()=>ingest('/nonexistent',[{access_scope:'public',consent_status:'not_applicable',path:'private',source_revision:parent}]),/Outside/));
+test('dashboard escapes content and preserves authority boundary',()=>{const r=analyze([{...row('a','girls'),id:'<script>',scope:'repository-document'}]);assert.equal(view(r,'repository-document').authority,false);assert(dashboard(r).includes('&lt;script&gt;'))});
