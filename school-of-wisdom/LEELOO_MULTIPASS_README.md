@@ -40,3 +40,6 @@ CI FIRST · JASON FIRST · AUTHORITY=false · CP161 HOLD
 
 ## GSD SHAMIR COMMS 001
 Synthetic privacy-preserving communications laboratory: `shamir-comms-lab.html`. Threshold recovery, integrity, metadata minimization, consent identity. Girls and women lead. Namespace candidate jaywisdom.base.eth. No real secrets or deployment. See TEST_RECEIPT_SHAMIR_COMMS_001.md.
+
+## GSD LADY WAR SILICON — SHAMIR COMMS 002
+Extended laboratory with finite-field Golden Vectors, synthetic AE, corruption/mesh/exposure analysis, regression + SHA-256 receipts. Girls and women lead Silicon Academy. See TEST_RECEIPT_SHAMIR_COMMS_002.md.
