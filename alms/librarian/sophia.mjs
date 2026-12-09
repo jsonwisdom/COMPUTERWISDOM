@@ -73,7 +73,7 @@ small{display:block}.hidden,[hidden]{display:none!important}
 <p id="voice-status" role="status"></p><code id="voice-receipt"></code></section>
 <section class="panel" aria-label="Women of Wisdom"><h2>Women of Wisdom · Applied mathematics</h2>
 <label for="lesson">Choose an educator-inspired exercise</label><select id="lesson"><option value="0">Ada Lovelace — algorithm</option><option value="1">Katherine Johnson — verification</option><option value="2">Grace Hopper — debugging</option><option value="3">Emmy Noether — invariant</option><option value="4">Hedy Lamarr — communications</option></select>
-<p id="lesson-question"></p><label for="lesson-answer">Your numeric answer</label><input id="lesson-answer" inputmode="numeric"><button id="lesson-check">Check reasoning</button><button id="lesson-speak">Read exercise aloud</button><p id="lesson-feedback" role="status"></p><p id="lesson-score" aria-live="polite"></p><p id="lesson-source"></p><small>Original educational exercises inspired by these women, not their quotations. Scores are local practice results, not validated learning gains.</small></section>
+<label for="lesson-seed">Seed</label><input id="lesson-seed" value="1" inputmode="numeric"><button id="lesson-new">New adaptive challenge</button><p id="lesson-question"></p><label for="counterexample">Your counterexample or challenge (private, not automatically judged)</label><textarea id="counterexample" maxlength="1000"></textarea><button id="challenge-save">Hold for local review</button><p id="challenge-status" role="status"></p><button id="answer-from-transcript">Use edited voice transcript as answer</button><label for="lesson-answer">Your numeric answer</label><input id="lesson-answer" inputmode="numeric"><button id="lesson-check">Check reasoning</button><button id="lesson-speak">Read exercise aloud</button><p id="lesson-feedback" role="status"></p><p id="lesson-score" aria-live="polite"></p><p id="lesson-source"></p><small>Original educational exercises inspired by these women, not their quotations. Scores are local practice results, not validated learning gains.</small></section>
 <section class="panel"><h2 id="evidence-label">Public evidence pointers</h2>
 <label for="query">Search public evidence by name or source</label>
 <input id="query" type="search" autocomplete="off"><p id="count" aria-live="polite"></p>
@@ -178,22 +178,46 @@ const lessons=[
  ['Hedy Lamarr','A toy hopping schedule cycles through 4 distinct channels twice. How many channel visits?',8,'4 × 2 = 8. This counts visits, not security or radio performance.','docs/PURPOSE.md']
 ];
 let attempts=0,correct=0;const first=new Set();let firstCorrect=0;
+let variant=null,serial=0,level=1;
+const words={
+en:['Start at {a}. Repeat ×2 +1, {b} times. Result?','Travel {a} km/min for {b} min. Distance in km?','Array of {a} elements, zero indexed. Last index?','Transfer {b} units from {a} to {c}. Combined balance?','Cycle through {a} channels {b} times. Visits?','Correct. ','Try again. '],
+es:['Empieza en {a}. Repite ×2 +1, {b} veces. ¿Resultado?','Viaja {a} km/min durante {b} min. ¿Distancia en km?','Arreglo de {a} elementos desde cero. ¿Último índice?','Transfiere {b} unidades de {a} a {c}. ¿Saldo total?','Recorre {a} canales {b} veces. ¿Visitas?','Correcto. ','Intenta otra vez. '],
+hi:['{a} से शुरू करें। ×2 +1 को {b} बार दोहराएँ। परिणाम?','{a} किमी/मिनट से {b} मिनट चलें। दूरी किमी में?','शून्य से शुरू होने वाले {a} तत्वों का अंतिम सूचकांक?','{a} से {c} में {b} इकाइयाँ भेजें। कुल शेष?','{a} चैनलों के {b} चक्र। कुल यात्राएँ?','सही। ','फिर प्रयास करें। '],
+ar:['ابدأ من {a}. كرر ×2 +1 عدد {b} مرات. الناتج؟','سر بسرعة {a} كم/دقيقة لمدة {b} دقائق. المسافة بالكيلومتر؟','مصفوفة من {a} عناصر تبدأ من الصفر. آخر فهرس؟','انقل {b} وحدات من {a} إلى {c}. الرصيد الكلي؟','مر عبر {a} قنوات {b} مرات. عدد الزيارات؟','صحيح. ','حاول مجدداً. ']
+};
+function makeVariant(i,seed,difficulty,n){
+ let x=(seed^Math.imul(n+1,2654435761)^Math.imul(i+1,2246822519))>>>0;
+ x=(Math.imul(x,1664525)+1013904223)>>>0;
+ const a=2+x%(5*difficulty),b=2+(x>>>8)%Math.min(5,difficulty+2),c=3+(x>>>16)%10;
+ const values=[(a+1)*2**b-1,a*b,a-1,a+c,a*b];
+ const explanations=[(a+1)+' × 2^'+b+' − 1 = '+values[0],a+' × '+b+' = '+values[1],a+' − 1 = '+values[2],a+' + '+c+' = '+values[3],a+' × '+b+' = '+values[4]];
+ return {i,a,b:i===3?Math.min(a,b):b,c,answer:values[i],explanation:explanations[i],key:[i,seed,difficulty,n].join(':')};
+}
+function question(v){return words[$('#language').value][v.i].replace(/\{([abc])\}/g,(_,k)=>v[k])}
+$('#lesson-new').addEventListener('click',()=>{
+ const raw=$('#lesson-seed').value.trim();if(!/^\d{1,10}$/.test(raw)||Number(raw)>4294967295){$('#lesson-feedback').textContent='Seed: 0–4294967295';return}
+ variant=makeVariant(Number($('#lesson').value),Number(raw),level,serial++);showLesson();
+});
+$('#language').addEventListener('change',()=>{if(variant)$('#lesson-question').textContent=question(variant)});
+$('#answer-from-transcript').addEventListener('click',()=>{$('#lesson-answer').value=$('#transcript').value});
+$('#challenge-save').addEventListener('click',()=>{$('#challenge-status').textContent=$('#counterexample').value.trim()?'HOLD — local learner challenge; not adjudicated or shared.':'No challenge entered.'});
+
 function showLesson(){
- const l=lessons[Number($('#lesson').value)];$('#lesson-question').textContent=l[1];$('#lesson-answer').value='';$('#lesson-feedback').textContent='';
+ const l=lessons[Number($('#lesson').value)];$('#lesson-question').textContent=variant?question(variant):l[1];$('#lesson-answer').value='';$('#lesson-feedback').textContent='';
  const a=payload.atoms.find(x=>x.id===l[4]);$('#lesson-source').replaceChildren();
  if(a){const link=document.createElement('a');link.href=a.P.source;link.textContent='Related ALMS verification practice (not historical source): '+a.id;$('#lesson-source').append(link);}
 }
-$('#lesson').addEventListener('change',showLesson);
+$('#lesson').addEventListener('change',()=>{variant=null;showLesson()});
 $('#lesson-check').addEventListener('click',()=>{
  const i=Number($('#lesson').value),l=lessons[i],raw=$('#lesson-answer').value.trim();
  if(!/^[0-9]+$/.test(raw)){$('#lesson-feedback').textContent='Enter a whole number.';return}
- const ok=Number(raw)===l[2];attempts++;correct+=Number(ok);
- if(!first.has(i)){first.add(i);firstCorrect+=Number(ok)}
- $('#lesson-feedback').textContent=(ok?'Correct. ':'Try again. ')+l[3];
+ const ok=Number(raw)===(variant?variant.answer:l[2]);attempts++;correct+=Number(ok);
+ const key=variant?variant.key:i;if(!first.has(key)){first.add(key);firstCorrect+=Number(ok);level=Math.max(1,Math.min(5,level+(ok?1:-1)))}
+ $('#lesson-feedback').textContent=variant?words[$('#language').value][ok?5:6]+variant.explanation:(ok?'Correct. ':'Try again. ')+l[3];
  $('#lesson-score').textContent='Attempts: '+attempts+' · Correct: '+correct+' · First attempts correct: '+firstCorrect+'/'+first.size;
 });
-$('#lesson-speak').addEventListener('click',()=>{if(window.speechSynthesis&&window.SpeechSynthesisUtterance){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('#lesson-question').textContent);u.lang='en';speechSynthesis.speak(u)}});
-$('#restart').addEventListener('click',()=>{attempts=correct=firstCorrect=0;first.clear();$('#lesson-score').textContent='';showLesson();if(window.speechSynthesis)speechSynthesis.cancel()});
+$('#lesson-speak').addEventListener('click',()=>{if(window.speechSynthesis&&window.SpeechSynthesisUtterance){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('#lesson-question').textContent);u.lang=variant?$('#language').value:'en';speechSynthesis.speak(u)}});
+$('#restart').addEventListener('click',()=>{attempts=correct=firstCorrect=0;first.clear();variant=null;serial=0;level=1;$('#counterexample').value='';$('#challenge-status').textContent='';$('#lesson-score').textContent='';showLesson();if(window.speechSynthesis)speechSynthesis.cancel()});
 showLesson();draw();
 </script></body></html>`;
 }
