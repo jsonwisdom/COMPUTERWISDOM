@@ -53,6 +53,18 @@ try{
   const c007=await page.evaluate(()=>window.SHAMIR_COMMS_TEST.runChecks());
   results.compatibility.c007={passed:c007.passed,failed:c007.failed};
   check("comms-007-compatibility",c007.passed===9&&c007.failed===0);
+  try{
+    const c008=await page.evaluate(()=>window.SHAMIR_COMMS_TEST.runChecks008());
+    results.compatibility.c008={passed:c008.passed,failed:c008.failed};
+  }catch(e){results.compatibility.c008={error:String(e)};}
+  try{
+    const c009=await page.evaluate(()=>window.SHAMIR_COMMS_TEST.runTemporalIntegrity());
+    results.compatibility.c009={passed:c009.passed,failed:c009.failed};
+  }catch(e){results.compatibility.c009={error:String(e)};}
+  try{
+    const c010=await page.evaluate(()=>window.SHAMIR_COMMS_TEST.runAtomicIntegrity());
+    results.compatibility.c010={passed:c010.passed,failed:c010.failed};
+  }catch(e){results.compatibility.c010={error:String(e)};}
   // Stress with timeout
   const remaining = RUNTIME_LIMIT_MS - (Date.now() - t0);
   const stressPromise = page.evaluate(()=>window.SHAMIR_COMMS_TEST.runStress4096(4096));
@@ -80,6 +92,7 @@ try{
   if(browser)await browser.close().catch(()=>{});
   if(server)server.close();
   results.wallClockMs = Date.now() - t0;
+  try{ results.peakRssBytes = process.memoryUsage().rss; }catch(_){}
   const reportPath = "butterfly-011-browser-report.json";
   const body = JSON.stringify(results,null,2);
   if(Buffer.byteLength(body) > EVIDENCE_LIMIT_BYTES){

@@ -67,3 +67,6 @@ COMMS 009 CI measured syntax failure preserved and repaired. Atomic authenticate
 
 ## GSD LADY WAR SILICON — COMMS 011 BUTTERFLY STRESS
 4,096 deterministic schedules (seed 0x4C414459), 8 families × 512. Resource limits enforced. Failing traces preserved. COMMS 010 CI success verified. Historical RTL HOLD. Feature expansion frozen. See TEST_RECEIPT_SHAMIR_COMMS_011.md.
+
+## COMMS 011-R2 COUNTER RECONCILIATION
+548 original unauthorized counter were rejected attempts, not accepted deliveries. Counters corrected. Original evidence preserved. 4,096 schedules rerun. COMMS 012 frozen. See TEST_RECEIPT_SHAMIR_COMMS_011_R2.md.

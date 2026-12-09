@@ -678,7 +678,7 @@ async function runOneSchedule(family, index, rng){
   const trace = [];
   const ae = await newAESContext();
   const packet = await encryptOnce(ae, "stress-"+family+"-"+index);
-  let duplicates = 0, unauthorized = 0, authFails = 0, pendingLeaks = 0;
+  let duplicates = 0, unauthorizedAccepted = 0, rejectedConsent = 0, authFails = 0, pendingLeaks = 0;
   try{
     if(family === "concurrent-replay"){
       const n = 2 + Math.floor(rng()*3);
@@ -687,17 +687,22 @@ async function runOneSchedule(family, index, rng){
       if(oks > 1) duplicates += oks - 1;
       trace.push("concurrent:"+n+":oks="+oks);
     } else if(family === "consent-revocation"){
-      if(rng() < 0.5) ae.consent = false;
-      try{ await receiveOnce(ae, packet); } catch(e){
-        if(e.message === "consent revoked") unauthorized++;
+      const revoke = rng() < 0.5;
+      if(revoke) ae.consent = false;
+      let delivered = false;
+      try{ await receiveOnce(ae, packet); delivered = true; } catch(e){
+        if(e.message === "consent revoked") rejectedConsent++;
         else authFails++;
       }
-      trace.push("consent:"+ae.consent);
+      if(delivered && !ae.consent) unauthorizedAccepted++;
+      trace.push("consent:"+ae.consent+":delivered="+delivered);
     } else if(family === "authentication-failure"){
       const bad = {...packet, ciphertext: new Uint8Array(packet.ciphertext)};
       bad.ciphertext[0] ^= 1;
-      try{ await receiveOnce(ae, bad); } catch(e){ authFails++; }
-      trace.push("auth-fail");
+      let delivered = false;
+      try{ await receiveOnce(ae, bad); delivered = true; } catch(e){ authFails++; }
+      if(delivered) unauthorizedAccepted++;
+      trace.push("auth-fail:delivered="+delivered);
     } else if(family === "cancellation-cleanup"){
       const p = receiveOnce(ae, packet);
       ae.consent = false;
@@ -722,23 +727,25 @@ async function runOneSchedule(family, index, rng){
       trace.push("rollback");
     } else {
       // combined
-      if(rng() < 0.3) ae.consent = false;
+      const revoke = rng() < 0.3;
+      if(revoke) ae.consent = false;
       const attempts = await Promise.allSettled([receiveOnce(ae, packet), receiveOnce(ae, packet)]);
       const oks = attempts.filter(a => a.status === "fulfilled").length;
       if(oks > 1) duplicates += oks - 1;
-      attempts.forEach(a => { if(a.status === "rejected" && a.reason?.message === "consent revoked") unauthorized++; });
-      trace.push("combined:oks="+oks);
+      if(oks > 0 && !ae.consent) unauthorizedAccepted += oks;
+      attempts.forEach(a => { if(a.status === "rejected" && a.reason?.message === "consent revoked") rejectedConsent++; });
+      trace.push("combined:oks="+oks+":consent="+ae.consent);
     }
   } catch(e){
     trace.push("exception:"+e.message);
   }
-  const failed = duplicates > 0 || unauthorized > 0 || pendingLeaks > 0;
-  return {family, index, failed, duplicates, unauthorized, authFails, pendingLeaks, trace};
+  const failed = duplicates > 0 || unauthorizedAccepted > 0 || pendingLeaks > 0;
+  return {family, index, failed, duplicates, unauthorizedAccepted, rejectedConsent, authFails, pendingLeaks, trace};
 }
 async function runStress4096(maxSchedules=4096){
   const start = performance.now();
   const rng = mulberry32(STRESS_SEED);
-  const results = {completed:0, duplicates:0, unauthorized:0, authFails:0, pendingLeaks:0, failures:[]};
+  const results = {completed:0, duplicates:0, unauthorizedAccepted:0, rejectedConsent:0, authFails:0, pendingLeaks:0, failures:[]};
   const perFamily = 512;
   outer: for(const family of FAMILIES){
     for(let i = 0; i < perFamily; i++){
@@ -746,14 +753,14 @@ async function runStress4096(maxSchedules=4096){
       const r = await runOneSchedule(family, i, rng);
       results.completed++;
       results.duplicates += r.duplicates;
-      results.unauthorized += r.unauthorized;
+      results.unauthorizedAccepted += r.unauthorizedAccepted; results.rejectedConsent += r.rejectedConsent;
       results.authFails += r.authFails;
       results.pendingLeaks += r.pendingLeaks;
-      if(r.failed) results.failures.push({family:r.family, index:r.index, duplicates:r.duplicates, unauthorized:r.unauthorized, pendingLeaks:r.pendingLeaks, trace:r.trace});
+      if(r.failed) results.failures.push({family:r.family, index:r.index, duplicates:r.duplicates, unauthorizedAccepted:r.unauthorizedAccepted, pendingLeaks:r.pendingLeaks, trace:r.trace});
     }
   }
   results.runtimeMs = +(performance.now() - start).toFixed(1);
-  results.seed = STRESS_SEED;
+  results.seed = STRESS_SEED; results.seedHex = '0x'+STRESS_SEED.toString(16);
   results.note = "4,096 synthetic schedules. Deterministic seed. Failing traces preserved. Incomplete execution HOLD if truncated.";
   return results;
 }

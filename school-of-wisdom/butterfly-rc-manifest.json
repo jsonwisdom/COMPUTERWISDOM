@@ -1,8 +1,8 @@
 {
-  "name": "Butterfly COMMS 011 Stress Candidate",
+  "name": "Butterfly COMMS 011-R2 Counter Reconciliation",
   "namespace_candidate": "jaywisdom.base.eth",
   "laboratory": "school-of-wisdom/shamir-comms-lab.html",
-  "source_sha256": "5cc6b03a7ca73a9fb401b3ec8b0d905099e59bf6fc24ce7b2bac189354d15a18",
+  "source_sha256": "820eba73cc6f0cad12882604d9ec70aea44bd4e18b64a8c17ecd9934931fde41",
   "aes_gcm_kat": {
     "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
     "nonce_hex": "000000000000000000000000",
@@ -86,5 +86,16 @@
     "run": "48422151437",
     "conclusion": "success",
     "head": "dc077046081a2b49d9de0fd9a486216078f095e6"
-  }
+  },
+  "comms_011_r1_preserved": {
+    "run": "48422445481",
+    "unauthorized_counter_was_rejections": 548,
+    "authFails": 512,
+    "note": "original evidence preserved; counters corrected to distinguish accepted vs rejected"
+  },
+  "acceptance_criteria": [
+    "zero unauthorized accepted deliveries",
+    "zero duplicate accepted deliveries",
+    "zero unresolved pending-state leaks"
+  ]
 }
