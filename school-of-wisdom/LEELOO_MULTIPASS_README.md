@@ -64,3 +64,6 @@ COMMS 008 CI measured failure on concurrent-replay and async-consent preserved. 
 
 ## GSD LADY WAR SILICON — COMMS 010 ATOMIC INTEGRITY
 COMMS 009 CI measured syntax failure preserved and repaired. Atomic authenticated-message acceptance and consent checks before delivery. Deterministic interleavings + seeded schedules. COMMS 008 counterexamples retained. Historical RTL HOLD. Feature expansion frozen. See TEST_RECEIPT_SHAMIR_COMMS_010.md.
+
+## GSD LADY WAR SILICON — COMMS 011 BUTTERFLY STRESS
+4,096 deterministic schedules (seed 0x4C414459), 8 families × 512. Resource limits enforced. Failing traces preserved. COMMS 010 CI success verified. Historical RTL HOLD. Feature expansion frozen. See TEST_RECEIPT_SHAMIR_COMMS_011.md.
