@@ -61,3 +61,6 @@ Extended from verified COMMS 007 head. Continuity cases: concurrent replay, auth
 
 ## GSD LADY WAR SILICON — COMMS 009 TEMPORAL INTEGRITY
 COMMS 008 CI measured failure on concurrent-replay and async-consent preserved. Temporal integrity suite added with randomized ordering. COMMS 007 compatibility verified. Historical RTL HOLD. Feature expansion frozen. No fake green. See TEST_RECEIPT_SHAMIR_COMMS_009.md.
+
+## GSD LADY WAR SILICON — COMMS 010 ATOMIC INTEGRITY
+COMMS 009 CI measured syntax failure preserved and repaired. Atomic authenticated-message acceptance and consent checks before delivery. Deterministic interleavings + seeded schedules. COMMS 008 counterexamples retained. Historical RTL HOLD. Feature expansion frozen. See TEST_RECEIPT_SHAMIR_COMMS_010.md.

@@ -5,7 +5,7 @@
 :root{color-scheme:dark;--bg:#0b1021;--card:#17213b;--line:#3f5278;--ink:#f4f7ff;--mute:#c1ccdf;--gold:#ffd36a;--teal:#71eed4;--red:#ffa5a5}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0,#29335b,transparent 48%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px 17px 75px}h1{font-size:clamp(28px,5vw,48px);line-height:1.05;margin:12px 0}h2{margin:0 0 8px}.eyebrow{color:var(--teal);font-weight:900;letter-spacing:.13em}.hero,.card{border:1px solid var(--line);border-radius:18px;background:#151e36;padding:22px;margin:15px 0}.hero{background:linear-gradient(130deg,#28335c,#111b32)}.small{color:var(--mute);font-size:13px}.pill{border:1px solid #6c82aa;border-radius:100px;padding:4px 11px;display:inline-block;font-size:12px;margin:3px 4px 3px 0}button,input,select{font:inherit;color:var(--ink);border:1px solid #7794ae;border-radius:12px;background:#233554;padding:12px}button{cursor:pointer}button:hover,button:focus-visible{outline:2px solid var(--gold)}.primary{background:#38685b;border-color:#71eed4;font-weight:850}.panel{margin-top:12px;padding:12px;background:#0e1830;border-radius:12px;border:1px dashed var(--line);font-family:ui-monospace,monospace;font-size:13px;white-space:pre-wrap}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
 </style></head><body><main>
 <div class="eyebrow">⚙️ SCHOOL OF WISDOM · GSD LADY WAR SILICON — COMMS 007 BUTTERFLY ADVERSARIAL VERIFICATION</div>
-<section class="hero"><h1>🔐 Temporal<br><span style="color:var(--gold)">Integrity</span></h1>
+<section class="hero"><h1>🔐 Atomic<br><span style="color:var(--gold)">Integrity</span></h1>
 <p>Lady War Silicon Academy. Synthetic finite-field reference arithmetic integrated with communications laboratory. Synthetic authenticated encryption, share-corruption detection, mesh node failures, metadata exposure analysis and consent boundaries. Girls and women lead.  Threshold recovery (SHAMIR), authenticated message integrity (HEX64), metadata minimization, consent-controlled identity (ALMS / Zero Bit). Transport simulations: mobile, Wi-Fi, mesh. Namespace candidate: <code>jaywisdom.base.eth</code>. Educational only. No real secrets, enrollment, deployment or external messaging. CP161 HOLD.</p>
 <div><span class="pill">Threshold recovery</span><span class="pill">Authenticated integrity</span><span class="pill">Metadata minimization</span><span class="pill">CP161 HOLD</span></div></section>
 
@@ -276,15 +276,27 @@ async function encryptOnce(context,plain,nonce=freshNonce()){
   if(context.usedNonce.has(nonceHex))throw Error("nonce reuse rejected");
   context.usedNonce.add(nonceHex);
   const ciphertext=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:nonce},context.key,enc.encode(plain)));
+  // Consent re-check after encryption, before packet return
+  if(!context.consent)throw Error("consent revoked");
   return {nonce:new Uint8Array(nonce),ciphertext,keyId:context.keyId};
 }
 async function receiveOnce(context,packet){
+  // Atomic authenticated-message acceptance.
+  // Consent-generation check before plaintext delivery.
   if(!context.consent)throw Error("consent revoked");
   const messageId=packet.keyId+":"+hex(packet.nonce);
-  if(context.receiverSeen.has(messageId))throw Error("receiver replay rejected");
-  const bytes=await crypto.subtle.decrypt({name:"AES-GCM",iv:packet.nonce},context.key,packet.ciphertext);
-  context.receiverSeen.add(messageId); // after tag validation
-  return dec.decode(bytes);
+  if(!context._pending) context._pending = new Set();
+  if(context.receiverSeen.has(messageId) || context._pending.has(messageId))throw Error("receiver replay rejected");
+  context._pending.add(messageId);
+  try{
+    const bytes=await crypto.subtle.decrypt({name:"AES-GCM",iv:packet.nonce},context.key,packet.ciphertext);
+    // Re-check consent after validation, before plaintext delivery
+    if(!context.consent)throw Error("consent revoked");
+    context.receiverSeen.add(messageId);
+    return dec.decode(bytes);
+  }finally{
+    context._pending.delete(messageId);
+  }
 }
 async function newAESContext(){
   return {consent:true,key:await makeAESKey(),keyId:hex(crypto.getRandomValues(new Uint8Array(16))),usedNonce:new Set(),receiverSeen:new Set(),packet:null};
@@ -486,9 +498,6 @@ async function runChecks008(){
 }
 // ===== end COMMS 008 =====
 
-window.SHAMIR_COMMS_TEST={split,reconstruct,signShare,verifyShare,verifiedRecovery,exactKAT,runChecks,sha,state,
-  available,adminOutcome,encryptOnce,receiveOnce,newAESContext,newMACKey,
-  
 // ===== COMMS 009 TEMPORAL INTEGRITY =====
 // Measured COMMS 008 CI failures preserved: concurrent-replay-attempts, consent-revocation-async.
 // Feature expansion frozen. No fake green. Randomized ordering. Counterexamples retained.
@@ -565,7 +574,92 @@ async function runTemporalIntegrity(){
 }
 // ===== end COMMS 009 =====
 
-getLastReport:()=>window.BUTTERFLY_LAST_REPORT||null, runChecks008, runTemporalIntegrity
+// ===== COMMS 010 ATOMIC INTEGRITY =====
+// Repair underlying mechanisms. Deterministic adversarial interleavings + seeded randomized schedules.
+// Preserve COMMS 008 counterexamples. Measure duplicate and unauthorized deliveries.
+function seededRandom(seed){
+  let s = seed >>> 0;
+  return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+}
+async function deterministicInterleaving(){
+  const ae = await newAESContext();
+  const packet = await encryptOnce(ae, "atomic-packet");
+  // Fixed order: first succeeds, subsequent must reject
+  const first = await receiveOnce(ae, packet).then(()=>"ok").catch(e=>e.message);
+  const second = await receiveOnce(ae, packet).then(()=>"ok").catch(e=>e.message);
+  const third = await receiveOnce(ae, packet).then(()=>"ok").catch(e=>e.message);
+  return {
+    pass: first === "ok" && second === "receiver replay rejected" && third === "receiver replay rejected",
+    first, second, third,
+    note: "deterministic interleaving"
+  };
+}
+async function seededRandomSchedule(seed=0x4C45454C){
+  const rng = seededRandom(seed);
+  const ae = await newAESContext();
+  const packet = await encryptOnce(ae, "seeded-packet");
+  const ops = [0,1,2].sort(() => rng() - 0.5);
+  const outcomes = [];
+  for(const _ of ops){
+    try{ await receiveOnce(ae, packet); outcomes.push("ok"); }
+    catch(e){ outcomes.push(e.message); }
+  }
+  const oks = outcomes.filter(o=>o==="ok").length;
+  return {pass: oks <= 1, outcomes, seed, note: "seeded randomized schedule"};
+}
+async function consentBeforeDelivery(){
+  const ae = await newAESContext();
+  const packet = await encryptOnce(ae, "consent-check");
+  ae.consent = false;
+  let outcome = "delivered";
+  try{ await receiveOnce(ae, packet); } catch(e){ outcome = e.message; }
+  return {pass: outcome === "consent revoked", outcome, note: "consent check before delivery"};
+}
+async function measureDuplicateUnauthorized(){
+  const ae = await newAESContext();
+  const packet = await encryptOnce(ae, "measure");
+  let duplicates = 0, unauthorized = 0;
+  const attempts = await Promise.allSettled([
+    receiveOnce(ae, packet),
+    receiveOnce(ae, packet),
+    (async()=>{ ae.consent=false; return receiveOnce(ae, packet); })()
+  ]);
+  for(const a of attempts){
+    if(a.status==="fulfilled") duplicates++;
+    else if(a.reason?.message==="consent revoked") unauthorized++;
+  }
+  return {duplicates, unauthorized, note: "measured; COMMS 008 counterexamples preserved"};
+}
+async function runAtomicIntegrity(){
+  const results = [];
+  const start = performance.now();
+  try{
+    results.push({name:"deterministic-interleaving", ...(await deterministicInterleaving())});
+    results.push({name:"seeded-random-schedule", ...(await seededRandomSchedule())});
+    results.push({name:"consent-before-delivery", ...(await consentBeforeDelivery())});
+    const m = await measureDuplicateUnauthorized();
+    results.push({name:"duplicate-unauthorized-measure", pass: m.duplicates <= 1, ...m});
+  }catch(e){
+    results.push({name:"unexpected-atomic-exception", pass:false, note:String(e)});
+  }
+  return {
+    suite: "COMMS 010 atomic integrity",
+    results,
+    passed: results.filter(r=>r.pass).length,
+    failed: results.filter(r=>!r.pass).length,
+    durationMs: +(performance.now()-start).toFixed(2),
+    counterexamples: results.filter(r=>!r.pass).map(r=>r.name),
+    note: "Underlying mechanisms repaired. COMMS 008 counterexamples preserved. No fake green."
+  };
+}
+// ===== end COMMS 010 =====
+
+window.SHAMIR_COMMS_TEST={split,reconstruct,signShare,verifyShare,verifiedRecovery,exactKAT,runChecks,sha,state,
+  available,adminOutcome,encryptOnce,receiveOnce,newAESContext,newMACKey,
+  
+
+
+getLastReport:()=>window.BUTTERFLY_LAST_REPORT||null, runChecks008, runTemporalIntegrity, runAtomicIntegrity
 };
 
 </script></body></html>

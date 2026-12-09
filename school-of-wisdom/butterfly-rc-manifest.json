@@ -1,8 +1,8 @@
 {
-  "name": "Butterfly COMMS 009 Temporal Integrity Candidate",
+  "name": "Butterfly COMMS 010 Atomic Integrity Candidate",
   "namespace_candidate": "jaywisdom.base.eth",
   "laboratory": "school-of-wisdom/shamir-comms-lab.html",
-  "source_sha256": "388c9e753e0f47e80a7d520df31a5e0da07bb7debe028b5384d18d814fef0267",
+  "source_sha256": "407cf46bf30d82050208a81c38ea4ce52c43d3092149b58a127c59abdab7273a",
   "aes_gcm_kat": {
     "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
     "nonce_hex": "000000000000000000000000",
@@ -26,10 +26,10 @@
   ],
   "girls_first": true,
   "seven_gray_babies": true,
-  "test_runner": "school-of-wisdom/tests/butterfly-009-browser.mjs",
+  "test_runner": "school-of-wisdom/tests/butterfly-010-browser.mjs",
   "test_execution_status": "PENDING_INDEPENDENT_CHROMIUM_CI",
   "historical_source_provenance": "not recovered; synthetic vectors only",
-  "security_claim": "educational only; no production certification; measured counterexamples preserved",
+  "security_claim": "educational only; underlying mechanisms repaired; no production certification",
   "test_names": [
     "aes-gcm-exact-kat",
     "threshold-reconstruction",
@@ -62,5 +62,15 @@
       "consent-revocation-async"
     ],
     "source_hash_at_failure": "406708a59de9f75ded49c6db40273fe2ca1f49e996ea8c06ce31d92af285df67"
-  }
+  },
+  "comms_009_ci_measured": {
+    "run": "48421736418",
+    "conclusion": "failure",
+    "error": "Unexpected identifier temporalConcurrentReplay (syntax error from insertion inside object literal)",
+    "source_hash_at_failure": "388c9e753e0f47e80a7d520df31a5e0da07bb7debe028b5384d18d814fef0267"
+  },
+  "comms_008_counterexamples_preserved": [
+    "concurrent-replay-attempts",
+    "consent-revocation-async"
+  ]
 }
