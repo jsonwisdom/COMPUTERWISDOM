@@ -86,7 +86,7 @@ function writeAtomic(filename,content) {
   fs.writeFileSync(temp,content,{flag:'wx'});
   try { fs.renameSync(temp,filename); } finally { if (fs.existsSync(temp)) fs.unlinkSync(temp); }
 }
-export function checkpoint(out,report) {
+export function verifiedHistory(out) {
   const statefile=path.join(out,'history.json');
   const history=fs.existsSync(statefile) ? JSON.parse(fs.readFileSync(statefile,'utf8')) : [];
   if (!Array.isArray(history)) throw Error('Corrupt checkpoint history');
@@ -102,6 +102,25 @@ export function checkpoint(out,report) {
       throw Error('Previous pulse content mismatch');
     prev=x.hash;
   }
+  return history;
+}
+export function searchReport(report,query) {
+  const terms=String(query).toLowerCase().split(/\s+/).filter(Boolean);
+  if (!terms.length) return [];
+  return report.artifacts.filter(r=>{
+    const haystack=[r.id,r.title,r.source,r.claim_id,r.scope,r.disposition,r.source_type].join(' ').toLowerCase();
+    return terms.every(t=>haystack.includes(t));
+  }).map(r=>({id:r.id,title:r.title,source:r.source,revision:r.revision,sha256:r.sha256,integrity:r.integrity,disposition:r.disposition,claim_id:r.claim_id,scope:r.scope}));
+}
+export function searchLocal(out,query) {
+  const history=verifiedHistory(out);
+  if(!history.length) return [];
+  const p=path.join(out,'pulse-'+String(history.length).padStart(4,'0')+'.json');
+  return searchReport(JSON.parse(fs.readFileSync(p,'utf8')),query);
+}
+export function checkpoint(out,report) {
+  const statefile=path.join(out,'history.json');
+  const history=verifiedHistory(out);
   const sequence=history.length+1;
   const entry={sequence,previous:prev,report_sha256:report.report_sha256};
   entry.hash=sha256(canonical(entry));
@@ -118,8 +137,9 @@ export function run(inputPath,out,vectorsPath=null) {
 }
 const isCLI=process.argv[1] && path.resolve(process.argv[1])===path.resolve(new URL(import.meta.url).pathname);
 if(isCLI) {
-  const [input,out,vectors]=process.argv.slice(2);
-  if(!input||!out){console.error('Usage: node alms/librarian/librarian.mjs corpus.json output-dir [golden-vectors.json]');process.exitCode=2;}
-  else try {console.log(JSON.stringify(run(input,out,vectors),null,2));}
-  catch(e){console.error('HOLD:',e.message);process.exitCode=1;}
+  const [input,out,...rest]=process.argv.slice(2);
+  if(!input||!out){console.error('Usage: node alms/librarian/librarian.mjs corpus.json output-dir [golden-vectors.json] | --query output-dir words');process.exitCode=2;}
+  else try {
+    console.log(JSON.stringify(input==='--query' ? searchLocal(out,rest.join(' ')) : run(input,out,rest[0]||null),null,2));
+  } catch(e){console.error('HOLD:',e.message);process.exitCode=1;}
 }
