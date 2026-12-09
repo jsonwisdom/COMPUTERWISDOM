@@ -34,6 +34,8 @@ jobs:
           node --input-type=module -e "import fs from 'node:fs'; import {corpusPaths,parent} from './alms/librarian/sophia.mjs'; import {sha256} from './alms/librarian/librarian.mjs'; fs.writeFileSync('/tmp/sophia-manifest.json',JSON.stringify(corpusPaths.map(path=>({path,source_revision:parent,access_scope:'public',consent_status:'not_applicable',sha256:sha256(fs.readFileSync('/tmp/sophia-parent/'+path))}))));"
           node alms/librarian/sophia.mjs --pulse /tmp/sophia-parent /tmp/alms-librarian-001/sophia /tmp/sophia-manifest.json
           cat /tmp/alms-librarian-001/sophia/golden-fleece.json
+      - name: Evaluate applied public research and inherited checkpoint
+        run: node alms/librarian/applied-wisdom.mjs --evaluate /tmp/sophia-parent /tmp/alms-librarian-001/sophia
       - name: Upload local-only demonstration receipt
         uses: actions/upload-artifact@v4
         with:
