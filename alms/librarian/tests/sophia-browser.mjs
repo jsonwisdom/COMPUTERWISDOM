@@ -143,6 +143,18 @@ try{
   check('companion-assistance-sticky',(await page.locator('#game-state').innerText()).includes('Assisted'));
   await page.locator('#restart').click();
   check('reflection-cleared',await page.locator('#reflection').inputValue()==='');
+  await page.locator('#info-run').click();
+  const readInfo=async()=>JSON.parse(await page.locator('#info-result').innerText());
+  check('016-independent-reference',Math.abs((await readInfo()).mutualInformation-.8601476400970105)<1e-12);
+  await page.locator('#info-common').fill('50');await page.locator('#info-run').click();
+  check('016-common-mode',Math.abs((await readInfo()).mutualInformation)<1e-12);
+  await page.locator('#info-common').fill('0');await page.locator('#info-mode').selectOption('shared');await page.locator('#info-run').click();
+  check('016-shared-reference',Math.abs((await readInfo()).mutualInformation-.2780719051126377)<1e-12);
+  await page.locator('#fold-run').click();await page.locator('#fold-time').fill('8');
+  const replay=await page.locator('#fold-result').innerText();await page.locator('#fold-run').click();
+  check('016-temporal-replay',replay===await page.locator('#fold-result').innerText());
+  await page.locator('#restart').click();check('016-private-reset',await page.locator('#info-result').innerText()==='');
+  check('016-no-errors',result.errors.length===0);
   result.passed=true;
 }catch(e){result.errors.push(e.stack||String(e));process.exitCode=1}
 finally{
