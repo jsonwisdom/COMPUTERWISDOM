@@ -1,0 +1,33 @@
+name: ALMS059 isolated shadow runtime
+on:
+  push:
+    branches: ['ci-first/alms057-authentic-replay-handoff']
+    paths:
+      - 'alms/replay/worker/**'
+      - '.github/workflows/alms059-shadow-runtime.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: alms/replay/worker
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Mechanical tests (no private fixture)
+        run: node --test test-ooda.mjs
+      - name: Install pinned runtime locally
+        run: npm install --prefix . --no-save --package-lock=false wrangler@4.167.0
+      - name: Isolated Workers runtime
+        run: node runtime-test.mjs
+      - name: Explicit gate status
+        if: always()
+        run: |
+          echo 'Authentic fixture not supplied to public repository CI. Full runtime parity, original export parity, production: HOLD.' >> "$GITHUB_STEP_SUMMARY"
