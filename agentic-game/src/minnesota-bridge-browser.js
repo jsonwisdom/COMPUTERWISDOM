@@ -1,0 +1,13 @@
+import {COUNTIES} from './minnesota-graph.js';
+import {DOMAINS} from './minnesota-curriculum.js';
+import {createBridge,exportCandidate,replayBridge} from './minnesota-bridge.js';
+const $=id=>document.getElementById(id),s=createBridge();let current=null;
+function option(k,v,t){const o=document.createElement('option');o.value=v;o.textContent=t;$(k).append(o);}
+for(const c of COUNTIES)option('county',c.id,c.name);$('county').value='27145';for(const d of DOMAINS)option('domain',d,d);
+function metrics(){const m=s.metrics();$('metrics').textContent=m.pairs+' completed pairs · '+m.improved+' improved · '+m.regressed+' regressed · '+(m.deltaPercentagePoints===null?'No measured change yet':m.deltaPercentagePoints.toFixed(1)+' percentage point change');for(const k of ['pre','post']){$(k).max=m.pairs||1;$(k).value=m[k+'Correct'];}}
+function lock(v){for(const k of ['county','domain','level','start'])$(k).disabled=v;$('answer').disabled=!v;$('submit').disabled=!v;}
+function show(){const q=s.question(current);$('phase').textContent=q.phase;$('prompt').textContent=q.prompt;$('unit').textContent='Answer ('+q.unit+')';$('answer').value='';$('answer').focus();}
+$('start').addEventListener('click',()=>{try{const id=['county','domain','level'].map(k=>$(k).value).join('/');s.start(id);current=id;lock(true);$('feedback').textContent='';show();}catch(e){$('feedback').textContent=e.message;}});
+$('form').addEventListener('submit',e=>{e.preventDefault();if(!current)return;try{const r=s.submit(current,$('answer').value);$('feedback').textContent=r.phase==='practice'?(r.correct?'Correct. ':'Review. ')+r.explanation+' '+r.trap:'Answer recorded.';if(r.complete){current=null;lock(false);$('phase').textContent='Trial complete';$('prompt').textContent='Choose another lesson.';metrics();}else show();}catch(e){$('feedback').textContent=e.message;}});
+$('export').addEventListener('click',async()=>{try{const r=await exportCandidate(s),text=JSON.stringify(r,null,2);$('receipt').value=text;const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='gopher-007-candidate.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(e){$('status').textContent=e.message;}});
+$('replay').addEventListener('click',async()=>{const raw=$('receipt').value;try{if(raw.length>4000000)throw Error('Receipt too large');const x=JSON.parse(raw);const ok=await replayBridge(x.receipt??x);if($('receipt').value===raw)$('status').textContent=ok?'LEARNING RECEIPT MATCH — no ALMS promotion':'REPLAY MISMATCH';}catch(e){$('status').textContent=e.message;}});metrics();
