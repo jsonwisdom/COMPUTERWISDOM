@@ -11,9 +11,16 @@ try {
   let points=0, solved=0;
   for (const c of listMinnesotaChallenges()) {
     console.log(`\n[${c.id}] ${c.domain} L${c.level} — ${c.county}\n${c.prompt}`);
-    const a=await rl.question('Answer (number, or "skip"): ');
-    if(a.trim().toLowerCase()==='skip') continue;
-    const r=gradeMinnesotaAnswer(c.id,a);
+    let r;
+    while (true) {
+      const a=await rl.question('Answer (number, or "skip"): ');
+      if(a.trim().toLowerCase()==='skip') break;
+      r=gradeMinnesotaAnswer(c.id,a);
+      if(r.status!=='INVALID_ANSWER') break;
+      console.log('Please enter a number or type skip.');
+      r=undefined;
+    }
+    if(!r) continue;
     points+=r.wisdomPoints;
     if(r.correct) solved+=1;
     console.log(`${r.correct?'✓ CORRECT':'× NOT YET'} (+${r.wisdomPoints} practice points)`);
