@@ -1,0 +1,5 @@
+ALMS049-authentic-receipt.json
+benchmark.json
+__pycache__/
+*.db
+*.db-*
