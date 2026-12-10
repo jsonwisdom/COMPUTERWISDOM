@@ -1,9 +1,10 @@
 import {shadowReplay} from './shadow.mjs';
-// Coalesce only overlapping reads within one invocation; never share I/O across invocations.
+import {verifyOutput} from './output-gate.mjs';
+// One terminal result per invocation; no retry or sharing across invocations.
 export function createCycleReplay(env) {
   let active;
   return () => {
-    if(!active)active=shadowReplay(env).finally(()=>{active=undefined;});
+    if(!active)active=shadowReplay(env).then(verifyOutput,()=>verifyOutput(null));
     return active;
   };
 }
