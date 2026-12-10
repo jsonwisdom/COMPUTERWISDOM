@@ -17,10 +17,13 @@ export function createGraph(edges,mode='SYNTHETIC_PRACTICE_ONLY'){
 export function practiceGraph(){return createGraph(ids.map((id,i)=>[id,ids[(i+1)%ids.length]]));}
 export function importCensus(text){
  const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/);
- if(lines.shift()!=='County Name|County GEOID|Neighbor Name|Neighbor GEOID|Length')throw Error('Unexpected Census header');
+ if(lines.shift().split('|').map(s=>s.trim().toLowerCase()).join('|')!=='county name|county geoid|neighbor name|neighbor geoid|length')throw Error('Unexpected Census header');
  const seen=new Map(),covered=new Set();
  for(const line of lines){
-  const p=line.split('|');if(p.length!==5||!/^\d{5}$/.test(p[1])||!/^\d{5}$/.test(p[3])||!/^\d+$/.test(p[4]))throw Error('Malformed row');
+  const p=line.split('|').map(s=>s.trim());if(p.length!==5||!/^\d{5}$/.test(p[1]))throw Error('Malformed row');
+  // National files can contain isolated counties with blank neighbor fields.
+  if(!p[2]&&!p[3]&&!p[4]&&!p[1].startsWith('27'))continue;
+  if(!p[2]||!/^\d{5}$/.test(p[3])||!/^\d+$/.test(p[4])||!Number.isSafeInteger(Number(p[4])))throw Error('Malformed row');
   const [an,a,bn,b,len]=p;
   for(const [id,label] of [[a,an],[b,bn]])if(id.startsWith('27')&&(!names.has(id)||label!==names.get(id)+' County, MN'))throw Error('County ID/name mismatch: '+id);
   if(!a.startsWith('27')||!b.startsWith('27'))continue;

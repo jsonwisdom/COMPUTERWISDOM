@@ -13,3 +13,6 @@ describe('Gopher 003 graph',()=>{
  test('reject incomplete, asymmetric and malformed data',()=>{const rows=fixture().split('\n');expect(()=>importCensus(rows.slice(0,3).join('\n'))).toThrow();expect(()=>importCensus(rows.slice(0,-1).join('\n'))).toThrow();expect(()=>importCensus(fixture().replace('Aitkin County','Fake County'))).toThrow();});
  test('four learning levels and blank gate',()=>{const g=practiceGraph();const q=[1,2,3,4].map(l=>graphQuestion(g,'27001','27173',l));expect(q.map(x=>x.answer)).toEqual([2,1,174,0]);expect(gradeGraph(q[3],' ').status).toBe('INVALID_ANSWER');expect(gradeGraph(q[3],'0').status).toBe('PRACTICE_CORRECT');expect(gradeGraph(q[0],'3').status).toBe('PRACTICE_INCORRECT');});
 });
+
+test('national isolated county rows do not reject Minnesota graph',()=>{expect(importCensus(fixture()+'\nIsland County, XX|99999|||').stats().edges).toBe(87);expect(()=>importCensus(fixture()+'\nAitkin County, MN|27001|||')).toThrow();});
+test('header spacing and safe integer length validation',()=>{expect(importCensus(fixture().replace(header,' County Name | County GEOID | Neighbor Name | Neighbor GEOID | Length ')).stats().edges).toBe(87);expect(()=>importCensus(fixture().replace('|0\n','|999999999999999999999\n'))).toThrow();});
