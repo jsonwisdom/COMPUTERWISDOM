@@ -64,6 +64,11 @@ export function getMinnesotaChallenge(id) {
 export function gradeMinnesotaAnswer(id, candidate) {
   const challenge = getMinnesotaChallenge(id);
   if (!challenge) throw new Error('Unknown challenge ID');
+  return gradeMinnesotaChallenge(challenge, candidate);
+}
+
+export function gradeMinnesotaChallenge(challenge, candidate) {
+  if (!challenge || !Number.isFinite(challenge.answer)) throw new Error('Invalid practice challenge');
   if (candidate === null || candidate === undefined || String(candidate).trim() === '') {
     return {correct:false, status:'INVALID_ANSWER', wisdomPoints:0, notice:NON_CANONICAL_NOTICE};
   }
