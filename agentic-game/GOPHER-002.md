@@ -1,0 +1,4 @@
+# Gopher Math 002 — local browser game
+From agentic-game, run `python -m http.server 8765 --bind 127.0.0.1` (Windows Python launcher: `py -m http.server 8765 --bind 127.0.0.1`). Open http://127.0.0.1:8765/minnesota.html in your browser. Stop with Ctrl+C. Run `npm test` for regression tests.
+
+No new dependencies. Original engine and CLI untouched. Six clickable domains, seven existing practice questions, progress, one attempt per question per session, feedback and replay. All scoring uses the existing grader. Refresh resets the session. The 2,088 figure is design capacity only, not 2,088 implemented lessons or evidence records. No accounts, wallets, real tokens, personal student data or external deployment. No claim authentication. Browser interaction and dependency audit require separate verification.

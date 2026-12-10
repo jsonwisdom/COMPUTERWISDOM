@@ -1,0 +1,4 @@
+# Gopher Math 004 — Civic Collaboration
+Use the SAME running local server, http://127.0.0.1:8765/minnesota-coop.html. No extra server. To update, stop the server in its original PowerShell window, git pull --ff-only, npm test, then restart once.
+Two roles share one device: Navigator (synthetic graph path), Civic analyst (existing domain question). Six terms, 87 selectable counties, deterministic two-turn SHA-256 receipt with local replay. This is pass-and-play, not multiplayer networking, proof of independent humans or an authenticated public record. No additional dependencies. Original CLI and grader preserved.
+Importer: accept isolated non-MN records with blank neighbor fields (documented in Census 2025 layout), tolerate header whitespace/case, reject unsafe lengths. Official 2026 full-file import still needs a real-file acceptance test. Source: https://www.census.gov/geographies/reference-files/time-series/geo/county-adjacency.2025.html

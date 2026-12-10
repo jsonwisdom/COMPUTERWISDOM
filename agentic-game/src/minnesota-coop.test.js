@@ -1,0 +1,13 @@
+import {test,expect} from '@jest/globals';
+import {webcrypto} from 'node:crypto';
+import {createMission,makeReceipt,replayReceipt,VOCAB} from './minnesota-coop.js';
+const s={a:'27001',b:'27003',domain:'Civics'},subtle=webcrypto.subtle;
+const completed=()=>{const m=createMission(s);m.submit('1');m.submit('75');return m;};
+test('two roles use inherited graph and grader',()=>{const m=createMission(s);expect(m.prompt().role).toBe('Navigator');expect(m.submit('1').status).toBe('PRACTICE_CORRECT');expect(m.prompt().role).toBe('Civic analyst');expect(m.submit('75').status).toBe('PRACTICE_CORRECT');expect(m.prompt()).toBeNull();expect(m.payload().correct).toBe(2);});
+test('blank fractional graph and bad input do not advance',()=>{const m=createMission(s);for(const a of ['','1.5','NaN','0x1'])expect(()=>m.submit(a)).toThrow();expect(m.prompt().role).toBe('Navigator');});
+test('reject same or invalid county and unknown domain',()=>{for(const c of [{...s,b:s.a},{...s,b:'99999'},{...s,domain:'bad'}])expect(()=>createMission(c)).toThrow();});
+test('all six domains have vocabulary and missions',()=>{expect(Object.keys(VOCAB)).toHaveLength(6);for(const domain of Object.keys(VOCAB)){const m=createMission({...s,domain});m.submit('1');expect(m.prompt().text).toBeTruthy();}});
+test('incomplete receipt and repeated turns rejected',async()=>{await expect(makeReceipt(createMission(s),subtle)).rejects.toThrow();expect(()=>completed().submit('1')).toThrow();});
+test('receipt deterministic and replayable',async()=>{const r=await makeReceipt(completed(),subtle);expect(r.sha256).toMatch(/^[a-f0-9]{64}$/);expect(await makeReceipt(completed(),subtle)).toEqual(r);expect(await replayReceipt(r,subtle)).toBe(true);expect(r.payload).toMatchObject({authority:false,qualified:false,provenance:'SYNTHETIC_PRACTICE_ONLY'});});
+test('altered input, result, hash and authority rejected',async()=>{const r=await makeReceipt(completed(),subtle);for(const mutate of [x=>x.payload.turns[0].input='2',x=>x.payload.correct=0,x=>x.sha256='0'.repeat(64),x=>x.payload.authority=true]){const t=JSON.parse(JSON.stringify(r));mutate(t);expect(await replayReceipt(t,subtle)).toBe(false);}});
+test('wrong answer teaches without granting authority',()=>{const m=createMission(s);expect(m.submit('2').status).toBe('PRACTICE_INCORRECT');m.submit('75');expect(m.payload()).toMatchObject({correct:1,authority:false,qualified:false});});
