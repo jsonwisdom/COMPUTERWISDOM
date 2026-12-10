@@ -30,7 +30,8 @@ export function createMission(c){
   payload(){if(turns.length!==2)throw Error('Complete both roles first');return {schema:'GOPHER-004-V1',provenance:'SYNTHETIC_PRACTICE_ONLY',settings:{...settings},turns:turns.map(t=>({...t})),correct:turns.filter(t=>t.status==='PRACTICE_CORRECT').length,authority:false,qualified:false};}
  });
 }
-async function digest(payload,subtle=globalThis.crypto?.subtle){if(!subtle)throw Error('SHA-256 unavailable');return Array.from(new Uint8Array(await subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(payload)))),b=>b.toString(16).padStart(2,'0')).join('');}
+export async function hashBytes(bytes,subtle=globalThis.crypto?.subtle){if(!subtle)throw Error('SHA-256 unavailable');return Array.from(new Uint8Array(await subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');}
+async function digest(payload,subtle){return hashBytes(new TextEncoder().encode(JSON.stringify(payload)),subtle);}
 export async function makeReceipt(mission,subtle){const payload=mission.payload();return {payload,sha256:await digest(payload,subtle)};}
 export async function replayReceipt(receipt,subtle){
  try{
