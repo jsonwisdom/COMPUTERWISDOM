@@ -4,7 +4,8 @@ import {fileURLToPath} from 'node:url';
 import {Miniflare} from 'miniflare';
 import {OBJECT_KEY,TRUSTED_SHA,sha} from './shadow.mjs';
 const here=f=>fileURLToPath(new URL(f,import.meta.url));
-const mf=new Miniflare({modules:true,scriptPath:here('runtime-entry.mjs'),compatibilityDate:'2026-11-23',r2Buckets:['CW_RECEIPTS','MASTER_EVIDENCE'],d1Databases:['MASTER_DB']});
+const modules=Object.fromEntries(['runtime-entry.mjs','ooda.mjs','shadow.mjs'].map(name=>[name,{type:'esm',contents:readFileSync(here(name),'utf8')}]));
+const mf=new Miniflare({workers:[{config:{type:'worker',name:'',compatibilityDate:'2026-11-23',manifest:{mainModule:'runtime-entry.mjs',modules},env:{CW_RECEIPTS:{type:'r2',name:'alms-test-receipts'},MASTER_EVIDENCE:{type:'r2',name:'alms-test-master'},MASTER_DB:{type:'d1',id:'alms-test-db'}}}}]});
 try {
   const db=await mf.getD1Database('MASTER_DB');
   await db.prepare('CREATE TABLE cw_master_receipts (receipt_id TEXT PRIMARY KEY NOT NULL, sha256 TEXT UNIQUE NOT NULL, parent_sha256 TEXT, object_key TEXT NOT NULL)').run();
