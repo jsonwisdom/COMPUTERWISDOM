@@ -1,0 +1,20 @@
+{
+  "schema": "COMPUTER_WISDOM_CANONICAL_SYSTEM_INDEX_V1",
+  "authority_created": false,
+  "projects": [
+    {
+      "project_id": "gsd-democracy",
+      "status": "ACTIVE",
+      "exact_commit": "5211351fb6e02e41d3f9441b089e42a50b514e78",
+      "objective": "Customer-facing Get Shit Done Democracy intelligence service.",
+      "pending_work": [
+        {
+          "task_id": "GV034-GSD-STATE-001",
+          "action": "STATE_SUMMARY",
+          "objective": "Recover the canonical GSD Democracy state and emit a bounded machine-readable summary.",
+          "expected_status": "GREEN"
+        }
+      ]
+    }
+  ]
+}
