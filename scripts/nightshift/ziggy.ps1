@@ -141,7 +141,8 @@ if ($unfinished.Count -eq 0 -and $added -eq 0) {
   $extensions = @(".json",".md",".txt",".ps1",".yml",".yaml")
   Get-ChildItem $StateRoot -Recurse -File -ErrorAction SilentlyContinue |
     Where-Object {
-      $_.FullName -notmatch '\\.git\\|node_modules|\\work-orders\\|\\results\\|\\heartbeats\\|\\checkpoints\\' -and
+      $_.FullName -notmatch '\\.git\\|node_modules|\\work-orders\\|\\results\\|\\heartbeats\\|\\checkpoints\\|\\receipts\\|\\logs\\' -and
+      $_.Name -notin @("nightshift-queue.json","today-console.json","canonical_system_index.json","GV035-start.json","GV035-endurance-manifest.json") -and
       $extensions -contains $_.Extension.ToLower()
     } |
     Select-Object -First 2500 |
