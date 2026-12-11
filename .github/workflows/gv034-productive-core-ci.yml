@@ -1,0 +1,28 @@
+name: GV034 Productive Core CI
+
+on:
+  pull_request:
+    paths:
+      - "scripts/nightshift/**"
+      - "tests/gv034-productive-core.ps1"
+      - ".github/workflows/gv034-productive-core-ci.yml"
+  push:
+    branches:
+      - gv034-productive-core-v1
+    paths:
+      - "scripts/nightshift/**"
+      - "tests/gv034-productive-core.ps1"
+      - ".github/workflows/gv034-productive-core-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  productive-core:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prove autonomous work discovery and production
+        shell: pwsh
+        run: ./tests/gv034-productive-core.ps1

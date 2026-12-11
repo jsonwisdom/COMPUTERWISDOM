@@ -66,7 +66,8 @@ while ((Get-Date) -lt $deadline) {
     $err = Join-Path $logDir "$taskId.err.log"
     $args = @('-NoProfile','-ExecutionPolicy','Bypass','-File',$script.Path)
     if ($task.arguments) { $args += @($task.arguments) }
-    $p = Start-Process powershell.exe -ArgumentList $args -RedirectStandardOutput $out -RedirectStandardError $err -PassThru
+    $workerExe = (Get-Command pwsh.exe -ErrorAction Stop).Source
+    $p = Start-Process $workerExe -ArgumentList $args -RedirectStandardOutput $out -RedirectStandardError $err -WindowStyle Hidden -PassThru
     $finished = $p.WaitForExit($TaskTimeoutSeconds * 1000)
     if (-not $finished) {
       taskkill.exe /PID $p.Id /T /F | Out-Null
