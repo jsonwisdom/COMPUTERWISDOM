@@ -4,6 +4,22 @@ param(
 )
 $ErrorActionPreference = "Stop"
 
+function Get-Sha256FileHex([string]$Path) {
+  $resolved = (Resolve-Path $Path).Path
+  $stream = [System.IO.File]::OpenRead($resolved)
+  try {
+    $sha256 = [System.Security.Cryptography.SHA256]::Create()
+    try {
+      $hash = $sha256.ComputeHash($stream)
+      return ([System.BitConverter]::ToString($hash)).Replace("-","").ToLowerInvariant()
+    } finally {
+      $sha256.Dispose()
+    }
+  } finally {
+    $stream.Dispose()
+  }
+}
+
 function Write-Result([object]$Data,[string]$Path) {
   $Data | ConvertTo-Json -Depth 40 | Set-Content $Path -Encoding UTF8
   Get-Content $Path -Raw
@@ -48,7 +64,7 @@ switch ([string]$wo.action) {
       Write-Error "SOURCE_MISSING"
       exit 44
     }
-    $actualHash = (Get-FileHash -Algorithm SHA256 -Path $wo.source_path).Hash.ToLower()
+    $actualHash = Get-Sha256FileHex $wo.source_path
     if ($wo.source_sha256 -and $actualHash -ne ([string]$wo.source_sha256).ToLower()) {
       Write-Error "SOURCE_HASH_CHANGED"
       exit 45
@@ -84,7 +100,7 @@ switch ([string]$wo.action) {
       Write-Error "SOURCE_MISSING"
       exit 44
     }
-    $actualHash = (Get-FileHash -Algorithm SHA256 -Path $wo.source_path).Hash.ToLower()
+    $actualHash = Get-Sha256FileHex $wo.source_path
     if ($wo.source_sha256 -and $actualHash -ne ([string]$wo.source_sha256).ToLower()) {
       Write-Error "SOURCE_HASH_CHANGED"
       exit 45
