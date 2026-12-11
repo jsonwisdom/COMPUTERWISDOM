@@ -77,7 +77,7 @@ function Add-WorkOrder {
   $workPath = Join-Path $workDir "$TaskId.json"
   $wo | ConvertTo-Json -Depth 30 | Set-Content $workPath -Encoding UTF8
 
-  $queue += [pscustomobject]@{
+  $script:queue += [pscustomobject]@{
     task_id = $TaskId
     script = (Join-Path $PSScriptRoot "joshua.ps1")
     arguments = @("-WorkOrderPath",$workPath,"-StateRoot",$StateRoot)
