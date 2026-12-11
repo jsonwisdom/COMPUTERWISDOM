@@ -6,9 +6,24 @@ param(
 )
 $ErrorActionPreference = "Stop"
 
-function Get-FileFingerprint([string]$Path) {
+function Get-Sha256FileHex([string]$Path) {
   $resolved = (Resolve-Path $Path).Path
-  return (Get-FileHash -Algorithm SHA256 -Path $resolved).Hash.ToLower()
+  $stream = [System.IO.File]::OpenRead($resolved)
+  try {
+    $sha256 = [System.Security.Cryptography.SHA256]::Create()
+    try {
+      $hash = $sha256.ComputeHash($stream)
+      return ([System.BitConverter]::ToString($hash)).Replace("-","").ToLowerInvariant()
+    } finally {
+      $sha256.Dispose()
+    }
+  } finally {
+    $stream.Dispose()
+  }
+}
+
+function Get-FileFingerprint([string]$Path) {
+  return Get-Sha256FileHex $Path
 }
 
 function Get-TaskId([string]$Kind,[string]$Path,[string]$Fingerprint) {
