@@ -1,0 +1,31 @@
+name: CW-002 Windows Scientific Preflight
+on:
+  push:
+    branches: [ci/cw002-v1.0.2]
+    paths:
+      - 'science/cw002/**'
+      - '.github/workflows/cw002-windows-ci.yml'
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.9'
+      - name: Verify original package and run synthetic tests
+        shell: pwsh
+        run: |
+          $z = 'science/cw002/CW002_V1.0.2.zip'
+          $expected = '0d4f56f3562062a73a968a9e7138cf9291223fceb1a0ee4dadba57e59f1b2ef1'
+          if ((Get-FileHash $z -Algorithm SHA256).Hash -ne $expected) { throw 'PACKAGE HASH MISMATCH' }
+          $d = Join-Path $env:RUNNER_TEMP 'CW002'
+          Expand-Archive -LiteralPath $z -DestinationPath $d
+          python (Join-Path $d 'cw002.py') --self-test
+          if ($LASTEXITCODE -ne 0) { throw 'PREFLIGHT FAILED' }
+          Write-Output 'SYNTHETIC CI ONLY; JPL retrieval and native human-machine execution NOT performed. AUTHORITY=false; PRODUCTION=HOLD.'
