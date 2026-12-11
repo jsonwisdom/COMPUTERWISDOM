@@ -4,7 +4,7 @@ param(
   [int]$PollSeconds = 60,
   [string]$QueuePath = ".\nightshift-queue.json",
   [string]$StateRoot = ".",
-  [switch]$SmokeTest
+  [string]$CanonicalIndexPath = ".\canonical_system_index.json"
 )
 $ErrorActionPreference = "Stop"
 $start = Get-Date
@@ -29,24 +29,29 @@ function Next-Task {
   if (-not (Test-Path $QueuePath)) { return $null }
   @(Get-Content $QueuePath -Raw | ConvertFrom-Json) | Where-Object { -not $_.done } | Select-Object -First 1
 }
-
-if ($SmokeTest) {
-  $QueuePath = Join-Path $StateRoot "nightshift-queue.json"
-  @(
-    @{task_id="smoke-success"; mode="success"; done=$false},
-    @{task_id="smoke-fail"; mode="fail"; done=$false},
-    @{task_id="smoke-timeout"; mode="timeout"; done=$false}
-  ) | ConvertTo-Json -Depth 10 | Set-Content $QueuePath -Encoding UTF8
-  $TaskTimeoutSeconds = 1
-  $PollSeconds = 1
+function Route-With-Ziggy {
+  try {
+    & "$PSScriptRoot\ziggy.ps1" -CanonicalIndexPath $CanonicalIndexPath -QueuePath $QueuePath -StateRoot $StateRoot | Out-Null
+    return $true
+  } catch {
+    $commit = if ($env:GITHUB_SHA) { $env:GITHUB_SHA } else { try { (git rev-parse HEAD).Trim() } catch { "UNKNOWN" } }
+    $r = Write-Receipt @{
+      receipt_type="FAILURE_RECEIPT"; task_id="ZIGGY-ROUTING"; status="ESCALATED";
+      failure_class="ZIGGY_ROUTING_FAILURE"; detail=$_.Exception.Message; timestamp=(Get-Date -Format o);
+      exact_commit=$commit; authority_created=$false
+    }
+    Checkpoint $r
+    return $false
+  }
 }
 
 while ((Get-Date) -lt $deadline) {
   $task = Next-Task
   if (-not $task) {
-    if ($SmokeTest) { break }
-    Start-Sleep -Seconds $PollSeconds
-    continue
+    $routed = Route-With-Ziggy
+    if (-not $routed) { Start-Sleep -Seconds $PollSeconds; continue }
+    $task = Next-Task
+    if (-not $task) { Start-Sleep -Seconds $PollSeconds; continue }
   }
 
   $taskId = [string]$task.task_id
@@ -55,29 +60,22 @@ while ((Get-Date) -lt $deadline) {
   $detail = $null
 
   try {
-    if ($SmokeTest) {
-      if ($task.mode -eq "success") { $exit = 0 }
-      elseif ($task.mode -eq "fail") { $exit = 7 }
-      else { Start-Sleep -Seconds 2; $exit = $null }
-      if ($task.mode -eq "timeout") { $failureClass = "TASK_TIMEOUT" }
-      elseif ($exit -ne 0) { $failureClass = "NONZERO_EXIT"; $detail = "ExitCode=$exit" }
-      else { $status = "GREEN" }
+    if (-not $task.script) { throw "Task missing script" }
+    $script = Resolve-Path ([string]$task.script)
+    $out = Join-Path $logDir "$taskId.out.log"
+    $err = Join-Path $logDir "$taskId.err.log"
+    $args = @('-NoProfile','-ExecutionPolicy','Bypass','-File',$script.Path)
+    if ($task.arguments) { $args += @($task.arguments) }
+    $p = Start-Process powershell.exe -ArgumentList $args -RedirectStandardOutput $out -RedirectStandardError $err -PassThru
+    $finished = $p.WaitForExit($TaskTimeoutSeconds * 1000)
+    if (-not $finished) {
+      taskkill.exe /PID $p.Id /T /F | Out-Null
+      $failureClass = "TASK_TIMEOUT"
+    } elseif ($p.ExitCode -ne 0) {
+      $failureClass = "NONZERO_EXIT"
+      $detail = "ExitCode=$($p.ExitCode)"
     } else {
-      if (-not $task.script) { throw "Task missing script" }
-      $script = Resolve-Path ([string]$task.script)
-      $out = Join-Path $logDir "$taskId.out.log"
-      $err = Join-Path $logDir "$taskId.err.log"
-      $args = @('-NoProfile','-ExecutionPolicy','Bypass','-File',$script.Path)
-      if ($task.arguments) { $args += @($task.arguments) }
-      $p = Start-Process powershell.exe -ArgumentList $args -RedirectStandardOutput $out -RedirectStandardError $err -PassThru
-      $finished = $p.WaitForExit($TaskTimeoutSeconds * 1000)
-      if (-not $finished) {
-        taskkill.exe /PID $p.Id /T /F | Out-Null
-        $failureClass = "TASK_TIMEOUT"
-      } elseif ($p.ExitCode -ne 0) {
-        $failureClass = "NONZERO_EXIT"
-        $detail = "ExitCode=$($p.ExitCode)"
-      } else { $status = "GREEN" }
+      $status = "GREEN"
     }
   } catch {
     $failureClass = "UNHANDLED_EXCEPTION"
@@ -94,14 +92,20 @@ while ((Get-Date) -lt $deadline) {
   Checkpoint $r
 
   $queue = @(Get-Content $QueuePath -Raw | ConvertFrom-Json)
-  foreach ($x in $queue) { if ($x.task_id -eq $taskId) { $x.done = $true } }
-  $queue | ConvertTo-Json -Depth 20 | Set-Content $QueuePath -Encoding UTF8
+  foreach ($x in $queue) {
+    if ($x.task_id -eq $taskId) {
+      $x.done = $true
+      $x.final_status = $status
+    }
+  }
+  $queue | ConvertTo-Json -Depth 30 | Set-Content $QueuePath -Encoding UTF8
 }
 
+$commit = if ($env:GITHUB_SHA) { $env:GITHUB_SHA } else { try { (git rev-parse HEAD).Trim() } catch { "UNKNOWN" } }
 $r = Write-Receipt @{
   receipt_type="SHIFT_RECEIPT"; task_id="night-shift"; status="SHIFT_COMPLETE";
   timestamp=(Get-Date -Format o); started_at=$start.ToString("o"); ended_at=(Get-Date -Format o);
-  exact_commit=($(if ($env:GITHUB_SHA){$env:GITHUB_SHA}else{"UNKNOWN"})); authority_created=$false
+  exact_commit=$commit; authority_created=$false
 }
 Checkpoint $r
 & "$PSScriptRoot\build-today-console.ps1" -ReceiptDir $receiptDir -OutputPath (Join-Path $StateRoot "today-console.json") | Out-Null
