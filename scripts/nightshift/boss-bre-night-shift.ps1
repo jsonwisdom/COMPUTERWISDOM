@@ -95,7 +95,11 @@ while ((Get-Date) -lt $deadline) {
   foreach ($x in $queue) {
     if ($x.task_id -eq $taskId) {
       $x.done = $true
-      $x.final_status = $status
+      if ($x.PSObject.Properties.Name -contains "final_status") {
+        $x.final_status = $status
+      } else {
+        $x | Add-Member -NotePropertyName "final_status" -NotePropertyValue $status
+      }
     }
   }
   $queue | ConvertTo-Json -Depth 30 | Set-Content $QueuePath -Encoding UTF8
