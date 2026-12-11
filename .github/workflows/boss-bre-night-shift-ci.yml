@@ -1,0 +1,28 @@
+name: Boss Bre Night Shift CI
+
+on:
+  pull_request:
+    paths:
+      - "scripts/nightshift/**"
+      - "tests/boss-bre-night-shift-smoke.ps1"
+      - ".github/workflows/boss-bre-night-shift-ci.yml"
+  push:
+    branches:
+      - boss-bre-night-shift-ci-v1
+    paths:
+      - "scripts/nightshift/**"
+      - "tests/boss-bre-night-shift-smoke.ps1"
+      - ".github/workflows/boss-bre-night-shift-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  powershell-night-shift:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Boss Bre night-shift smoke test
+        shell: pwsh
+        run: ./tests/boss-bre-night-shift-smoke.ps1
