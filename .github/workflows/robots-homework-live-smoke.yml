@@ -23,13 +23,13 @@ jobs:
           errors=[]
           for n in range(5):
               try:
-                  with urllib.request.urlopen(base+'/',timeout=15) as r:
+                  with urllib.request.urlopen(urllib.request.Request(base+'/',headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36','Accept':'text/html,application/xhtml+xml'}),timeout=15) as r:
                       remote=r.read()
                       assert r.status==200, f'HTTP {r.status}'
                       assert r.headers.get('Content-Type','').startswith('text/html')
                   assert remote==local, 'Remote HTML does not match pinned source bytes'
                   assert b'GET SHIT DONE' in remote, 'GSD button missing'
-                  with urllib.request.urlopen(base+'/healthz',timeout=15) as r:
+                  with urllib.request.urlopen(urllib.request.Request(base+'/healthz',headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36','Accept':'application/json'}),timeout=15) as r:
                       status=json.load(r)
                       assert r.status==200
                   assert status['status']=='ok' and status['authority'] is False
