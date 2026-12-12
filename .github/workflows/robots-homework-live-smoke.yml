@@ -17,7 +17,7 @@ jobs:
       - name: Verify the public Cloudflare page matches the GitHub source byte-for-byte
         run: |
           python3 - <<'PY'
-          import hashlib,json,pathlib,time,urllib.request
+          import hashlib,json,pathlib,time,urllib.request,urllib.error
           base='https://robots-homework-silicon-001.jaywisdom44.workers.dev'
           local=pathlib.Path('sites/robots-homework-silicon-001/index.html').read_bytes()
           errors=[]
@@ -40,7 +40,9 @@ jobs:
                   print('Health:',json.dumps(status,sort_keys=True))
                   break
               except Exception as e:
-                  errors.append(str(e))
+                  details=(e.read(1200).decode('utf-8','replace') if isinstance(e,urllib.error.HTTPError) else '')
+                  errors.append(str(e)+' '+details)
+                  print('HTTP probe:',str(e),'headers:',str(getattr(e,'headers',''))[:1200],'body:',details[:1200],flush=True)
                   if n==4:raise RuntimeError('Live smoke failed: '+'; '.join(errors[-3:]))
                   time.sleep(3)
           PY
