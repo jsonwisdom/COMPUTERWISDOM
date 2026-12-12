@@ -1,0 +1,19 @@
+name: LMFAO67 Kernel Homework
+on:
+  pull_request:
+    paths:
+      - 'scripts/kernel/lmfao67_human_receipt_v0_1.py'
+      - 'tests/test_lmfao67_human_receipt_v0_1.py'
+      - '.github/workflows/lmfao67-kernel-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual-python-homework:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Display Python version
+        run: python3 --version
+      - name: Run exact LMFAO67 Python kernel tests (not a placeholder)
+        run: python3 -m unittest discover -s tests -p 'test_lmfao67_human_receipt_v0_1.py' -v
