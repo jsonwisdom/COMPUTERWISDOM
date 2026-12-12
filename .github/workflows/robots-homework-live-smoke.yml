@@ -29,11 +29,12 @@ jobs:
                       assert r.headers.get('Content-Type','').startswith('text/html')
                   assert remote==local, 'Remote HTML does not match pinned source bytes'
                   assert b'GET SHIT DONE' in remote, 'GSD button missing'
+                  assert b'id="ens-discovery"' in remote and b'computerwisdom.eth' in remote
                   with urllib.request.urlopen(urllib.request.Request(base+'/healthz',headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36','Accept':'application/json'}),timeout=15) as r:
                       status=json.load(r)
                       assert r.status==200
                   assert status['status']=='ok' and status['authority'] is False
-                  assert status['git_commit']=='9c57f6e3c63f60615824ca9d0083d0330cd6bc42'
+                  assert status['git_commit']=='219acc50a7263062a3ace4795f1f72b7f4b155f1'
                   print('PUBLIC HTTP PASS: HTTP 200, bytes match, GSD present, healthz valid')
                   print('HTML bytes:',len(remote))
                   print('SHA256:',hashlib.sha256(remote).hexdigest())
