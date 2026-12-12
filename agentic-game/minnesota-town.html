@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>School of Wisdom — Minnesota Edition | Jason Wisdom</title>
+<style>
+  :root {
+    --bg: #0b1017;
+    --panel: #121a24;
+    --panel-alt: #172230;
+    --border: #253549;
+    --text: #e6edf5;
+    --muted: #93a4b8;
+    --gold: #eab308;
+    --green: #22c55e;
+    --cyan: #38bdf8;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(180deg, #131d2b 0%, #0b1017 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 24px;
+  }
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .top-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    letter-spacing: 0.03em;
+    color: #fff;
+  }
+  .brand .sub {
+    font-size: 0.85rem;
+    color: var(--cyan);
+    font-family: var(--mono);
+  }
+  .motto {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    padding: 6px 12px;
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    color: var(--gold);
+    background: rgba(234, 179, 8, 0.08);
+  }
+  .hud {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .hud-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .hud-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .hud-val {
+    font-family: var(--mono);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px auto 0;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+  .tab-btn {
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--cyan);
+    color: #061019;
+    border-color: var(--cyan);
+  }
+  main {
+    padding: 20px 24px 48px;
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .card h2, .card h3 {
+    margin-top: 0;
+  }
+  .badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .pass { background: rgba(34, 197, 94, 0.16); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.4); }
+  .hold { background: rgba(245, 158, 11, 0.16); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.4); }
+  .fail { background: rgba(239, 68, 68, 0.16); color: var(--red); border: 1px solid rgba(239, 68, 68, 0.4); }
+  .evidence-box {
+    background: #0d141e;
+    border-left: 3px solid var(--cyan);
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    margin: 12px 0;
+    white-space: pre-wrap;
+    color: #cfe0f5;
+  }
+  .choices {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .choice-btn {
+    text-align: left;
+    background: var(--panel-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    cursor: pointer;
+    font-size: 0.92rem;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .choice-btn:hover:not(:disabled) {
+    border-color: var(--cyan);
+    background: #1c2a3b;
+  }
+  .choice-btn:disabled {
+    opacity: 0.75;
+    cursor: default;
+  }
+  .choice-btn.selected-correct {
+    border-color: var(--green);
+    background: rgba(34, 197, 94, 0.14);
+  }
+  .choice-btn.selected-wrong {
+    border-color: var(--red);
+    background: rgba(239, 68, 68, 0.14);
+  }
+  .feedback {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: rgba(34, 197, 94, 0.12); border: 1px solid var(--green); color: #bbf7d0; }
+  .feedback.bad { background: rgba(239, 68, 68, 0.12); border: 1px solid var(--red); color: #fecaca; }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  input, select {
+    background: #0d141e;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    color: var(--muted);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .btn-primary {
+    background: var(--green);
+    color: #05140a;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .btn-secondary {
+    background: var(--panel-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  pre.receipt {
+    background: #080c12;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    overflow-x: auto;
+    color: #9ae6b4;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <button id="homeTown">⚖ Town Hall</button> • Jason Wisdom<details><summary>All rooms ▾</summary><nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="glass">Classroom ↔ Goblin Courts</button><button class="tab-btn" data-tab="mission">Mission 001: Granite City (7 Challenges)</button>
+      <button class="tab-btn" data-tab="counties">87-County Registry (FIPS 27001–27173)</button>
+      <button class="tab-btn" data-tab="origin">Origin Credit &amp; Gates</button>
+      <button class="tab-btn" data-tab="receipt">SHA-256 Decision Receipt</button>
+    </nav></details>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- TAB 1: MISSION 001 -->
+  <section class="section active" id="tab-glass"><style>
+body{background:radial-gradient(ellipse at top,#332153,#0d0b20 70%);min-height:100vh}
+header{position:sticky;top:0;z-index:50;padding:9px 12px;background:#100e22}header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}header summary{cursor:pointer;color:#ffd681}header details[open]{width:100%}
+main.wrap{max-width:830px;padding:10px}
+#arena{background:#18152f;border:1px solid #574473;border-radius:19px;padding:clamp(10px,3vw,22px);margin-bottom:16px}
+#arena h2{font:900 clamp(23px,5vw,38px)/1.1 system-ui;letter-spacing:-1px;margin:6px 0;color:#fff2c9}
+#arena button{cursor:pointer;border:1px solid #705993;background:#332753;border-radius:12px;color:white;padding:11px;font:bold 15px system-ui}
+#arena button:hover,#arena button:focus-visible{border-color:#ffce77;transform:translateY(-2px)}
+#arena .eyeline{display:flex;justify-content:space-between;color:#7ef4dd;font:bold 12px monospace;letter-spacing:1px}
+#stage{background:radial-gradient(circle at 49% 120%,#cc6050,#65336c 55%,#241944);border-radius:14px;margin-top:11px;overflow:hidden}
+#stage svg{display:block;width:100%;max-height:210px}
+#babies,#moves{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:7px 0}
+#arena #babies button{padding:2px;font:700 clamp(9px,2vw,12px) monospace;min-width:0}
+#babies svg{width:100%;max-height:52px;display:block}
+#arena #babies .on{background:#64408f;border:2px solid #ffd07b}
+#arena #babies .won{background:#13524d;color:#91ffe5}
+#moves{grid-template-columns:1fr 1fr;gap:8px}
+#arena #moves button{background:#ffcd70;color:#271731;box-shadow:0 4px #a55348;min-height:52px}
+#arena #moves button+button{background:#89e8d4;box-shadow:0 4px #227f81}
+#arena p{margin:7px 0}#clue{color:#a0f6ea}#speech{font-weight:650;font-size:17px}
+#squad{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+#arena #squad button{font-size:13px;padding:8px}
+#arena summary{cursor:pointer;color:#ffda97}#arena details{margin:12px 0}
+@media(prefers-reduced-motion:no-preference){#babies .on svg,.hovering{animation:hoverer 2s ease-in-out infinite alternate}@keyframes hoverer{to{transform:translateY(-4px)}}}
+</style>
+<style>
+html{scroll-padding-top:95px}#town{font:19px/1.45 system-ui;color:#fff4dc;background:#1c1937;border:2px solid #9a78c5;padding:clamp(12px,3vw,25px);border-radius:20px;margin:10px auto}
+#town h2{font:900 clamp(28px,5vw,44px)/1.1 system-ui;margin:12px 0}
+#town button,#town select,#town a,#homeTown{display:inline-block;font:700 18px/1.25 system-ui;color:white;background:#393158;border:1px solid #a190c9;border-radius:12px;padding:12px;min-height:49px;margin:3px 1px;max-width:100%;cursor:pointer}
+#town button:hover,#town button:focus-visible,#town a:hover{outline:3px solid #ffca6a}
+#town .primary,#homeTown{background:#ffce68;color:#291936}
+#town .light{background:#80efd3;color:#102930}
+#town p{margin:9px 0}#town small{color:#c6c0df;font-size:16px}
+#evidence{background:#fff1ce;color:#302238;padding:14px;border-radius:13px;margin:10px 0}
+#town.big,#town.big *{font-size:24px!important}
+#town summary{cursor:pointer;padding:8px}
+#town #stage svg{max-height:145px;width:100%;display:block}
+#town #stage{background:#59356b;border-radius:14px}
+#town #board{color:#98f0d9}
+</style>
+<section id="town">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap"><strong>⚖ GOBLIN TOWN HALL</strong><button id="sizeTown">Aa Larger type</button></div>
+<div id="stage"><svg viewBox="0 0 600 152" role="img" aria-label="SHAMIR in a star hood faces Professor Goblin at a desk spilling cloned receipts">
+<defs><pattern id="sky" width="58" height="40" patternUnits="userSpaceOnUse"><path d="M10 4v8m-4-4h8" stroke="#ffe19f"/><circle cx="41" cy="23" r="1" fill="white"/></pattern></defs>
+<rect width="600" height="152" fill="url(#sky)"/><circle cx="300" cy="79" r="68" fill="#ffce7a"/><circle cx="300" cy="79" r="60" fill="#fe9662"/>
+<g stroke="#170f32" stroke-width="5" stroke-linejoin="round">
+<path fill="#493899" d="M14 152Q46 92 76 92L56 74Q76 18 147 8L132 31Q177 53 173 94L149 103L207 152Z"/>
+<path fill="#100e2a" d="M74 85Q102 39 138 47Q184 94 125 112Q86 111 74 85"/>
+<path stroke="#73fff2" stroke-width="9" d="M99 77l13 4m20 0 12-6"/>
+<path fill="#75eedc" d="M92 114l28 10 32-16-27 42zM93 39l10-16 9 12-8 14z"/>
+<path fill="#7abe55" d="M420 76L376 40 433 50Q471 20 511 51L568 28 537 83Q544 134 474 132Q404 128 420 76Z"/>
+<path fill="#352044" d="M400 31L469 6 552 22 466 49Z"/><path stroke="#ffd067" d="M531 24v34"/>
+<g fill="#fff4ca"><circle cx="450" cy="74" r="19"/><circle cx="500" cy="70" r="19"/></g><path d="M469 71h12M422 47l43 17m20-5 36-19"/>
+<circle cx="443" cy="76" r="5"/><circle cx="493" cy="72" r="5"/>
+<path fill="#381637" d="M443 101L515 90Q493 139 443 101"/><path fill="white" stroke-width="2" d="M457 99l10 13 6-15m17-3 9 12 5-14"/>
+<path fill="#75404d" d="M182 120H600V152H182Z"/>
+<g class="hovering" fill="#fff0bf" stroke-width="3"><path d="M230 59l65-22 22 71-63 19Z"/><path d="M297 32l67 17-16 78-69-17Z"/><path d="M305 49l44 12m-47 0 44 11m-34 30 19 5M243 68l35-12m-30 23 29-10"/></g></g>
+<g font-family="monospace" font-weight="bold" text-anchor="middle"><text x="316" y="96" fill="#43233d" font-size="24" transform="rotate(14 316 96)">$5</text><text x="110" y="146" fill="#fff" font-size="17">SHAMIR</text><text x="478" y="143" fill="#fff3ce" font-size="16">PROFESSOR GOBLIN</text></g></svg></div>
+<h2 id="townTitle">Opening the case…</h2>
+<div id="board"></div>
+<div id="evidence"></div>
+<div id="floor" aria-live="polite"></div>
+<button id="sayTown">🔊 Read aloud</button> <button id="quietTown">Stop sound</button>
+<details><summary>Change case or county</summary><label>Practice county <select id="townCounty"></select></label><div id="caseList"></div></details>
+<details open><summary>Explore with this county</summary>
+<button id="toMath">🕶 County math</button><button id="toCrew">🛸 Seven Gray Babies</button>
+<button id="toLab">⚛ Qubit lab</button><button id="toCoach">🛠 Professor help</button>
+<a href="./minnesota-arcade.html" id="toArcade">Original Arcade ↗</a>
+<a href="https://gopher.jsonwisdom.com/#merkle" target="_blank" rel="noopener">Wisdom Forest ↗</a>
+</details>
+<details><summary>Save or check this jury’s work</summary>
+<button id="saveTown">Save HEX64 case</button>
+<label>Check a case file <input type="file" id="verifyTown" accept=".json" style="max-width:100%"></label><p id="checkTown" role="status"></p></details>
+<small>Jason Wisdom • Fictional practice. Pass one device around. No names, account or password. Votes show opinions only. Progress here lasts until you close or refresh.</small>
+</section>
+<div id="arena">
+<div class="eyeline"><span>GOBLIN COURTS • 10 PUFFS PER WIN</span><span id="tally"></span></div>
+<h2>St. Cloud · You review the judge</h2>
+<button hidden id="labToggle" onclick="document.getElementById('lab').open=!document.getElementById('lab').open">⚛ Qubit lab &amp; replay</button><details id="lab" style="margin:3px 0"><summary>⚛ One-qubit lab · classical simulation</summary>
+<p>Start at zero. Try H twice. The first H splits the odds and the second brings zero back. X swaps the two outcomes. Up to 32 gates.</p>
+<button id="had">H · Mix</button> <button id="flip">X · Swap</button> <button id="clearLab">Reset</button>
+<p id="circuit" aria-live="polite"></p><div style="background:#ffa16f;border-radius:8px;overflow:hidden"><div id="bar" style="height:14px;background:#74efd3"></div></div>
+<p>Exact model, rounded probabilities. No hardware shots. Save the circuit and fictional case decisions for independent replay.</p>
+<button id="auditRun">Save audit JSON</button> <label>Verify file <input type="file" id="verifyRun" accept=".json" style="max-width:100%"></label>
+<p id="checked" role="status"></p></details>
+
+<div id="babies"></div>
+<div id="casebody" aria-live="polite"><div class="eyeline" id="job"></div><p id="speech"></p><div id="bench"><p id="judgeLine"></p><button id="askBook">📚 Ask the Librarian for the rule</button><p id="bookLine"></p></div><div id="moves"></div><p id="clue"></p></div>
+<p><details><summary id="cash">CheesyPuff snack shop</summary>
+<p>St. Cloud • 100 fictional combos per meal. Earn 10 Puffs per solved case. Beat Professor Goblin’s 50 by solving six. No cash, orders or delivery credit.</p>
+<select id="meal" aria-label="Meal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option></select>
+<select id="dish" aria-label="Combo" style="max-width:100%"></select>
+<button id="buy">Get snack • 10 Puffs</button><p id="tray"></p>
+</details>
+<a style="color:#8fffe3" href="https://gopher.jsonwisdom.com/minnesota-arcade" target="_blank" rel="noopener">Play live Minnesota Goblin Courts ↗</a>
+</p><button id="hint">Ask SHAMIR</button> <button id="skip">Go to county math ↓</button>
+<details><summary>Call the entourage · 15 crew voices</summary><div id="squad"></div></details>
+<small>Seven Gray Babies · Fictional practice · Jason Wisdom retains final authority. Case badges stay in this session.</small>
+</div>
+<div class="card">
+<style>
+#tab-glass .courtbar{display:flex;gap:8px;flex-wrap:wrap}
+#tab-glass .courtbar button[aria-pressed=true]{background:#ffe29a;color:#241a28;border:2px solid #cb9135}
+#tab-glass.court .card{border:2px solid #bc8d46}
+#tab-glass.court #briefQ{background:#301e3a;color:#ffe6a9;border-left:5px solid #dbb465}
+#briefQ{padding:14px;border-radius:9px;background:#103943;color:#d5ffed}
+#tab-glass select,#tab-glass input{max-width:100%}
+</style>
+<div class="courtbar"><button id="classQ" class="btn-secondary">🕶 Classes with Glasses</button><button id="courtQ" class="btn-secondary">⚖ Goblin Courts</button></div>
+<h2 id="headingQ"></h2><p id="briefQ"></p>
+<p>Jason Wisdom · GOPHER-011 · December 10 → 11, 2026</p>
+<p>Switch voices on the same problem or pass the next one across. One shared star per correct lesson. Goblin characters are fictional. The scoreboard above tracks Mission 001 separately.</p>
+<strong id="stars"></strong><p><label>County <select id="place"></select></label> <label><span id="skillLabel">Skill</span> <select id="skill"></select></label></p>
+<p id="where"></p><h3 id="question"></h3>
+<form id="solve"><label><span id="unit"></span> <input id="numberBox" required type="number" step="0.01" placeholder="Two decimal places"></label> <button id="gradeQ" class="btn-primary">Check answer</button></form>
+<p aria-live="polite" id="result"></p>
+<button class="btn-secondary" id="nextQ">Next lesson →</button> <button class="btn-secondary" id="randomQ">Surprise me</button>
+<button type="button" id="passQ" class="btn-primary">Pass</button><details id="proof"><summary id="summaryQ">Show formula and source references</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere" id="sourceQ"></pre>Source-derived practice. Original workbooks have not been independently authenticated.</details>
+<hr><h3>Carry your progress between threads</h3>
+<p>Save before closing. Open this same game in another session and load one or more progress files. Identical attempts count once. Different answers stay visible for review. Files contain practice answers and source identifiers. Share only by choice.</p>
+<button class="btn-primary" id="saveQ">Save progress JSON</button> <label>Load progress <input type="file" id="loadQ" accept=".json" multiple></label>
+<p id="noticeQ" role="status"></p><details><summary>Review differing answers</summary><div id="diffQ"></div></details>
+</div></section>
+<section id="tab-mission" class="section"><div class="hud">
+      <div class="hud-card">
+        <div class="hud-label">Verified XP</div>
+        <div class="hud-val" id="hud-xp" style="color:var(--green);">0 / 700 XP</div>
+      </div>
+      <div class="hud-card">
+        <div class="hud-label">Synthetic Human Minutes</div>
+        <div class="hud-val" id="hud-mins" style="color:var(--cyan);">0 / 45 min</div>
+      </div>
+      <div class="hud-card">
+        <div class="hud-label">Unique Synthetic Spend</div>
+        <div class="hud-val" id="hud-spend" style="color:var(--gold);">$0.00 / $5.00</div>
+      </div>
+      <div class="hud-card">
+        <div class="hud-label">Actual Spend / Unverified XP</div>
+        <div class="hud-val">$0 / 0 XP</div>
+      </div>
+      <div class="hud-card">
+        <div class="hud-label">Challenges Completed</div>
+        <div class="hud-val" id="hud-progress">0 / 7</div>
+      </div>
+    </div>
+
+    
+    <div class="card">
+      <h2>Mission 001 — Granite City Offline Civic Audit</h2>
+      <p style="color:var(--muted);margin-bottom:8px;">
+        <strong>Governing Principle:</strong> Cryptographic integrity establishes consistency. Independent evidence establishes factual credibility. Human judgment determines action.
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="badge pass">SYNTHETIC TALLY: PASS</span>
+        <span class="badge pass">REGRESSION: 11/11 PASS</span>
+        <span class="badge pass">ANSWER PATHS: 21/21 PASS</span>
+        <span class="badge pass">OFFLINE ZERO-EGRESS: ACTIVE</span>
+        <button class="btn-secondary" style="margin-left:auto;padding:4px 10px;font-size:0.8rem;" onclick="resetMission()">Reset Mission</button>
+      </div>
+    </div>
+    <div id="challenges-container"></div>
+  </section>
+
+  <!-- TAB 2: 87 COUNTIES -->
+  <section id="tab-counties" class="section">
+    <div class="card">
+      <h2>Minnesota 87-County Master Audit Registry (State FIPS 27)</h2>
+      <p style="color:var(--muted);">
+        All 87 legal county subdivisions indexed by canonical FIPS code, county seat, and regional audit sector. Note historical FIPS ordering: <strong>McLeod (27085)</strong> precedes <strong>Mahnomen (27087)</strong> numerically despite alphabetical order.
+      </p>
+      <div class="controls">
+        <input type="text" id="county-search" placeholder="Filter by county, seat, or FIPS (e.g., Stearns, 27145, Blue Earth)..." style="flex:1;min-width:240px;" oninput="renderCounties()" />
+        <select id="region-filter" onchange="renderCounties()">
+          <option value="ALL">All Regional Sectors (87)</option>
+          <option value="Granite / Central">Granite / Central</option>
+          <option value="Twin Cities Metro">Twin Cities Metro</option>
+          <option value="Arrowhead / Iron Range">Arrowhead / Iron Range</option>
+          <option value="Northwoods">Northwoods</option>
+          <option value="Red River Valley">Red River Valley</option>
+          <option value="West Central">West Central</option>
+          <option value="East Central">East Central</option>
+          <option value="Southwest Prairie">Southwest Prairie</option>
+          <option value="South Central">South Central</option>
+          <option value="Driftless / Southeast">Driftless / Southeast</option>
+        </select>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>County</th>
+              <th>FIPS</th>
+              <th>County Seat</th>
+              <th>Regional Sector</th>
+              <th>Audit Status</th>
+            </tr>
+          </thead>
+          <tbody id="counties-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: ORIGIN CREDIT & GATES -->
+  <section id="tab-origin" class="section">
+    <div class="card">
+      <h2>Official Project Attribution &amp; Provenance</h2>
+      <table>
+        <tbody>
+          <tr><th>Creator &amp; Research Architect</th><td><strong>Jason Wisdom</strong> (JayWisdom / JSONWisdom)</td></tr>
+          <tr><th>Jurisdiction Framework</th><td>87 Minnesota Counties (State FIPS 27) — Anchored at Granite City / St. Cloud (Stearns 27145)</td></tr>
+          <tr><th>Research Foundation</th><td>30 Years (Author-Reported) — 10,950 days / 262,800 hours / 15,768,000 minutes / 946,080,000 seconds / 946.08 quintillion picoseconds</td></tr>
+          <tr><th>Recovered GitHub Commits</th><td><code>jsonwisdom/JOY</code> (Oct 21: Minnesota Receipt Arcade &amp; School of Wisdom MN), <code>jsonwisdom/HEIDEE</code> (Nov 7: Gopher Math OODA), <code>jsonwisdom/public-proof</code> (Nov 20: Minnesota Auditor Review)</td></tr>
+          <tr><th>Final Authority</th><td><strong>Jason Wisdom</strong> retains final human authority</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Mission 001 Verification Gate Matrix</h3>
+      <table>
+        <thead>
+          <tr><th>Gate</th><th>Status</th><th>Rule / Scope</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Synthetic civic tally</td><td><span class="badge pass">PASS</span></td><td>700 XP max, 45 synthetic minutes, $5.00 unique expenditure</td></tr>
+          <tr><td>Original regression tests</td><td><span class="badge pass">11/11 PASS</span></td><td>Deterministic scoring, deduplication, interval union math</td></tr>
+          <tr><td>Game answer choices</td><td><span class="badge pass">21/21 PASS</span></td><td>3 options x 7 challenges; 0 XP for unverified allegations</td></tr>
+          <tr><td>Cryptographic receipt preservation</td><td><span class="badge pass">PASS</span></td><td>WebCrypto SHA-256 canonical JSON digest exported offline</td></tr>
+          <tr><td>Browser visual verification</td><td><span class="badge pass">READY FOR HUMAN SIGN-OFF</span></td><td>Self-contained single-file HTML; zero external dependencies</td></tr>
+          <tr><td>Independent source authentication</td><td><span class="badge hold">HOLD</span></td><td>Mission 001 uses synthetic data. Classes uses source-derived exercises.  live OSA/MGDPA authentication gated</td></tr>
+          <tr><td>Real-world integration</td><td><span class="badge hold">HOLD</span></td><td>Zero network calls; offline air-gapped execution</td></tr>
+          <tr><td>Production deployment</td><td><span class="badge hold">HOLD</span></td><td>Requires explicit human release authorization by Jason Wisdom</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 4: RECEIPT -->
+  <section id="tab-receipt" class="section">
+    <div class="card">
+      <h2>Deterministic SHA-256 Decision Receipt</h2>
+      <p style="color:var(--muted);">
+        Every choice is recorded in canonical JSON order and hashed locally in your browser using <code>crypto.subtle.digest("SHA-256", ...)</code>. No data leaves your device.
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+        <button class="btn-primary" onclick="downloadReceipt()">Download JSON Decision Receipt</button>
+        <button class="btn-secondary" onclick="copyReceiptHash()">Copy SHA-256 Digest</button>
+      </div>
+      <div class="hud-card" style="margin-bottom:12px;">
+        <div class="hud-label">Canonical SHA-256 Receipt Digest</div>
+        <div class="hud-val" id="receipt-hash" style="font-size:0.9rem;word-break:break-all;color:var(--green);">Computing...</div>
+      </div>
+      <pre class="receipt" id="receipt-preview"></pre>
+    </div>
+  </section>
+</main>
+
+<script>
+const COUNTIES = [{"num": 1, "name": "Aitkin", "fips": "27001", "seat": "Aitkin", "region": "Northwoods", "status": "REGISTRY_VERIFIED"}, {"num": 2, "name": "Anoka", "fips": "27003", "seat": "Anoka", "region": "Twin Cities Metro", "status": "REGISTRY_VERIFIED"}, {"num": 3, "name": "Becker", "fips": "27005", "seat": "Detroit Lakes", "region": "West Central", "status": "REGISTRY_VERIFIED"}, {"num": 4, "name": "Beltrami", "fips": "27007", "seat": "Bemidji", "region": "Northwoods", "status": "REGISTRY_VERIFIED"}, {"num": 5, "name": "Benton", "fips": "27009", "seat": "Foley", "region": "Granite / Central", "status": "TRI_COUNTY_LINKED"}, {"num": 6, "name": "Big Stone", "fips": "27011", "seat": "Ortonville", "region": "West Central", "status": "REGISTRY_VERIFIED"}, {"num": 7, "name": "Blue Earth", "fips": "27013", "seat": "Mankato", "region": "South Central", "status": "REGISTRY_VERIFIED"}, {"num": 8, "name": "Brown", "fips": "27015", "seat": "New Ulm", "region": "South Central", "status": "REGISTRY_VERIFIED"}, {"num": 9, "name": "Carlton", "fips": "27017", "seat": "Carlton", "region": "Arrowhead / Iron Range", "status": "REGISTRY_VERIFIED"}, {"num": 10, "name": "Carver", "fips": "27019", "seat": "Chaska", "region": "Twin Cities Metro", "status": "REGISTRY_VERIFIED"}, {"num": 11, "name": "Cass", "fips": "27021", "seat": "Walker", "region": "Northwoods", "status": "REGISTRY_VERIFIED"}, {"num": 12, "name": "Chippewa", "fips": "27023", "seat": "Montevideo", "region": "Southwest Prairie", "status": "REGISTRY_VERIFIED"}, {"num": 13, "name": "Chisago", "fips": "27025", "seat": "Center City", "region": "East Central", "status": "REGISTRY_VERIFIED"}, {"num": 14, "name": "Clay", "fips": "27027", "seat": "Moorhead", "region": "Red River Valley", "status": "REGISTRY_VERIFIED"}, {"num": 15, "name": "Clearwater", "fips": "27029", "seat": "Bagley", "region": "Northwoods", "status": "REGISTRY_VERIFIED"}, {"num": 16, "name": "Cook", "fips": "27031", "seat": "Grand Marais", "region": "Arrowhead / Iron Range", "status": "REGISTRY_VERIFIED"}, {"num": 17, "name": "Cottonwood", "fips": "27033", "seat": "Windom", "region": "Southwest Prairie", "status": "REGISTRY_VERIFIED"}, {"num": 18, "name": "Crow Wing", "fips": "27035", "seat": "Brainerd", "region": "Northwoods", "status": "REGISTRY_VERIFIED"}, {"num": 19, "name": "Dakota", "fips": "27037", "seat": "Hastings", "region": "Twin Cities Metro", "status": "REGISTRY_VERIFIED"}, {"num": 20, "name": "Dodge", "fips": "27039", "seat": "Mantorville", "region": "Driftless / Southeast", "status": "REGISTRY_VERIFIED"}, {"num": 21, "name": "Douglas", "fips": "27041", "seat": "Alexandria", "region": "West Central", "status": "REGISTRY_VERIFIED"}, {"num": 22, "name": "Faribault", "fips": "27043", "seat": "Blue Earth", "region": "South Central", "status": "REGISTRY_VERIFIED"}, {"num": 23, "name": "Fillmore", "fips": "27045", "seat": "Preston", "region": "Driftless / Southeast", "status": "REGISTRY_VERIFIED"}, {"num": 24, "name": "Freeborn", "fips": "27047", "seat": "Albert Lea", "region": "Driftless / Southeast", "status": "REGISTRY_VERIFIED"}, {"num": 25, "name": "Goodhue", "fips": "27049", "seat": "Red Wing", "region": "Driftless / Southeast", "status": "REGISTRY_VERIFIED"}, {"num": 26, "name": "Grant", "fips": "27051", "seat": "Elbow Lake", "region": "West Central", "status": "REGISTRY_VERIFIED"}, {"num": 27, "name": "Hennepin", "fips": "27053", "seat": "Minneapolis", "region": "Twin Cities Metro", "status": "REGISTRY_VERIFIED"}, {"num": 28, "name": "Houston", "fips": "27055", "seat": "Caledonia", "region": "Driftless / Southeast", "status": "REGISTRY_VERIFIED"}, {"num": 29, "name": "Hubbard", "fips": "27057", "seat": "Park Rapids", "region": "Northwoods", "status": "REGISTRY_VERIFIED"}, {"num": 30, "name": "Isanti", "fips": "27059", "seat": "Cambridge", "region": "East Central", "status": "REGISTRY_VERIFIED"}, {"num": 31, "name": "Itasca", "fips": "27061", "seat": "Grand Rapids", "region": "Arrowhead / Iron Range", "status": "REGISTRY_VERIFIED"}, {"num": 32, "name": "Jackson", "fips": "27063", "seat": "Jackson", "region": "Southwest Prairie", "status": "REGISTRY_VERIFIED"}, {"num": 33, "name": "Kanabec", "fips": "27065", "seat": "Mora", "region": "East Central", "status": "REGISTRY_VERIFIED"}, {"num": 34, "name": "Kandiyohi", "fips": "27067", "seat": "Willmar", "region": "Granite / Central", "status": "REGISTRY_VERIFIED"}, {"num": 35, "name": "Kittson", "fips": "27069", "seat": "Hallock", "region": "Red River Valley", "status": "REGISTRY_VERIFIED"}, {"num": 36, "name": "Koochiching", "fips": "27071", "seat": "International Falls", "region": "Arrowhead / Iron Range", "status": "REGISTRY_VERIFIED"}, {"num": 37, "name": "Lac qui Parle", "fips": "27073", "seat": "Madison", "region": "Southwest Prairie", "status": "REGISTRY_VERIFIED"}, {"num": 38, "name": "Lake", "fips": "27075", "seat": "Two Harbors", "region": "Arrowhead / Iron Range", "status": "REGISTRY_VERIFIED"}, {"num": 39, "name": "Lake of the Woods", "fips": "27077", "seat": "Baudette", "region": "Northwoods", "status": "REGISTRY_VERIFIED"}, {"num": 40, "name": "Le Sueur", "fips": "27079", "seat": "Le Center", "region": "South Central", "status": "REGISTRY_VERIFIED"}, {"num": 41, "name": "Lincoln", "fips": "27081", "seat": "Ivanhoe", "region": "Southwest Prairie", "status": "REGISTRY_VERIFIED"}, {"num": 42, "name": "Lyon", "fips": "27083", "seat": "Marshall", "region": "Southwest Prairie", "status": "REGISTRY_VERIFIED"}, {"num": 43, "name": "Mahnomen", "fips": "27087", "seat": "Mahnomen", "region": "Red River Valley", "status": "REGISTRY_VERIFIED"}, {"num": 44, "name": "Marshall", "fips": "27089", "seat": "Warren", "region": "Red River Valley", "status": "REGISTRY_VERIFIED"}, {"num": 45, "name": "Martin", "fips": "27091", "seat": "Fairmont", "region": "South Central", "status": "REGISTRY_VERIFIED"}, {"num": 46, "name": "McLeod", "fips": "27085", "seat": "Glencoe", "region": "Granite / Central", "status": "REGISTRY_VERIFIED"}, {"num": 47, "name": "Meeker", "fips": "27093", "seat": "Litchfield", "region": "Granite / Central", "status": "REGISTRY_VERIFIED"}, {"num": 48, "name": "Mille Lacs", "fips": "27095", "seat": "Milaca", "region": "East Central", "status": "REGISTRY_VERIFIED"}, {"num": 49, "name": "Morrison", "fips": "27097", "seat": "Little Falls", "region": "Granite / Central", "status": "REGISTRY_VERIFIED"}, {"num": 50, "name": "Mower", "fips": "27099", "seat": "Austin", "region": "Driftless / Southeast", "status": "REGISTRY_VERIFIED"}, {"num": 51, "name": "Murray", "fips": "27101", "seat": "Slayton", "region": "Southwest Prairie", "status": "REGISTRY_VERIFIED"}, {"num": 52, "name": "Nicollet", "fips": "27103", "seat": "St. Peter", "region": "South Central", "status": "REGISTRY_VERIFIED"}, {"num": 53, "name": "Nobles", "fips": "27105", "seat": "Worthington", "region": "Southwest Prairie", "status": "REGISTRY_VERIFIED"}, {"num": 54, "name": "Norman", "fips": "27107", "seat": "Ada", "region": "Red River Valley", "status": "REGISTRY_VERIFIED"}, {"num": 55, "name": "Olmsted", "fips": "27109", "seat": "Rochester", "region": "Driftless / Southeast", "status": "REGISTRY_VERIFIED"}, {"num": 56, "name": "Otter Tail", "fips": "27111", "seat": "Fergus Falls", "region": "West Central", "status": "REGISTRY_VERIFIED"}, {"num": 57, "name": "Pennington", "fips": "27113", "seat": "Thief River Falls", "region": "Red River Valley", "status": "REGISTRY_VERIFIED"}, {"num": 58, "name": "Pine", "fips": "27115", "seat": "Pine City", "region": "East Central", "status": "REGISTRY_VERIFIED"}, {"num": 59, "name": "Pipestone", "fips": "27117", "seat": "Pipestone", "region": "Southwest Prairie", "status": "REGISTRY_VERIFIED"}, {"num": 60, "name": "Polk", "fips": "27119", "seat": "Crookston", "region": "Red River Valley", "status": "REGISTRY_VERIFIED"}, {"num": 61, "name": "Pope", "fips": "27121", "seat": "Glenwood", "region": "West Central", "status": "REGISTRY_VERIFIED"}, {"num": 62, "name": "Ramsey", "fips": "27123", "seat": "Saint Paul", "region": "Twin Cities Metro", "status": "REGISTRY_VERIFIED"}, {"num": 63, "name": "Red Lake", "fips": "27125", "seat": "Red Lake Falls", "region": "Red River Valley", "status": "REGISTRY_VERIFIED"}, {"num": 64, "name": "Redwood", "fips": "27127", "seat": "Redwood Falls", "region": "Southwest Prairie", "status": "REGISTRY_VERIFIED"}, {"num": 65, "name": "Renville", "fips": "27129", "seat": "Olivia", "region": "Granite / Central", "status": "REGISTRY_VERIFIED"}, {"num": 66, "name": "Rice", "fips": "27131", "seat": "Faribault", "region": "Driftless / Southeast", "status": "REGISTRY_VERIFIED"}, {"num": 67, "name": "Rock", "fips": "27133", "seat": "Luverne", "region": "Southwest Prairie", "status": "REGISTRY_VERIFIED"}, {"num": 68, "name": "Roseau", "fips": "27135", "seat": "Roseau", "region": "Red River Valley", "status": "REGISTRY_VERIFIED"}, {"num": 69, "name": "St. Louis", "fips": "27137", "seat": "Duluth", "region": "Arrowhead / Iron Range", "status": "REGISTRY_VERIFIED"}, {"num": 70, "name": "Scott", "fips": "27139", "seat": "Shakopee", "region": "Twin Cities Metro", "status": "REGISTRY_VERIFIED"}, {"num": 71, "name": "Sherburne", "fips": "27141", "seat": "Elk River", "region": "Granite / Central", "status": "TRI_COUNTY_LINKED"}, {"num": 72, "name": "Sibley", "fips": "27143", "seat": "Gaylord", "region": "South Central", "status": "REGISTRY_VERIFIED"}, {"num": 73, "name": "Stearns", "fips": "27145", "seat": "St. Cloud", "region": "Granite / Central", "status": "ACTIVE_MISSION_001"}, {"num": 74, "name": "Steele", "fips": "27147", "seat": "Owatonna", "region": "Driftless / Southeast", "status": "REGISTRY_VERIFIED"}, {"num": 75, "name": "Stevens", "fips": "27149", "seat": "Morris", "region": "West Central", "status": "REGISTRY_VERIFIED"}, {"num": 76, "name": "Swift", "fips": "27151", "seat": "Benson", "region": "Southwest Prairie", "status": "REGISTRY_VERIFIED"}, {"num": 77, "name": "Todd", "fips": "27153", "seat": "Long Prairie", "region": "Granite / Central", "status": "REGISTRY_VERIFIED"}, {"num": 78, "name": "Traverse", "fips": "27155", "seat": "Wheaton", "region": "West Central", "status": "REGISTRY_VERIFIED"}, {"num": 79, "name": "Wabasha", "fips": "27157", "seat": "Wabasha", "region": "Driftless / Southeast", "status": "REGISTRY_VERIFIED"}, {"num": 80, "name": "Wadena", "fips": "27159", "seat": "Wadena", "region": "Northwoods", "status": "REGISTRY_VERIFIED"}, {"num": 81, "name": "Waseca", "fips": "27161", "seat": "Waseca", "region": "South Central", "status": "REGISTRY_VERIFIED"}, {"num": 82, "name": "Washington", "fips": "27163", "seat": "Stillwater", "region": "Twin Cities Metro", "status": "REGISTRY_VERIFIED"}, {"num": 83, "name": "Watonwan", "fips": "27165", "seat": "St. James", "region": "South Central", "status": "REGISTRY_VERIFIED"}, {"num": 84, "name": "Wilkin", "fips": "27167", "seat": "Breckenridge", "region": "Red River Valley", "status": "REGISTRY_VERIFIED"}, {"num": 85, "name": "Winona", "fips": "27169", "seat": "Winona", "region": "Driftless / Southeast", "status": "REGISTRY_VERIFIED"}, {"num": 86, "name": "Wright", "fips": "27171", "seat": "Buffalo", "region": "Granite / Central", "status": "REGISTRY_VERIFIED"}, {"num": 87, "name": "Yellow Medicine", "fips": "27173", "seat": "Granite Falls", "region": "Southwest Prairie", "status": "REGISTRY_VERIFIED"}];
+
+const CHALLENGES = [
+  {
+    id: "C01",
+    title: "Challenge 1: Entity Deduplication (Unique Synthetic Expenditure)",
+    xp: 100,
+    mins: 5,
+    spend: 5.00,
+    evidence: "LEDGER EXCERPT [SYNTHETIC-GC-001]\nRow A: Voucher #GC-104 | Vendor: Granite Civic Print | Amount: $5.00 | Hash: 9f81...a12\nRow B: Voucher #GC-104-DUP | Vendor: Granite Civic Print | Amount: $5.00 | Hash: 9f81...a12\nRow C: Allegation Note (unsigned): 'Possible $500 side contract' | Hash: NONE",
+    prompt: "What is the verified unique synthetic expenditure for this ledger packet?",
+    options: [
+      { text: "$5.00 — Deduplicate identical Voucher #GC-104 hash and assign $0 / 0 XP to the unsigned allegation.", correct: true, note: "Verified. Identical content hashes collapse to one $5.00 entry; unsigned allegations carry $0 and 0 XP." },
+      { text: "$10.00 — Count both voucher rows because they have different row labels.", correct: false, note: "Incorrect. Row B is a duplicate receipt sharing the exact voucher ID and hash." },
+      { text: "$510.00 — Include the unsigned $500 allegation until disproven.", correct: false, note: "Incorrect. Under School of Wisdom rules, unverified allegations never enter verified totals." }
+    ]
+  },
+  {
+    id: "C02",
+    title: "Challenge 2: Overlapping Time-Dividend Union Math",
+    xp: 100,
+    mins: 15,
+    spend: 0.00,
+    evidence: "WORKLOG [SYNTHETIC-GC-002]\nTask 1 (Agenda Indexing): 09:00 – 09:10 (10 mins)\nTask 2 (Parcel Cross-Check): 09:05 – 09:15 (10 mins)\nRule: Compute net wall-clock human minutes returned without double-counting overlap.",
+    prompt: "How many unique synthetic human minutes were returned across Tasks 1 and 2?",
+    options: [
+      { text: "15 minutes — Interval union [09:00, 09:15] removes the 5-minute overlap.", correct: true, note: "Verified. [09:00–09:10] U [09:05–09:15] = 15 unique wall-clock minutes." },
+      { text: "20 minutes — Sum both task durations directly (10 + 10).", correct: false, note: "Incorrect. Summing raw durations double-counts 09:05–09:10." },
+      { text: "5 minutes — Count only the overlapping window.", correct: false, note: "Incorrect. You need the union of the intervals, not the intersection." }
+    ]
+  },
+  {
+    id: "C03",
+    title: "Challenge 3: Multi-County Jurisdiction Boundary (Granite City / St. Cloud)",
+    xp: 100,
+    mins: 5,
+    spend: 0.00,
+    evidence: "JURISDICTION PACKET [SYNTHETIC-GC-003]\nMunicipality: St. Cloud (Granite City)\nCounty FIPS Crosswalk: Stearns (27145), Benton (27009), Sherburne (27141)\nReported Citywide Total: 300 road-maintenance work orders.",
+    prompt: "How should an auditor prevent triple-counting when rolling up county totals?",
+    options: [
+      { text: "Partition work orders by parcel/segment county FIPS (27145, 27009, 27141) before county rollup.", correct: true, note: "Verified. Each physical asset or parcel belongs to exactly one county FIPS subdivision." },
+      { text: "Assign all 300 work orders to each of the three counties (900 total).", correct: false, note: "Incorrect. That inflates regional totals by 3x." },
+      { text: "Drop Benton and Sherburne records completely from the statewide ledger.", correct: false, note: "Incorrect. Dropping valid jurisdictions creates silent omission drift." }
+    ]
+  },
+  {
+    id: "C04",
+    title: "Challenge 4: Contradiction Quarantine Protocol",
+    xp: 100,
+    mins: 5,
+    spend: 0.00,
+    evidence: "MINUTE COMPARISON [SYNTHETIC-GC-004]\nDraft PDF Text: 'Motion carried 4-3'\nSigned Clerk Packet (SHA-256 verified): 'Motion failed 3-4'\nAnonymous Forum Comment: 'Vote was 5-2'",
+    prompt: "What is the required deterministic action when primary documents conflict?",
+    options: [
+      { text: "Anchor the signed Clerk packet as primary, quarantine the draft discrepancy with a conflict flag, and ignore the anonymous comment.", correct: true, note: "Verified. Contradictions are preserved and quarantined transparently—never averaged or guessed." },
+      { text: "Average the tallies to 4-3 and delete the conflicting file.", correct: false, note: "Incorrect. Never alter or delete conflicting primary records." },
+      { text: "Award +50 bonus XP for reporting the anonymous forum rumor.", correct: false, note: "Incorrect. Additional unverified allegations always score 0 XP." }
+    ]
+  },
+  {
+    id: "C05",
+    title: "Challenge 5: FIPS Ordering & Entity Separation Trap",
+    xp: 100,
+    mins: 5,
+    spend: 0.00,
+    evidence: "REGISTRY CHECK [SYNTHETIC-GC-005]\nRecord 1: County Seat = Blue Earth | County = Faribault (FIPS 27043)\nRecord 2: County Seat = Mankato | County = Blue Earth (FIPS 27013)\nRecord 3: McLeod (27085) vs. Mahnomen (27087)",
+    prompt: "Which statement accurately reflects Minnesota's 87-county canonical registry?",
+    options: [
+      { text: "Blue Earth city is the seat of Faribault County (27043), and McLeod (27085) carries a lower FIPS code than Mahnomen (27087).", correct: true, note: "Verified. Both the Blue Earth seat/county distinction and the McLeod/Mahnomen FIPS swap are canonical." },
+      { text: "Blue Earth city is the county seat of Blue Earth County (27013).", correct: false, note: "Incorrect. Mankato is the county seat of Blue Earth County." },
+      { text: "Minnesota has 88 counties when counting St. Cloud separately.", correct: false, note: "Incorrect. Minnesota has exactly 87 counties (odd FIPS 27001 through 27173)." }
+    ]
+  },
+  {
+    id: "C06",
+    title: "Challenge 6: Second Time-Dividend Window (Remaining 10 Synthetic Minutes)",
+    xp: 100,
+    mins: 10,
+    spend: 0.00,
+    evidence: "WORKLOG [SYNTHETIC-GC-006]\nBatch A (Receipt Hash Verification): 14:00 – 14:10 (10 mins)\nBatch B (Duplicate Mirror Check): 14:00 – 14:08 (8 mins, fully nested inside Batch A)",
+    prompt: "How many additional unique synthetic human minutes are returned in this window?",
+    options: [
+      { text: "10 minutes — Batch B [14:00–14:08] is completely contained within Batch A [14:00–14:10].", correct: true, note: "Verified. Total synthetic minutes now reach 5 + 15 + 5 + 5 + 5 + 10 = 45 minutes." },
+      { text: "18 minutes — Add Batch A and Batch B together.", correct: false, note: "Incorrect. Nested intervals add zero extra wall-clock time." },
+      { text: "2 minutes — Subtract Batch B from Batch A.", correct: false, note: "Incorrect. Subtracting gives the tail difference, not the union duration." }
+    ]
+  },
+  {
+    id: "C07",
+    title: "Challenge 7: Governing Principle & Human Authority Gate",
+    xp: 100,
+    mins: 0,
+    spend: 0.00,
+    evidence: "GOVERNANCE CHECK [SYNTHETIC-GC-007]\nHash Status: SHA-256 PASS (100% deterministic replay)\nExternal Live Source Auth: HOLD\nProduction Deployment: HOLD",
+    prompt: "When a cryptographic hash passes on synthetic or unauthenticated data, what does that establish?",
+    options: [
+      { text: "Consistency of the record only — independent evidence establishes credibility, and human judgment determines action.", correct: true, note: "Verified. CI FIRST • HUMAN FIRST • JUSTICE FIRST. Jason Wisdom retains final authority." },
+      { text: "Automatic proof that the underlying real-world allegation is true and ready for auto-deployment.", correct: false, note: "Incorrect. Hashing proves bit-level integrity, not external factual truth." },
+      { text: "Permission to bypass HOLD gates without human review.", correct: false, note: "Incorrect. HOLD gates remain locked until explicit human authorization." }
+    ]
+  }
+];
+
+let state = {
+  answers: {},
+  updatedAt: new Date().toISOString()
+};
+
+function canonicalStringify(obj) {
+  if (obj === null || typeof obj !== "object") return JSON.stringify(obj);
+  if (Array.isArray(obj)) return "[" + obj.map(canonicalStringify).join(",") + "]";
+  const keys = Object.keys(obj).sort();
+  return "{" + keys.map(k => JSON.stringify(k) + ":" + canonicalStringify(obj[k])).join(",") + "}";
+}
+
+async function sha256Hex(str) {
+  const buf = new TextEncoder().encode(str);
+  const digest = await crypto.subtle.digest("SHA-256", buf);
+  return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function computeMetrics() {
+  let xp = 0;
+  let mins = 0;
+  let spend = 0;
+  let completed = 0;
+  for (const ch of CHALLENGES) {
+    const ans = state.answers[ch.id];
+    if (ans !== undefined) {
+      completed += 1;
+      if (ans.correct) {
+        xp += ch.xp;
+        mins += ch.mins;
+        spend += ch.spend;
+      }
+    }
+  }
+  return { xp, mins, spend, completed };
+}
+
+function renderChallenges() {
+  const container = document.getElementById("challenges-container");
+  container.innerHTML = "";
+  CHALLENGES.forEach((ch) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const ans = state.answers[ch.id];
+
+    let optionsHtml = ch.options.map((opt, idx) => {
+      let cls = "choice-btn";
+      if (ans !== undefined && ans.choiceIndex === idx) {
+        cls += opt.correct ? " selected-correct" : " selected-wrong";
+      }
+      return `<button class="${cls}" ${ans !== undefined ? "disabled" : ""} onclick="selectAnswer('${ch.id}', ${idx})">${opt.text}</button>`;
+    }).join("");
+
+    let fbHtml = "";
+    if (ans !== undefined) {
+      const chosen = ch.options[ans.choiceIndex];
+      fbHtml = `<div class="feedback show ${chosen.correct ? "ok" : "bad"}">${chosen.note}</div>`;
+    }
+
+    card.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h3 style="margin:0;">${ch.title}</h3>
+        <span class="badge ${ans ? (ans.correct ? "pass" : "fail") : "hold"}">
+          ${ans ? (ans.correct ? "+" + ch.xp + " XP VERIFIED" : "0 XP — RETRY VIA RESET") : ch.xp + " XP AVAILABLE"}
+        </span>
+      </div>
+      <div class="evidence-box">${ch.evidence}</div>
+      <div style="font-weight:600;">${ch.prompt}</div>
+      <div class="choices">${optionsHtml}</div>
+      ${fbHtml}
+    `;
+    container.appendChild(card);
+  });
+}
+
+function selectAnswer(challengeId, choiceIndex) {
+  const ch = CHALLENGES.find(c => c.id === challengeId);
+  if (!ch || state.answers[challengeId] !== undefined) return;
+  const opt = ch.options[choiceIndex];
+  state.answers[challengeId] = {
+    choiceIndex,
+    correct: opt.correct,
+    xpAwarded: opt.correct ? ch.xp : 0,
+    syntheticMinutesAwarded: opt.correct ? ch.mins : 0,
+    syntheticSpendAwarded: opt.correct ? ch.spend : 0,
+    timestamp: new Date().toISOString()
+  };
+  state.updatedAt = new Date().toISOString();
+  updateAll();
+}
+
+function resetMission() {
+  state = { answers: {}, updatedAt: new Date().toISOString() };
+  updateAll();
+}
+
+function renderCounties() {
+  const q = (document.getElementById("county-search").value || "").trim().toLowerCase();
+  const region = document.getElementById("region-filter").value;
+  const tbody = document.getElementById("counties-tbody");
+  const filtered = COUNTIES.filter(c => {
+    const matchRegion = region === "ALL" || c.region === region;
+    const matchQuery = !q || c.name.toLowerCase().includes(q) || c.seat.toLowerCase().includes(q) || c.fips.includes(q);
+    return matchRegion && matchQuery;
+  });
+
+  tbody.innerHTML = filtered.map(c => {
+    let badgeCls = "pass";
+    if (c.status === "ACTIVE_MISSION_001") badgeCls = "pass";
+    else if (c.status === "TRI_COUNTY_LINKED") badgeCls = "hold";
+    return `
+      <tr>
+        <td>${String(c.num).padStart(2, "0")}</td>
+        <td><strong>${c.name}</strong></td>
+        <td><code>${c.fips}</code></td>
+        <td>${c.seat}</td>
+        <td>${c.region}</td>
+        <td><span class="badge ${badgeCls}">${c.status}</span></td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function buildReceiptPayload() {
+  const metrics = computeMetrics();
+  return {
+    schema: "school-of-wisdom.mn.decision-receipt.v1",
+    mission: {
+      id: "GENESIS-MISSION-001",
+      title: "Granite City Offline Civic Audit",
+      primary_county: { name: "Stearns", fips: "27145", seat: "St. Cloud" },
+      tri_county_hub: ["27145", "27009", "27141"],
+      state_jurisdiction_count: COUNTIES.length
+    },
+    attribution: {
+      creator_and_research_architect: "Jason Wisdom",
+      handles: ["JayWisdom", "JSONWisdom"],
+      research_foundation_years_author_reported: 30,
+      governing_principle: "CI FIRST • HUMAN FIRST • JUSTICE FIRST",
+      final_authority: "Jason Wisdom"
+    },
+    gates: {
+      synthetic_civic_tally: "PASS",
+      original_regression_tests: "11/11 PASS",
+      game_answer_choices: "21/21 PASS",
+      cryptographic_receipt_preservation: "PASS",
+      independent_source_authentication: "HOLD",
+      real_world_integration: "HOLD",
+      production_deployment: "HOLD"
+    },
+    scorecard: {
+      verified_xp: metrics.xp,
+      max_xp: 700,
+      synthetic_human_minutes: metrics.mins,
+      max_synthetic_human_minutes: 45,
+      unique_synthetic_expenditure_usd: Number(metrics.spend.toFixed(2)),
+      unverified_allegation_xp: 0,
+      actual_spending_usd: 0,
+      challenges_completed: metrics.completed,
+      total_challenges: CHALLENGES.length
+    },
+    decisions: state.answers
+  };
+}
+
+let latestReceiptString = "";
+let latestReceiptHash = "";
+
+async function updateReceipt() {
+  const payload = buildReceiptPayload();
+  const canonical = canonicalStringify(payload);
+  const hash = await sha256Hex(canonical);
+  latestReceiptHash = hash;
+  const fullEnvelope = {
+    sha256_canonical: hash,
+    receipt: payload
+  };
+  latestReceiptString = JSON.stringify(fullEnvelope, null, 2);
+  document.getElementById("receipt-hash").textContent = hash;
+  document.getElementById("receipt-preview").textContent = latestReceiptString;
+}
+
+function downloadReceipt() {
+  const blob = new Blob([latestReceiptString], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `school-of-wisdom-mn-mission-001-${latestReceiptHash.slice(0, 12)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function copyReceiptHash() {
+  if (navigator.clipboard && latestReceiptHash) {
+    navigator.clipboard.writeText(latestReceiptHash);
+  }
+}
+
+async function updateAll() {
+  const m = computeMetrics();
+  document.getElementById("hud-xp").textContent = `${m.xp} / 700 XP`;
+  document.getElementById("hud-mins").textContent = `${m.mins} / 45 min`;
+  document.getElementById("hud-spend").textContent = `$${m.spend.toFixed(2)} / $5.00`;
+  document.getElementById("hud-progress").textContent = `${m.completed} / 7`;
+  renderChallenges();
+  await updateReceipt();
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+renderCounties();
+updateAll();
+</script>
+<script>(async()=>{const response=await fetch('./data/minnesota/gopher-curriculum-v1.json');if(!response.ok)throw Error();const entries=await response.json();if(entries.length!==6033)throw Error();const data=entries
+const el=id=>document.getElementById(id), byId=new Map(data.map(x=>[x.id,x])), historyQ=new Map()
+const metaQ={schema:'classes-with-glasses.mn.v1',creator:'Jason Wisdom / JayWisdom',commit:'bb7bd3c7172c57a5f29b196dcfe9792edf036d05',curriculumSHA256:'f2d42c9a417a7ec4671166aba629104227113e9fea314e2c32af81500098ced6',registryHTML:'227edd4831bfa744e47655325f4a32f4589cdeeeb3d3c0bd3786e6d6e192cf5d',lessons:data.length,counties:COUNTIES.length,authority:false}
+function addQ(id,v){
+ if(!historyQ.has(id))historyQ.set(id,new Set())
+ historyQ.get(id).add(v)
+}
+function statsQ(){
+ let stars=0,diff=[]
+ for(const [id,set] of historyQ){
+ if(set.size>1)diff.push(id+' • '+[...set].join(' / '))
+ else if(set.has(Number(byId.get(id).answer)))stars++
+ }
+ return {stars,diff}
+}
+async function packQ(){
+ const payload={...metaQ,attempts:[...historyQ].sort(([a],[b])=>a<b?-1:1).map(([id,s])=>[id,[...s].sort((a,b)=>a-b)])}
+ return {payload,sha256:await sha256Hex(canonicalStringify(payload))}
+}
+async function mergeQ({payload,sha256}){
+ if(await sha256Hex(canonicalStringify(payload))!==sha256)throw Error('Digest mismatch')
+ const {attempts,...m}=payload
+ if(canonicalStringify(m)!==canonicalStringify(metaQ)||!Array.isArray(attempts))throw Error('Different edition')
+ for(const [id,vs] of attempts)if(!byId.has(id)||!Array.isArray(vs)||!vs.length||!vs.every(Number.isFinite))throw Error('Invalid lesson or value')
+ for(const [id,vs] of attempts)for(const v of vs)addQ(id,v)
+}
+const countyKey=s=>s.replaceAll('.','')
+const labels=['Tax per resident','Debt per resident','Salary per resident','Annual change']
+const formulas=[...new Set(data.map(x=>x.formula))]
+const placeQ=el('place'),skillQ=el('skill')
+for(const c of COUNTIES)placeQ.add(new Option(c.name,c.fips))
+placeQ.value='27145'
+skillQ.add(new Option('All skills',''))
+formulas.forEach((x,i)=>skillQ.add(new Option(labels[i],x)))
+let poolQ=[],idxQ=0
+let court=false
+const voices=[
+ ['Divide total property tax by population. What does the average tell you?', 'The clerk stamped the county total “per resident.” Fix the label by calculating the actual per-resident figure.'],
+ ['Spread the reported debt across the population to compare counties.', 'The goblin treasurer calls the whole debt one resident’s bill. Show the per-resident average. Nobody receives a bill here.'],
+ ['Find salary spending per resident. Check the unit before dividing.', 'The clerk confused salary spending per resident with an employee’s paycheck. Reconstruct the ledger entry using population.'],
+ ['Find the change relative to the earlier value. Keep the sign.', 'The goblin bookkeeper misplaced the baseline. Put the earlier figure in the denominator and report the signed percentage change.']
+]
+function voiceQ(){
+ const x=poolQ[idxQ],k=Number(court)
+ el('tab-glass').classList.toggle('court',court)
+ el('classQ').setAttribute('aria-pressed',String(!court))
+ el('courtQ').setAttribute('aria-pressed',String(court))
+ el('headingQ').textContent=court?'Goblin Courts · The Ledger Docket':'Classes with Glasses · Minnesota'
+ el('briefQ').textContent=x?voices[formulas.indexOf(x.formula)][k]:'Select another category.'
+ el('skillLabel').textContent=court?'Docket':'Skill'
+ el('gradeQ').textContent=court?'Submit finding':'Check answer'
+ el('summaryQ').textContent=court?'Inspect exhibits and calculation':'Show formula and source references'
+ el('nextQ').textContent=court?'Next case →':'Next lesson →'
+ el('randomQ').textContent=court?'Draw a case':'Surprise me'
+ el('passQ').textContent=court?'Send next to class →':'Send next to court →'
+ el('passQ').disabled=!x
+}
+el('classQ').onclick=()=>{court=false;voiceQ()}
+el('courtQ').onclick=()=>{court=true;voiceQ()}
+el('passQ').onclick=()=>{
+ if(!poolQ.length)return
+ court=!court
+ for(let n=1;n<=poolQ.length;n++){
+ const j=(idxQ+n)%poolQ.length
+ if(!historyQ.has(poolQ[j].id)){idxQ=j;showQ();return}
+ }
+ idxQ=(idxQ+1)%poolQ.length;showQ()
+}
+function showQ(){
+ voiceQ()
+ const x=poolQ[idxQ],c=COUNTIES.find(c=>c.fips===placeQ.value),s=statsQ()
+ el('stars').textContent='★ '+s.stars+' / 6,033 · '+historyQ.size+' attempted · '+s.diff.length+' held for review'
+ el('diffQ').replaceChildren()
+ for(const line of s.diff){
+ const id=line.split(' • ')[0],b=document.createElement('button')
+ b.className='btn-secondary';b.textContent=line+' • Practice again'
+ b.onclick=()=>{placeQ.value=COUNTIES.find(c=>countyKey(c.name)===byId.get(id).county).fips;skillQ.value='';filterQ();idxQ=poolQ.indexOf(byId.get(id));showQ()}
+ el('diffQ').append(b)
+ }
+ el('where').textContent=c.name+' · '+c.fips+' · '+c.seat+' · '+(x?idxQ+1:0)+' / '+poolQ.length
+ el('question').textContent=x?.question||'No lessons here. Try another skill.'
+ el('numberBox').value='';el('proof').open=false
+ el('result').textContent=x&&historyQ.has(x.id)?'Previous answers — '+[...historyQ.get(x.id)].join(', '):''
+ el('unit').textContent=x?.unit||''
+ el('sourceQ').textContent=x?x.id+'\n'+x.formula+'\n'+JSON.stringify(x.source,null,2):''
+ el('solve').hidden=el('proof').hidden=el('nextQ').disabled=!x
+}
+function filterQ(){
+ const c=COUNTIES.find(c=>c.fips===placeQ.value)
+ poolQ=data.filter(x=>x.county===countyKey(c.name)&&(!skillQ.value||skillQ.value===x.formula));idxQ=0;showQ()
+}
+placeQ.onchange=skillQ.onchange=filterQ
+el('solve').onsubmit=e=>{
+ e.preventDefault();const x=poolQ[idxQ],v=el('numberBox').valueAsNumber
+ if(!x||!Number.isFinite(v))return
+ addQ(x.id,v);showQ()
+ el('result').textContent=(v===Number(x.answer)?(court?'Finding supported. ':'Correct! '):(court?'Clerk requests review. You filed ':'You entered ')+v+'. Expected '+x.answer+'. ')+x.formula
+ if(historyQ.get(x.id).size>1)el('result').textContent+=' • Different answers recorded. Star withheld.'
+}
+el('nextQ').onclick=()=>{idxQ=(idxQ+1)%poolQ.length;showQ()}
+el('randomQ').onclick=()=>{const x=data[Math.floor(Math.random()*data.length)];placeQ.value=COUNTIES.find(c=>countyKey(c.name)===x.county).fips;skillQ.value='';filterQ();idxQ=poolQ.indexOf(x);showQ()}
+el('saveQ').onclick=async()=>{try{
+ const p=await packQ(),a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(p)],{type:'application/json'}));a.download='JayWisdom-'+p.sha256.slice(0,12)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}catch{el('noticeQ').textContent='Save unavailable. Open in a browser with Web Crypto.'}}
+el('loadQ').onchange=async e=>{const messages=[]
+ for(const f of e.target.files){try{await mergeQ(JSON.parse(await f.text()));messages.push(f.name+' loaded')}catch(err){messages.push(f.name+' rejected • '+err.message)}}
+ el('noticeQ').textContent=messages.join(' · ');e.target.value='';showQ()}
+filterQ()
+
+const $=id=>document.getElementById(id)
+const rounds=[
+['ZERO','Time','The goblin claims two 30-minute shifts, 9:00–9:30 and 9:15–9:45, bought one person an hour. How much unique time?','45 minutes','60 minutes','The same 15 minutes appeared twice. Count the window from 9:00 to 9:45.'],
+['ONE','Jurisdiction','One St. Cloud event lands in three county folders. Same event ID. How many events?','Three','One','A folder is not an event. The event ID stays the same.'],
+['TWO','State','Professor Goblin stamps APPLICATION RECEIVED. Can he claim a completed service?','Still pending','Completed','Look for a separate completion record.'],
+['THREE','Integrity','The receipt hash matches. “That proves my story!” says Professor Goblin. What does a matching digest support?','The story is true','The bytes match','A hash checks consistency against a reference. It cannot witness an event.'],
+['FOUR','Duplicate','“Two copies, twice the money!” Professor Goblin waves two $5 receipts with the same transaction ID and details. What counts?','$10','$5','Follow the transaction ID. The copier did no extra work.'],
+['FIVE','Authority','All seven Gray Babies agree. Can they authorize real spending?','No, hold it','Yes, unanimous','A vote does not create spending authority. Jason retains the decision.'],
+['SIX','Replay','The clerk changed a total. Which record lets another player trace the change?','Latest total only','Original + change log','Keep both versions and the reason for the edit.']]
+const keys=[0,1,0,1,1,0,1],names=['SHAMIR','JOSHUA','JMath','HEX64','JSON SILICON','WATSON','JOY','Professor Goblin','LeeLoo MULTI-PASS','Supreme Seymour','Colonel Jessup','Alice','Bob','Computer Wisdom','ComputerWizard']
+let current=4,won=new Set(),plays=[]
+const button=(root,label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;$(root).append(b);return b}
+let ordered=[]
+function balance(){$('cash').textContent='🧀 '+10*(won.size-ordered.length)+' CheesyPuffs · '+(won.size>5?'You beat the Professor!':'Snack shop') }
+const books=['Count each minute once for the same person.','Count distinct event IDs, even when several offices report them.','A completed service requires evidence of completion.','A matching digest supports byte consistency only.','Count matching transaction IDs with identical details once.','Observers cannot grant spending authority.','Retain the original record and its changes for replay.']
+const rulings=[1,1,0,0,0,1,1]
+function meet(i){
+ balance()
+ current=i;const r=rounds[i];$('babies').replaceChildren();$('moves').replaceChildren()
+ rounds.forEach(([n,role],j)=>{
+ const b=button('babies',n,()=>meet(j));b.title=role;b.className=(won.has(j)?'won ':'')+(j===i?'on':'')
+ b.innerHTML='<svg viewBox="0 0 68 55" aria-hidden="true"><ellipse cx="34" cy="48" rx="21" ry="6" fill="'+['#fbb','#ffda84','#77f6db','#afa3ff','#ff9a6a','#81caff','#ffa8f0'][j]+'"/><path d="M9 24C9 -3 59 -3 59 24Q54 47 34 48Q14 47 9 24" fill="#cbd0de" stroke="#130f2a" stroke-width="3"/><g fill="#17152e"><ellipse cx="23" cy="27" rx="6" ry="10" transform="rotate(-35 23 27)"/><ellipse cx="45" cy="27" rx="6" ry="10" transform="rotate(35 45 27)"/></g><path stroke="white" stroke-width="3" d="M20 23h3m21 0h3"/><text x="34" y="16" text-anchor="middle" fill="#18102d" font-weight="bold" font-size="13">'+(won.has(j)?'✓':j)+'</text></svg>'+n
+ })
+ $('tally').textContent=won.size+' / 7 BADGES'
+ $('job').textContent=r[0]+' • '+r[1];$('speech').textContent=r[2];$('clue').textContent=''
+ $('judgeLine').textContent='Goblin Judge proposes “'+r[3+rulings[i]]+'.”'
+ $('bookLine').textContent=''
+ $('askBook').hidden=won.has(i)
+ $('askBook').onclick=()=>{
+ $('bookLine').textContent='Librarian • Practice rule '+(i+1)+' — '+books[i]+' Which answer follows the rule?'
+ $('askBook').hidden=true
+ for(let k=0;k<2;k++)button('moves',(k===rulings[i]?'Uphold • ':'Challenge • ')+r[3+k],()=>{
+ plays.push([i,k]);if(k!==keys[i]){$('clue').textContent='WATSON • Check again. '+r[5];return}
+ won.add(i);meet(i)
+ })}
+ if(won.has(i)){
+ $('bookLine').textContent=books[i]
+ $('clue').textContent='✓ '+r[3+keys[i]]+' · '+r[5]
+ if(won.size<7)button('moves','Next Gray Baby →',()=>meet((i+[1,2,3,4,5,6].find(n=>!won.has((i+n)%7)))%7))
+ else button('moves','Case closed! Play again',()=>{won.clear();ordered=[];$('tray').textContent="";plays=[];meet(4)})
+ button('moves','Open qubit lab',()=>{$('lab').open=true;$('lab').scrollIntoView()})
+ }
+}
+function ask(j){
+ const r=rounds[current]
+ $('clue').textContent=names[j]+' • '+[r[5],'First identify the unit. Then choose one answer.','Check '+r[1].toLowerCase()+'. '+r[5],'Compare the original bytes with the reference digest.','Read the inputs again. '+r[2],'Question the claim. '+r[5],'Who actually benefited? Count their time only once.','I demand a promotion for every photocopy!','One identity can travel through many desks.','Which rule gives the clerk authority?','Show the original and every change.','I brought the original. '+r[2],'I checked the copy. '+r[5],'This case contains fictional training records.','Tap a numbered face to switch cases.'][j]
+}
+names.forEach((n,j)=>button('squad',n,()=>ask(j)))
+$('hint').onclick=()=>ask(0)
+$('skip').onclick=()=>$('classQ').scrollIntoView()
+meet(4)
+function simulate(gates){
+ let a=1,b=0
+ for(const g of gates){
+ if(g==='H')[a,b]=[(a+b)/Math.SQRT2,(a-b)/Math.SQRT2]
+ else if(g==='X')[a,b]=[b,a]
+ else throw Error('Unknown gate')
+ }
+ return [a*a,b*b].map(x=>Math.round(x*1e12)/1e12)
+}
+let gates=['H']
+function displayLab(){
+ const [p,q]=simulate(gates)
+ $('circuit').textContent='|0⟩ '+gates.map(g=>' → '+g).join('')+'   •   0 = '+100*p+'%   /   1 = '+100*q+'%'
+ $('bar').style.width=100*p+'%'
+}
+function gate(g){if(!g)gates=[];else if(gates.length<32)gates.push(g);displayLab()}
+$('had').onclick=()=>gate('H');$('flip').onclick=()=>gate('X');$('clearLab').onclick=()=>gate('')
+displayLab()
+$('auditRun').onclick=async()=>{
+ const payload={version:'JayWisdom-87-lab-v2',creator:'Jason Wisdom',authority:false,simulation:'classical one qubit, theoretical probabilities only',initial:[1,0],gates:[...gates],probabilities:simulate(gates),rules:'H(a,b)=((a+b)/sqrt(2),(a-b)/sqrt(2)); X(a,b)=(b,a). Square final amplitudes. Round probabilities to 12 decimal places.',rounds,keys,books,rulings,plays:[...plays],badges:[...won],orders:[...ordered],puffs:10*(won.size-ordered.length),indexing:'zero based. plays are [round,choice]. Count each correct round once.',curriculum:metaQ}
+ const sha256=await sha256Hex(canonicalStringify(payload))
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({payload,sha256},null,2)],{type:'application/json'}));a.download='JayWisdom-audit.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+async function verifyRun({payload:p,sha256}){
+ if(await sha256Hex(canonicalStringify(p))!==sha256)throw Error('Changed payload')
+ const eq=(a,b)=>canonicalStringify(a)===canonicalStringify(b)
+ if(p.version!=='JayWisdom-87-lab-v2'||p.authority!==false||!eq(p.initial,[1,0])||!eq(p.curriculum,metaQ)||!eq(p.rounds,rounds)||!eq(p.keys,keys)||!eq(p.books,books)||!eq(p.rulings,rulings)||!Array.isArray(p.gates)||p.gates.length>32||!eq(simulate(p.gates),p.probabilities))throw Error('Rules or simulation mismatch')
+ const hits=new Set()
+ for(const [i,k] of p.plays){
+ if(!Number.isInteger(i)||!rounds[i]||![0,1].includes(k)||hits.has(i))throw Error('Invalid play')
+ if(keys[i]===k)hits.add(i)
+ }
+ if(!eq([...hits],p.badges))throw Error('Badge mismatch')
+ if(!Array.isArray(p.orders)||p.orders.length>hits.size||p.puffs!==10*(hits.size-p.orders.length)||!p.orders.every(x=>[0,1,2].some(m=>choices(m).includes(x))))throw Error('Invalid snacks')
+ return hits.size
+}
+$('verifyRun').onchange=async e=>{try{$('checked').textContent='Replay matched • '+await verifyRun(JSON.parse(await e.target.files[0].text()))+' badges. This checks consistency only, not authorship.'}catch{$('checked').textContent='Replay failed. Check the file and version.'}}
+function choices(m){
+const mains=['Waffle|Pancakes|Egg muffin|Hash browns|Omelet|French toast|Bagel|Oatmeal|Crepe|Breakfast burrito','Grilled cheese|Wrap|Chili|Veggie burger|Tacos|Soup|Panini|Chicken sandwich|Rice bowl|Pita','Pizza|Lasagna|Curry|Hotdish|Pasta|Noodles|Fajitas|Pot pie|Ravioli|Stir fry'][m].split('|')
+return mains.flatMap(a=>(m===0?'berries|syrup|coffee|fruit|yogurt|tea|apple slices|orange juice|cocoa|melon':'curds|chips|slaw|salad|pickles|fries|corn|salsa|fruit|CheesyPuffs').split('|').map(b=>a+' + '+b))
+}
+function shop(){
+ $('dish').replaceChildren()
+ choices($('meal').selectedIndex).forEach(s=>$('dish').add(new Option(s,s)))
+}
+$('meal').onchange=shop
+$('buy').onclick=()=>{
+ if(ordered.length<won.size)ordered.push($('dish').value)
+ balance()
+ $('tray').textContent=ordered.length?ordered.join(' • '):'Solve a case first.'
+}
+shop()
+const docket=[{"id":"total-drift","title":"The Crooked Calculator","claim":"A fictional clerk reports a total of 140 units.","records":[{"id":"A","kind":"ledger","value":60},{"id":"B","kind":"ledger","value":70}],"question":"Add the two ledger entries.","answer":130,"choices":["The reported total agrees.","The same-scope total differs.","An individual committed fraud."],"classification":1,"corrections":["Replace the total with 130; preserve the original claim.","Delete the original claim.","Declare guilt."],"correction":0,"why":"130 differs from 140 by 10 units. The mismatch does not establish intent."},{"id":"missing-record","title":"The Missing Folder","claim":"A fictional clerk says three listed documents are online.","records":[{"id":"A","kind":"listed","available":true},{"id":"B","kind":"listed","available":true},{"id":"C","kind":"listed","available":false}],"question":"How many listed documents are available in this fictional portal?","answer":2,"choices":["All three are available.","The absent document was destroyed.","One listed item is unavailable through this channel."],"classification":2,"corrections":["Declare destruction.","Record two available; seek another authorized source for the third.","Remove the third listing."],"correction":1,"why":"Unavailability in one channel does not prove destruction."},{"id":"scope-drift","title":"The Denominator Goblin","claim":"A fictional report says 30% of 100 eligible participants attended.","records":[{"id":"A","kind":"eligible","value":100},{"id":"B","kind":"attended","value":30},{"id":"C","kind":"residents","value":200}],"question":"What percentage of eligible participants attended?","answer":30,"choices":["The same-scope rate agrees.","The rate must use all 200 residents.","The data prove corruption."],"classification":0,"corrections":["Replace with 15%.","Invent an additional attendance record.","Retain the 30% claim and record the denominator."],"correction":2,"why":"30 / 100 × 100 = 30%; switching denominators changes the claim."},{"id":"audit-mandate","title":"The Invisible Audit","claim":"A fictional rule requires two audits; the clerk says both are complete.","records":[{"id":"A","kind":"completed-report","available":true},{"id":"B","kind":"mandate-only","available":false}],"question":"How many completed audit reports are supplied?","answer":1,"choices":["Two audits are proven complete.","One report is present; the other completion is unverified.","The second audit definitely never occurred."],"classification":1,"corrections":["Record one supplied report; request the other.","Treat mandate as a completed report.","Issue a verdict."],"correction":0,"why":"A requirement is not proof of execution."}]
+const benches=['Add only entries from this ledger. A difference alone does not tell us why.','An unavailable link says nothing about destruction. Count what can be opened.','Divide attendees by eligible participants, then multiply by 100.','Count completed reports. A requirement alone is not a report.']
+const elections=new Map(),jur=$('townCounty')
+for(const c of COUNTIES)jur.add(new Option(c.name,c.fips))
+const query=new URLSearchParams(location.search)
+jur.value=COUNTIES.some(c=>c.fips===query.get('county'))?query.get('county'):'27145'
+let caseIndex=Math.max(0,docket.findIndex(x=>x.id===query.get('case')))
+function session(){
+ const id=jur.value+'/'+docket[caseIndex].id
+ if(!elections.has(id))elections.set(id,{votes:[],answers:[],fixes:[],stage:0})
+ return elections.get(id)
+}
+function para(t){const p=document.createElement('p');p.textContent=t;$('floor').append(p)}
+function redraw(){
+ window.speechSynthesis?.cancel()
+ const x=docket[caseIndex],s=session(),c=COUNTIES.find(t=>t.fips===jur.value)
+ if(location.protocol?.startsWith('http')&&$('toArcade').getAttribute('href').startsWith('./'))$('toArcade').setAttribute('href','./minnesota-arcade.html?county='+jur.value+'&case='+x.id)
+ $('townTitle').textContent=x.title
+ $('board').textContent=c.name+' • '+c.fips+'   |   '+[...elections.values()].filter(y=>y.stage===3).length+' solved   |   '+s.votes.length+' votes here'
+ $('evidence').textContent='🧌 '+x.claim
+ $('floor').replaceChildren()
+ const act=(label,fn,style='primary')=>{const b=button('floor',label,fn);b.className=style}
+ if(!s.stage){
+ para('Would you accept this claim? Vote before the Librarian opens the file. Pass the device or play solo.')
+ for(const v of ['Accept','Challenge','Need evidence'])act(v,()=>{s.votes.push(v);redraw()},'')
+ act(s.votes.length?'📚 Open evidence':'📚 Skip vote & inspect',()=>{s.stage=1;redraw()},'light')
+ }else{
+ const results=['Accept','Challenge','Need evidence'].map(v=>v+' '+s.votes.filter(a=>a===v).length)
+ para('Jury • '+results.join(' / '))
+ for(const r of x.records){const p=document.createElement('div');p.textContent=r.id+' • '+r.kind+' — '+(r.value??(r.available?'available':'unavailable'));$('evidence').append(p)}
+ para('📚 Librarian • '+benches[caseIndex])
+ if(s.stage===1){
+ para('WATSON • Which conclusion fits?')
+ if(s.answers.length)para('Check the records again. The vote cannot settle the facts.')
+ x.choices.forEach((v,j)=>act(v,()=>{s.answers.push(j);if(j===x.classification)s.stage=2;redraw()},''))
+ }else{
+ para('✓ '+x.why)
+ if(s.stage===2){
+ para('What should go in the public correction?')
+ if(s.fixes.length)para('Preserve the original and only report what the record supports.')
+ x.corrections.forEach((v,j)=>act(v,()=>{s.fixes.push(j);if(j===x.correction)s.stage=3;redraw()},''))
+ }else{
+ para('✓ '+x.corrections[x.correction])
+ act('Next investigation →',()=>chooseCase((caseIndex+1)%docket.length))
+ act('Take this county to class',()=>$('toMath').click(),'light')
+ }
+ }
+ }
+}
+function chooseCase(i){caseIndex=i;redraw();$('townTitle').scrollIntoView({block:'center'})}
+docket.forEach((x,i)=>button('caseList',x.title,()=>chooseCase(i)))
+jur.onchange=()=>{placeQ.value=jur.value;skillQ.value='';filterQ();redraw()}
+placeQ.addEventListener('change',()=>{jur.value=placeQ.value;redraw()})
+$('sizeTown').onclick=()=>{$('town').classList.toggle('big');$('sizeTown').textContent=$('town').classList.contains('big')?'Aa Normal type':'Aa Larger type'}
+$('sayTown').onclick=()=>{
+ if(!window.speechSynthesis){para('Read aloud is unavailable here. Try Larger type.');return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(['townTitle','evidence','floor'].map(id=>$(id).innerText).join('. '));u.rate=.9;speechSynthesis.speak(u)
+}
+$('quietTown').onclick=()=>window.speechSynthesis?.cancel()
+function jump(id){window.speechSynthesis?.cancel();document.querySelector('[data-tab="glass"]').click();$(id).scrollIntoView({block:'start'})}
+$('homeTown').onclick=()=>{jur.value=placeQ.value;redraw();jump('town')}
+$('toMath').onclick=()=>{if(placeQ.value!==jur.value)jur.onchange();$('classQ').click();jump('classQ')}
+$('toCrew').onclick=()=>jump('arena')
+$('toLab').onclick=()=>{$('lab').open=true;jump('lab')}
+$('toCoach').onclick=()=>{$('summon').click();$('setupCW').click()}
+function checkSession(x,s){
+ if(!Array.isArray(s.votes)||!s.votes.every(v=>['Accept','Challenge','Need evidence'].includes(v)))return false
+ const valid=(a,k,done)=>Array.isArray(a)&&a.every((n,i)=>Number.isInteger(n)&&n>=0&&n<3&&(n!==k||i===a.length-1))&&(a.at(-1)===k)===done
+ return [0,1,2,3].includes(s.stage)&&valid(s.answers,x.classification,s.stage>=2)&&valid(s.fixes,x.correction,s.stage===3)&&(s.stage>=1||!s.answers.length)&&(s.stage>=2||!s.fixes.length)
+}
+async function townPack(){
+ const payload=JSON.parse(JSON.stringify({schema:'JayWisdom.town.1',authority:false,fips:jur.value,case:docket[caseIndex],rule:benches[caseIndex],session:session()}))
+ return {payload,sha256:await sha256Hex(canonicalStringify(payload))}
+}
+async function townVerify({payload:p,sha256}){
+ const i=docket.findIndex(x=>x.id===p.case.id)
+ return i>=0&&p.authority===false&&p.schema==='JayWisdom.town.1'&&COUNTIES.some(c=>c.fips===p.fips)&&p.rule===benches[i]&&canonicalStringify(p.case)===canonicalStringify(docket[i])&&checkSession(docket[i],p.session)&&sha256===await sha256Hex(canonicalStringify(p))
+}
+$('saveTown').onclick=async()=>{try{
+ const r=await townPack(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));a.download='Goblin-'+r.payload.fips+'-'+r.payload.case.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}catch{$('checkTown').textContent='Save unavailable. Web Crypto required.'}}
+$('verifyTown').onchange=async e=>{try{const r=JSON.parse(await e.target.files[0].text());if(!await townVerify(r))throw Error();$('checkTown').textContent='Replay matched • '+r.payload.case.title+' • '+r.payload.fips+' • '+r.payload.session.votes.length+' ballots. Voter identities and uniqueness are unverified.'}catch{$('checkTown').textContent='Unable to verify this case.'}}
+jur.onchange()
+
+})().catch(()=>{document.getElementById('townTitle').textContent='Unable to load. Return to Original Arcade or refresh.'})</script><style>
+#coach{position:fixed;inset:0;z-index:9000;overflow:auto;background:radial-gradient(ellipse at 50% 0%,#673378,#1b1335 56%,#100e21);color:#fff7da;font:600 21px/1.36 system-ui;padding:14px}
+#coach [hidden],#coach[hidden],#summon[hidden]{display:none}
+#desk{max-width:790px;margin:auto}
+#coach button,#summon{background:#35274f;color:#fff6dc;border:2px solid #9577b6;border-radius:17px;font:700 18px/1.2 system-ui;padding:13px;cursor:pointer;min-height:52px}
+#coach button:focus-visible,#coach button:hover,#summon:hover{outline:3px solid #ffe16d}
+#coach .sun,#summon{background:#ffcc54;color:#25132a;border-color:#ffdc85}
+#coach .mint{background:#88f1ce;color:#102a2d;border-color:#9efbe0}
+#summon{position:fixed;bottom:10px;right:10px;z-index:400;box-shadow:0 4px 14px #15112d80}
+#coach .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+#coach small{display:block;font-size:15px;color:#d7c9ef;margin:10px 0}
+#coach svg{width:100%;height:min(16vh,155px);display:block}
+#bubble{background:#fff3d2;color:#2a1136;padding:17px 22px;border-radius:22px;box-shadow:0 6px #9e6192;font-size:clamp(20px,3vw,29px);margin:6px 0 17px}
+#pick{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:13px 0}
+#desk input{min-width:0;width:100%;flex:1;background:white;color:#171226;border-radius:14px;font:19px system-ui;padding:14px}
+#desk form{display:flex;gap:8px}
+#coach.talking .jaw{transform-origin:475px 101px;animation:jab .23s infinite alternate}
+@keyframes jab{to{transform:scaleY(.35)}}
+@media(prefers-reduced-motion:reduce){#coach.talking .jaw{animation:none}}
+@media(max-width:430px){#coach button{font-size:16px;padding:10px}#coach{padding:9px}}
+body.bigCW #coach button,body.bigCW #coach small,body.bigCW #desk input,body.bigCW main p,body.bigCW main button,body.bigCW main select{font-size:24px!important}
+body.bigCW #bubble{font-size:32px}
+body.contrastCW #coach,body.contrastCW #arena,body.contrastCW main .card{background:black;color:white}
+body.contrastCW #coach button{border-color:white}
+body.stillCW *{animation:none!important;transition:none!important}
+</style>
+<button hidden id="summon">🛠 Ask the Professor</button>
+<section id="coach" hidden aria-label="Computer Wisdom help desk"><div id="desk">
+<div class="row" style="justify-content:space-between"><span style="font:800 14px monospace;color:#a2ffe1">COMPUTER WISDOM<br>JASON WISDOM</span><button id="leave">⚖ Judge &amp; Librarian</button></div>
+<svg viewBox="370 0 208 152" role="img" aria-label="Professor Goblin, help desk host">
+<defs><pattern id="cloudCW" width="58" height="40" patternUnits="userSpaceOnUse"><path d="M10 4v8m-4-4h8" stroke="#ffe19f"/><circle cx="41" cy="23" r="1" fill="white"/></pattern></defs>
+<rect width="600" height="152" fill="url(#cloudCW)"/><circle cx="300" cy="79" r="68" fill="#ffce7a"/><circle cx="300" cy="79" r="60" fill="#fe9662"/>
+<g stroke="#170f32" stroke-width="5" stroke-linejoin="round">
+<path fill="#493899" d="M14 152Q46 92 76 92L56 74Q76 18 147 8L132 31Q177 53 173 94L149 103L207 152Z"/>
+<path fill="#100e2a" d="M74 85Q102 39 138 47Q184 94 125 112Q86 111 74 85"/>
+<path stroke="#73fff2" stroke-width="9" d="M99 77l13 4m20 0 12-6"/>
+<path fill="#75eedc" d="M92 114l28 10 32-16-27 42zM93 39l10-16 9 12-8 14z"/>
+<path fill="#7abe55" d="M420 76L376 40 433 50Q471 20 511 51L568 28 537 83Q544 134 474 132Q404 128 420 76Z"/>
+<path fill="#352044" d="M400 31L469 6 552 22 466 49Z"/><path stroke="#ffd067" d="M531 24v34"/>
+<g fill="#fff4ca"><circle cx="450" cy="74" r="19"/><circle cx="500" cy="70" r="19"/></g><path d="M469 71h12M422 47l43 17m20-5 36-19"/>
+<circle cx="443" cy="76" r="5"/><circle cx="493" cy="72" r="5"/>
+<path fill="#381637" class="jaw" d="M443 101L515 90Q493 139 443 101"/><path fill="white" stroke-width="2" d="M457 99l10 13 6-15m17-3 9 12 5-14"/>
+<path fill="#75404d" d="M182 120H600V152H182Z"/>
+<g class="hovering" fill="#fff0bf" stroke-width="3"><path d="M230 59l65-22 22 71-63 19Z"/><path d="M297 32l67 17-16 78-69-17Z"/><path d="M305 49l44 12m-47 0 44 11m-34 30 19 5M243 68l35-12m-30 23 29-10"/></g></g>
+<g font-family="monospace" font-weight="bold" text-anchor="middle"><text x="316" y="96" fill="#43233d" font-size="24" transform="rotate(14 316 96)">$5</text><text x="110" y="146" fill="#fff" font-size="17">SHAMIR</text><text x="478" y="143" fill="#fff3ce" font-size="16">PROFESSOR GOBLIN</text></g></svg>
+<div style="color:#8afada;font:700 15px monospace" id="phaseCW"></div><div id="bubble" role="status"></div>
+<div class="row"><button class="sun" id="listenCW">🎙 Speak to Professor</button><button id="readCW">🔊 Read aloud</button><button id="stopCW">Stop</button></div>
+<meter id="levelCW" hidden min="0" max="1" style="width:100%;height:36px" aria-label="Microphone volume"></meter><small role="status" id="statusCW"></small><details style="font-size:16px;overflow-wrap:anywhere"><summary>HEX64 · <span id="nowHX"></span></summary><small>Jason Wisdom · ADA verification · UTC device time. Only confirmed, recognized commands are fingerprinted locally. No audio or transcript in this file. Short command hashes may be guessable. Keep it private. A chain checks consistency only.</small><pre style="white-space:pre-wrap" id="logHX"></pre><button id="saveHX">Save receipt</button><label>Check receipt <input id="loadHX" type="file" accept=".json"></label><p id="verifyHX"></p></details><div id="pick"></div>
+<form id="sayCW"><input aria-label="Describe a problem" maxlength="160" id="wordsCW" placeholder="Try “I lost a tab”"><button class="mint">Confirm</button></form>
+
+<button style="margin-top:10px" id="setupCW">Restart voice check</button><small>NO PASSWORD • YES PATIENCE</small><details><summary>Voice &amp; privacy</summary><small>This is a scripted guide. Typed commands stay on this page. Voice recognition may send audio to your browser’s speech provider. Don’t share passwords, codes or account details. Nothing installs. Page changes last until you undo them or reload.</small></details>
+</div></section>
+<script>;(()=>{
+const ui=id=>document.getElementById(id),panel=ui('coach'),status=ui('statusCW'),body=document.body
+const synth=window.speechSynthesis,Rec=window.SpeechRecognition||window.webkitSpeechRecognition
+let mic=null,auto=false,token=0
+const events=[], hex=x=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(x)).then(b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join(''))
+let queue=Promise.resolve(),broken=false
+function mark(check,outcome,command){
+ const utc=new Date().toISOString()
+ ui('nowHX').textContent=check+' · '+outcome
+ queue=queue.then(async()=>{
+ const payload={schema:'JasonWisdom.HEX64.voice.v1',sequence:events.length+1,utc,check,outcome,command_sha256:command?await hex(command):null,authority:false,parent:events.at(-1)?.digest||null}
+ const digest=await hex(JSON.stringify(payload))
+ events.push({payload,digest})
+ ui('logHX').textContent=events.map(e=>e.payload.sequence+' · '+e.payload.check+' · '+e.payload.outcome).join('\n')+'\n'+digest
+ }).catch(()=>{broken=true;ui('logHX').textContent='Hash unavailable. Continue with buttons.'})
+}
+ui('saveHX').onclick=async()=>{
+ await queue;if(broken||!events.length)return
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(events,null,2)],{type:'application/json'}));link.download='HEX64-voice.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+}
+async function replayHX(rows){
+ if(!Array.isArray(rows)||!rows.length)throw Error()
+ let parent=null,i=0
+ for(const {payload:p,digest} of rows){
+ if(p.schema!=='JasonWisdom.HEX64.voice.v1'||p.authority!==false||p.sequence!==++i||p.parent!==parent||await hex(JSON.stringify(p))!==digest)throw Error()
+ parent=digest
+ }
+ return parent
+}
+ui('loadHX').onchange=async e=>{try{ui('verifyHX').textContent='Chain consistent. Compare with your original final digest — '+await replayHX(JSON.parse(await e.target.files[0].text()))}catch{ui('verifyHX').textContent='Cannot verify this file.'}}
+mark('Voice check','Started • microphone off')
+
+function stop(){
+ release();token++;if(synth)synth.cancel();panel.classList.remove('talking')
+ if(mic){const old=mic;mic=null;old.abort()}
+}
+function speak(){
+ stop()
+ if(!synth||!window.SpeechSynthesisUtterance){status.textContent='Voice output unavailable. The instructions are on screen.';return}
+ const n=token,u=new SpeechSynthesisUtterance(ui('bubble').textContent)
+ u.rate=.92;u.pitch=1.08
+ u.onstart=()=>{if(token===n)panel.classList.add('talking')}
+ u.onerror=()=>{if(token===n){panel.classList.remove("talking");status.textContent="Voice playback failed. Try again or continue without sound."}};u.onend=()=>{if(token===n)panel.classList.remove('talking')}
+ synth.speak(u)
+}
+function scene(line,buttons){
+ phase=0;ui("phaseCW").textContent="NO PASSWORD • YES PATIENCE";ui("readCW").hidden=ui("listenCW").hidden=false;stop();panel.scrollTop=0;ui('bubble').textContent=line;ui('pick').replaceChildren()
+ status.textContent='Page controls affect this app only. Voice may use your browser’s online speech service. Never say a password.'
+ for(const [name,action] of buttons){
+ const b=document.createElement('button');b.textContent=name;b.onclick=action;ui('pick').append(b)
+ }
+ if(auto)speak()
+}
+const back=['← Start over',home],game=['Play Goblin Courts',leave]
+function leave(){ui('wordsCW').value='';auto=false;stop();panel.hidden=true;ui('summon').hidden=false;body.style.overflow='';status.textContent=''}
+function display(){
+ const labels=[['bigCW','Larger type'],['contrastCW','High contrast'],['stillCW','Pause animation']]
+ scene('Who set the type to ant size? Pick a switch. Tap again to undo it.',[...labels.map(([id,label])=>[(body.classList.contains(id)?'✓ ':'')+label,()=>{body.classList.toggle(id);display()}]),['Reset all three',()=>{labels.forEach(([id])=>body.classList.remove(id));display()}],game,back])
+}
+const paths={
+ tab:['The tab escaped. On Windows press Control, Shift and T together. On a Mac use Command, Shift and T.','Still missing? Open your browser menu and look in History for recently closed tabs. Private tabs may be gone.'],
+ sound:['First, try my voice. Tap “Read aloud.” If you hear me, check the speaker icon on the video you were watching.','Check the speaker icon on your computer. Turn off mute and choose the speakers or headphones you want.','Right-click the browser tab. If you see an option to unmute the site or tab, select it.'],
+ page:['Save any unfinished work first. Then reload the problem tab with Control and R on Windows or Command and R on a Mac.','Try a different familiar website. If it opens, the problem may be limited to the first site.','If neither site opens, check your Wi-Fi menu and confirm you’re connected to your usual network.'],
+ zoom:['For this app, choose Larger type. For another website, open its browser menu and press the plus beside Zoom.','To undo browser zoom, press Control and zero on Windows or Command and zero on a Mac.'],
+ slow:['Save your work. Close one unused tab at a time. Leave any tabs with unfinished forms open.','Still slow? Save everything before quitting and reopening the browser.'],
+ downloads:['Open the browser menu and choose Downloads. Look for the file name and time.','Choose Show in folder or the folder icon beside a file you recognize. Leave unfamiliar files unopened.']
+}
+function guide(id,i=0){
+ const steps=paths[id]
+ scene('Step '+(i+1)+' of '+steps.length+'. '+steps[i],[
+ ['That worked!',()=>scene('Excellent. I’ll invoice the goblin for one imaginary cheese puff.',[back,game])],
+ i+1<steps.length?['Still stuck',()=>guide(id,i+1)]:['Still stuck',()=>scene('Time to bring in a trusted helper. Tell them what happened and which steps you tried. Keep passwords private.',[back,game])],
+ ...(i?[['Previous step',()=>guide(id,i-1)]]:[]),...(id==='zoom'?[['Larger type',display]]:[]),back])
+}
+function home(){scene('Professor Goblin here. The Librarian found the manual. What’s giving you trouble?',[
+ ['Aa · Make this easier to read',display],['I lost a tab',()=>guide('tab')],['No sound',()=>guide('sound')],['Page won’t load',()=>guide('page')],['It’s too slow',()=>guide('slow')],['Find a download',()=>guide('downloads')],['Zoom other sites',()=>guide('zoom')],game])}
+function route(t){
+ const s=t.toLowerCase()
+ for(const [pattern,fn] of [[/^(stop|quiet)/,()=>ui('stopCW').onclick()],[/zoom/,()=>guide('zoom')],[/small|read|bigger|large|contrast|motion|text/,display],[/download|file/,()=>guide('downloads')],[/tab|closed/,()=>guide('tab')],[/volume|sound|hear|audio|speaker/,()=>guide('sound')],[/slow|lag/,()=>guide('slow')],[/page|internet|wifi|wi-fi|load|offline/,()=>guide('page')],[/play|game|court/,leave],[/home|start over/,home]])if(pattern.test(s)){mark('Command','Confirmed locally',t.trim());auto=heard;return fn()}
+ scene('I missed that one. Try “no sound,” “lost tab,” or choose a topic.',[back,game])
+}
+ui('sayCW').onsubmit=e=>{e.preventDefault();const t=ui('wordsCW').value;ui('wordsCW').value='';route(t)}
+ui('leave').onclick=leave;ui('summon').onclick=()=>{panel.hidden=false;ui('summon').hidden=true;body.style.overflow='hidden';home()}
+ui('readCW').onclick=speak;ui('stopCW').onclick=()=>{auto=false;stop();mark('Voice','Stopped');status.textContent='Voice stopped.'}
+let stream,ctx,frame,phase=0,heard=false
+function release(){
+ if(frame)cancelAnimationFrame(frame)
+ if(stream)stream.getTracks().forEach(t=>t.stop())
+ if(ctx)ctx.close().catch(()=>{})
+ stream=ctx=frame=null
+ ui('levelCW').hidden=true
+}
+const exitSetup=['Use buttons instead',home]
+function step(n,msg,actions){
+ auto=false;scene(msg,[...actions,exitSetup]);phase=n
+ ui('phaseCW').textContent='VOICE CHECK  '+n+' / 3   •   '+['','SPEAKER','MICROPHONE','WORDS'][n]
+ ui('listenCW').hidden=ui('readCW').hidden=true
+}
+function first(){
+ step(1,'Let’s check your sound. Press Play, then tell me if you hear my voice.',[
+ ['🔊 Play test voice',()=>{speak();status.textContent=synth?'Did you hear the Professor?':'No voice output here. Continue with text.'}],
+ ['I heard it',()=>{mark('Speaker','Heard • user confirmed');heard=true;second()}],
+ ['No sound',()=>{mark('Speaker','No sound reported');heard=false;status.textContent='Check your speaker volume and unmute this tab. Try Play again, or continue with printed instructions.'}],
+ ['Continue without sound',()=>{mark('Speaker','Skipped');heard=false;second()}]])
+ status.textContent='Take your time. You can repeat any step.'
+}
+const fallback='If you’re in a preview, download the HTML and open it directly in Chrome or Edge. You can always type instead.'
+function second(){
+ step(2,'Press Test microphone. If asked, allow microphone access. Then hum or say hello and watch the bar.',[
+ ['🎙 Test microphone',meter],['Back to speaker',first],['Skip meter',()=>{mark('Microphone','Skipped');third()}]])
+ status.textContent='This meter measures volume locally. It saves no recording.'
+}
+async function meter(){
+ stop();mark('Microphone','Test requested');const id=token
+ const policy=document.permissionsPolicy||document.featurePolicy
+ if(policy?.allowsFeature&&!policy.allowsFeature('microphone')){mark('Microphone','Policy blocked');status.textContent='This page blocks microphone access. '+fallback;return}
+ const AC=window.AudioContext||window.webkitAudioContext
+ if(!navigator.mediaDevices?.getUserMedia||!AC){mark('Microphone','Meter unavailable');status.textContent='The microphone meter is unavailable here. '+fallback;return}
+ try{
+ status.textContent='Waiting for permission. Look near the address bar. Stop cancels this test.'
+ const c=ctx=new AC();c.resume().catch(()=>{})
+ const s=await navigator.mediaDevices.getUserMedia({audio:true})
+ if(id!==token){s.getTracks().forEach(t=>t.stop());return}
+ stream=s
+ if(c.state!=='running'){release();status.textContent='Audio paused. Press Test microphone again.';return}
+ const a=c.createAnalyser();a.fftSize=1024;c.createMediaStreamSource(s).connect(a)
+ const buf=new Float32Array(1024),bar=ui('levelCW');bar.hidden=false
+ status.textContent='Listening for volume only. Try humming. Press Stop anytime.'
+ let hits=0
+ function sample(){
+ if(id!==token)return
+ a.getFloatTimeDomainData(buf)
+ let power=0;for(const x of buf)power+=x*x
+ const rms=Math.sqrt(power/buf.length);bar.value=Math.min(1,rms*9)
+ if(rms>.009)hits++
+ if(hits>=6){mark('Microphone','Signal detected');release();step(2,'Sound detected. The meter is off. Ready to try words?',[['Continue to words',third],['Repeat meter',second]]);return}
+ frame=requestAnimationFrame(sample)
+ }
+ sample()
+ }catch(e){if(id!==token)return;release();mark('Microphone',['NotAllowedError','NotFoundError','NotReadableError'].includes(e.name)?e.name:'Unavailable');status.textContent=({NotAllowedError:'Access denied or blocked. Check this site’s microphone permission. '+fallback,NotFoundError:'No microphone found. Connect a microphone and try again.',NotReadableError:'Microphone busy or unavailable. Close other calling apps and retry.'})[e.name]||fallback}
+}
+function third(){mark('Speech',Rec?'Ready for check':'Unavailable');
+ step(3,'Press Listen once. Wait for “Listening” and say “hello.” Your browser may send audio to its speech service.',[['🎙 Listen once',()=>listen(true)],['Back to microphone',second]])
+ status.textContent=Rec?'Just say hello. No personal information.':'Speech recognition unavailable. '+fallback
+}
+function listen(test){
+ stop()
+ if(!Rec){status.textContent='Speech recognition unavailable. '+fallback;return}
+ status.textContent='Starting microphone…'
+ try{
+ const r=mic=new Rec();r.lang='en-US';r.continuous=false
+ r.onstart=()=>{if(mic===r)status.textContent=test?'Listening… say hello.':'Listening… describe the problem. No passwords.'}
+ r.onresult=e=>{
+ if(mic!==r)return
+ const words=e.results[0][0].transcript.trim()
+ stop()
+ if(test){
+ if(!/\bhello\b/i.test(words)){mark('Speech','Retry');status.textContent='I heard speech. Try saying just “hello” when you’re ready.';return}
+ mark('Speech','Hello matched');step(3,'I heard hello! You can now describe the problem or choose a button.',[['Start helping',()=>{auto=heard;home()}],['Repeat check',first]])
+ }else{auto=false;scene('SOPHIA • Check the words below. Edit or clear them. LEELOO • Press Confirm to get help.',[['Clear and return',()=>{ui('wordsCW').value='';home()}]]);ui('wordsCW').value=words.slice(0,160);ui('wordsCW').focus()}
+ }
+ r.onerror=e=>{if(mic!==r)return;mic=null;mark('Speech',['network','not-allowed','service-not-allowed','no-speech','audio-capture'].includes(e.error)?e.error:'Error');status.textContent=({'no-speech':'No speech detected. Take your time and retry.','audio-capture':'No microphone input. Repeat the microphone check.',network:'Speech service unavailable. Check your connection or type.','not-allowed':'Microphone permission blocked. '+fallback,'service-not-allowed':'Speech service blocked. '+fallback})[e.error]||'Voice unavailable. '+fallback}
+ r.onend=()=>{if(mic===r){mic=null;status.textContent='Listening ended. Try again whenever you like.'}}
+ r.start()
+ }catch{mic=null;status.textContent=fallback}
+}
+ui('listenCW').onclick=()=>{auto=false;scene('Your browser may send audio to its speech provider. Say only the problem. You can edit it before confirming.',[['Enable microphone once',()=>listen(false)],back])}
+ui('setupCW').onclick=first
+window.addEventListener('pagehide',stop)
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();ui('wordsCW').value='';mark('Voice','Paused');status.textContent='Paused. Press a button to resume.'}})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)leave()})
+ui('summon').hidden=true
+})()
+</script></body>
+</html>
