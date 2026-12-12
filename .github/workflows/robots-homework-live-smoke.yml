@@ -1,0 +1,46 @@
+name: Robot's Homework — public HTTP smoke
+on:
+  push:
+    branches: [site/robots-homework-silicon-001]
+    paths:
+      - 'sites/robots-homework-silicon-001/index.html'
+      - '.github/workflows/robots-homework-live-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-site-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the public Cloudflare page matches the GitHub source byte-for-byte
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,pathlib,time,urllib.request
+          base='https://robots-homework-silicon-001.jaywisdom44.workers.dev'
+          local=pathlib.Path('sites/robots-homework-silicon-001/index.html').read_bytes()
+          errors=[]
+          for n in range(5):
+              try:
+                  with urllib.request.urlopen(base+'/',timeout=15) as r:
+                      remote=r.read()
+                      assert r.status==200, f'HTTP {r.status}'
+                      assert r.headers.get('Content-Type','').startswith('text/html')
+                  assert remote==local, 'Remote HTML does not match pinned source bytes'
+                  assert b'GET SHIT DONE' in remote, 'GSD button missing'
+                  with urllib.request.urlopen(base+'/healthz',timeout=15) as r:
+                      status=json.load(r)
+                      assert r.status==200
+                  assert status['status']=='ok' and status['authority'] is False
+                  assert status['git_commit']=='9c57f6e3c63f60615824ca9d0083d0330cd6bc42'
+                  print('PUBLIC HTTP PASS: HTTP 200, bytes match, GSD present, healthz valid')
+                  print('HTML bytes:',len(remote))
+                  print('SHA256:',hashlib.sha256(remote).hexdigest())
+                  print('Health:',json.dumps(status,sort_keys=True))
+                  break
+              except Exception as e:
+                  errors.append(str(e))
+                  if n==4:raise RuntimeError('Live smoke failed: '+'; '.join(errors[-3:]))
+                  time.sleep(3)
+          PY
