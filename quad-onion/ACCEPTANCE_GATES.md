@@ -43,3 +43,11 @@ Observed Wolfram output: Actual = PASS,HOLD,HOLD,HOLD,HOLD,HOLD; ExpectedMatches
 - Record the actual environment and Relay version, source pin, UTC timestamps at actual precision, evidence IDs, expected and actual outcomes, and unresolved gaps. No secrets or personal data in public receipts.
 
 Runtime HOLD until these checks execute. No new service, install, deployment or publishing of private data authorized. 
+
+## DELTA — Wisdom Onion eight-condition repair
+
+The preceding four-gate fixture is historical, not sufficient for Multi Pass. The recovered August 19 BoxD specification requires O1–O4 plus J12 (record/authority), J23 (authority/execution), J34 (execution/oversight), J41 (oversight/record). All eight states must PASS. Precedence: REJECT > CONFLICT > HOLD > PASS. Unknown or malformed input is HOLD.
+
+Run `python quad-onion/tests/synthetic_acceptance/classify_state.py` from repository root. The bounded synthetic implementation enumerates 65,536 states once, compares forward/reverse classifications directly and checks a numeric severity oracle. Observed local result: 58,975 REJECT, 6,305 CONFLICT, 255 HOLD, 1 PASS; 10/10 regression cases; zero oracle/reversal mismatches. SHA-256 of tested source: 8fb38c230810c508ae0596ae8a84df3d5c52a67e2061433b182e4da9fdec506d. This does not prove real evidence-chain replay. The exact discrepant pasted classifier remains unrecovered.
+
+Research continues through versioned changes. Branch-scoped engineering writes authorized; no merge or production deployment. AUTHORITY = FALSE.
