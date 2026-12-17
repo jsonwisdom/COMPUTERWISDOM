@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "start": "node src/cli.js",
+    "minnesota": "node src/minnesota-cli.js",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand"
   },
   "dependencies": {
