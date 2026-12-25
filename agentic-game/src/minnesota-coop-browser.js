@@ -1,0 +1,13 @@
+import {COUNTIES} from './minnesota-graph.js';
+import {VOCAB,createMission,makeReceipt,replayReceipt} from './minnesota-coop.js';
+const $=id=>document.getElementById(id);
+for(const id of ['a','b'])for(const c of COUNTIES){const o=document.createElement('option');o.value=c.id;o.textContent=c.name;$(id).append(o);}
+$('a').value='27145';$('b').value='27009';
+for(const d of Object.keys(VOCAB)){const o=document.createElement('option');o.value=d;o.textContent=d;$('domain').append(o);}
+let mission=null,receipt=null,epoch=0;
+function vocab(){$('vocab').textContent=VOCAB[$('domain').value];}vocab();$('domain').addEventListener('change',vocab);
+function prompt(){const p=mission.prompt();$('role').textContent=p?p.role+' — your turn':'Mission complete';$('question').textContent=p?p.text+' ('+p.unit+')':'';$('answer').value='';$('answer').disabled=!p;$('submit').disabled=!p;if(p)$('answer').focus();}
+$('start').addEventListener('click',()=>{epoch++;mission=null;receipt=null;$('save').disabled=true;$('answer').disabled=true;$('submit').disabled=true;$('score').textContent='';$('feedback').textContent='';$('role').textContent='Choose a mission';$('question').textContent='';try{mission=createMission({a:$('a').value,b:$('b').value,domain:$('domain').value});$('setup').textContent='Mission locked. Pass the device after the Navigator turn.';prompt();}catch(e){$('setup').textContent=e.message;}});
+$('form').addEventListener('submit',async e=>{e.preventDefault();if(!mission||!mission.prompt())return;const ticket=epoch;try{const r=mission.submit($('answer').value);$('feedback').textContent=r.status+' — '+r.explanation;prompt();if(!mission.prompt()){const p=mission.payload();$('score').textContent=p.correct+' / 2 correct. Learning only.';try{const out=await makeReceipt(mission);if(ticket!==epoch)return;receipt=out;$('save').disabled=false;$('replay').value=JSON.stringify(out,null,2);}catch(err){if(ticket===epoch)$('score').textContent+=' Receipt unavailable: '+err.message;}}}catch(err){$('feedback').textContent=err.message;}});
+$('save').addEventListener('click',()=>{if(!receipt)return;const url=URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='gopher-004-learning-receipt.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$('check').addEventListener('click',async()=>{const raw=$('replay').value;try{if(raw.length>20000)throw Error('Receipt too large');const ok=await replayReceipt(JSON.parse(raw));if($('replay').value===raw)$('replay-status').textContent=ok?'REPLAY MATCH — practice only, authority=false':'REPLAY MISMATCH';}catch(e){$('replay-status').textContent='Invalid receipt: '+e.message;}});
