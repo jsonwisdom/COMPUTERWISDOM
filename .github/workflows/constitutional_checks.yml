@@ -17,6 +17,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
 
       - name: Validate PR body and labels
         env:
@@ -35,68 +38,156 @@ jobs:
             echo "::warning::$1"
           }
 
+          matches() {
+            local status=0
+            grep "$@" || status=$?
+            case "$status" in
+              0|1) return "$status" ;;
+              *) fail "PR-body pattern inspection failed (grep exit $status)." ;;
+            esac
+          }
+
           echo "Running COMPUTERWISDOM constitutional checks..."
 
           CHECK_TEXT="${PR_BODY:-}"
-          for receipt_file in \
-            "docs/pr/PR_165_CONSTITUTIONAL_RECEIPT.md" \
-            "docs/pr/PR_165_JOY_PROTECTION_RECEIPT.md"
-          do
-            if [ -f "$receipt_file" ]; then
-              echo "Using constitutional receipt fallback: $receipt_file"
-              CHECK_TEXT="$CHECK_TEXT
-          $(cat "$receipt_file")"
-            fi
-          done
 
-          if [ -z "${CHECK_TEXT:-}" ]; then
-            fail "PR body is empty and no constitutional receipt fallback was found."
+          python3 - <<'PY'
+          import os
+          import re
+          import sys
+
+          def fail(message):
+              print("::error::" + message)
+              sys.exit(1)
+
+          body = os.environ.get("PR_BODY", "")
+          if not body.strip():
+              fail("Current PR body is empty.")
+
+          required = [
+              "## Constitutional Drift Classification",
+              "## Required Boundary Checks",
+              "## Receipt / Evidence",
+              "## Rollback / Revocation Path",
+          ]
+          closing = "This PR preserves replay, lineage, and bounded authority"
+          assertions = {closing, closing + "."}
+          lines = body.splitlines()
+          seen = []
+          nonempty = dict.fromkeys(required, False)
+          active = None
+          fence = None
+          comment = False
+          closing_count = 0
+
+          for raw in lines:
+              marker = re.match(r"^ {0,3}(\x60{3,}|~{3,})(.*)$", raw)
+              if fence:
+                  if marker and marker[1][0] == fence[0] and len(marker[1]) >= fence[1] and not marker[2].strip():
+                      fence = None
+                  continue
+              if comment or "<!--" in raw:
+                  for token in re.findall(r"<!--|-->", raw):
+                      comment = token == "<!--"
+                  continue
+              if marker:
+                  fence = (marker[1][0], len(marker[1]))
+                  continue
+              if raw.startswith(("    ", "\t")) or re.match(r"^ {0,3}>", raw):
+                  continue
+              if re.match(r"^ {0,3}</?[A-Za-z][A-Za-z0-9-]*(?:\s[^>]*|/?)>", raw):
+                  fail("Raw HTML blocks cannot supply constitutional structure.")
+
+              line = raw.rstrip(" \t")
+              if line in required:
+                  if line in seen:
+                      fail("Duplicate required section: " + line)
+                  seen.append(line)
+                  active = line
+              elif line in assertions:
+                  closing_count += 1
+                  active = None
+              elif re.match(r"^ {0,3}#{1,2}(?:\s|$)", raw):
+                  active = None
+              elif re.match(r"^ {0,3}#{3,6}(?:\s|$)", raw):
+                  continue
+              elif active:
+                  content = re.sub(r"^\s*(?:[-+*]|\d+[.)])\s+", "", line)
+                  content = re.sub(r"^\s*\[[ xX]\]\s*", "", content)
+                  if not re.match(r"^\s*\[[^\]]+\]:", content) and any(ch.isalnum() for ch in content):
+                      nonempty[active] = True
+
+          if fence or comment:
+              fail("Unclosed fenced block or HTML comment in current PR body.")
+          if seen != required:
+              fail("Required current PR sections are missing or out of order.")
+          for heading in required:
+              if not nonempty[heading]:
+                  fail("Empty current PR section: " + heading)
+          last = next((line.strip() for line in reversed(lines) if line.strip()), "")
+          if closing_count != 1 or last not in assertions:
+              fail("Current PR body must end with its own constitutional assertion.")
+
+          print("Current PR body: all four required sections are nonempty and closing assertion is present.")
+          print("Historical receipts are not used for current PR acceptance.")
+          PY
+
+          if matches -Eq -- "- \[[xX]\] (AUTHORITY_DRIFT|ANCHOR_DRIFT|SECURITY_DRIFT)" <<< "$CHECK_TEXT"; then
+            matches -q "constitutional-review" <<< "$PR_LABELS" || fail "High-risk drift selected but constitutional-review label is missing."
           fi
 
-          echo "$CHECK_TEXT" | grep -q "Constitutional Drift Classification" || fail "Missing Constitutional Drift Classification section."
-          echo "$CHECK_TEXT" | grep -q "Required Boundary Checks" || fail "Missing Required Boundary Checks section."
-          echo "$CHECK_TEXT" | grep -q "Receipt / Evidence" || fail "Missing Receipt / Evidence section."
-          echo "$CHECK_TEXT" | grep -q "Rollback / Revocation Path" || fail "Missing Rollback / Revocation Path section."
-          echo "$CHECK_TEXT" | grep -q "This PR preserves replay, lineage, and bounded authority" || fail "Missing closing constitutional assertion."
-
-          if echo "$CHECK_TEXT" | grep -Eq -- "- \[[xX]\] (AUTHORITY_DRIFT|ANCHOR_DRIFT|SECURITY_DRIFT)"; then
-            echo "$PR_LABELS" | grep -q "constitutional-review" || fail "High-risk drift selected but constitutional-review label is missing."
-          fi
-
-          if echo "$CHECK_TEXT" | grep -q "Observer Authority Transfer: PRESENT"; then
+          if matches -q "Observer Authority Transfer: PRESENT" <<< "$CHECK_TEXT"; then
             fail "Observer authority transfer is present. Constitutional amendment required before merge."
           fi
 
-          if echo "$CHECK_TEXT" | grep -qi "mainnet anchor\|mainnet anchoring\|ENS record written\|ENS write complete\|production deployed\|globally legitimate"; then
-            echo "$CHECK_TEXT" | grep -qi "Receipt / Evidence" || fail "Authority/anchor claim detected without Receipt / Evidence section."
+          if matches -qi "mainnet anchor\|mainnet anchoring\|[E]NS record written\|[E]NS write complete\|production deployed\|[g]lobally legitimate" <<< "$CHECK_TEXT"; then
+            matches -qi "Receipt / Evidence" <<< "$CHECK_TEXT" || fail "Authority/anchor claim detected without Receipt / Evidence section."
             warn "Anchor/production legitimacy language detected. Review receipts manually."
+          fi
+
+      - name: Resolve changed files without suppressing Git errors
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          git cat-file -e "$BASE_SHA^{commit}"
+          git cat-file -e "$HEAD_SHA^{commit}"
+          if [ "$(git rev-parse HEAD)" != "$HEAD_SHA" ]; then
+            echo "::error::Checkout does not match the PR head."
+            exit 1
+          fi
+
+          git diff --name-only -z --diff-filter=d "$BASE_SHA" "$HEAD_SHA" -- > "$RUNNER_TEMP/constitutional-changed-files"
+          if [ ! -s "$RUNNER_TEMP/constitutional-changed-files" ]; then
+            echo "No changed non-deleted files detected after successful Git diff."
+          else
+            echo "Changed-file list resolved successfully."
           fi
 
       - name: Scan changed files for forbidden secret-shaped text
         run: |
           set -euo pipefail
 
-          BASE_SHA="${{ github.event.pull_request.base.sha }}"
-          HEAD_SHA="${{ github.event.pull_request.head.sha }}"
-
-          git fetch --no-tags --depth=2 origin "$BASE_SHA" || true
-          CHANGED_FILES=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" || true)
-
-          if [ -z "$CHANGED_FILES" ]; then
-            echo "No changed files detected."
-            exit 0
-          fi
-
-          echo "$CHANGED_FILES" > /tmp/changed_files.txt
-
-          while IFS= read -r file; do
-            [ -f "$file" ] || continue
-
-            if grep -Eiq "(PRIVATE_KEY|MNEMONIC|SECRET_ACCESS_KEY|SERVICE_ACCOUNT|BEGIN RSA PRIVATE KEY|BEGIN PRIVATE KEY|DEPLOYER_PRIVATE_KEY|OWNER_PRIVATE_KEY)" "$file"; then
-              echo "::error file=$file::Forbidden secret-shaped text found. Rotate if real; remove from PR."
+          while IFS= read -r -d '' file; do
+            if [ ! -f "$file" ] || [ -L "$file" ]; then
+              echo "::error file=$file::Changed file is not a regular inspectable file."
               exit 1
             fi
-          done < /tmp/changed_files.txt
+
+            if grep -Eiq "([P]RIVATE_KEY|[M]NEMONIC|[S]ECRET_ACCESS_KEY|[S]ERVICE_ACCOUNT|[B]EGIN RSA PRIVATE KEY|[B]EGIN PRIVATE KEY|DEPLOYER_[P]RIVATE_KEY|OWNER_[P]RIVATE_KEY)" -- "$file"; then
+              echo "::error file=$file::Forbidden secret-shaped text found. Rotate if real; remove from PR."
+              exit 1
+            else
+              scan_status=$?
+              if [ "$scan_status" -ne 1 ]; then
+                echo "::error file=$file::Scan failed (grep exit $scan_status)."
+                exit "$scan_status"
+              fi
+            fi
+          done < "$RUNNER_TEMP/constitutional-changed-files"
 
           echo "Secret-shaped text scan passed."
 
@@ -104,21 +195,23 @@ jobs:
         run: |
           set -euo pipefail
 
-          BASE_SHA="${{ github.event.pull_request.base.sha }}"
-          HEAD_SHA="${{ github.event.pull_request.head.sha }}"
-          CHANGED_FILES=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" || true)
-
-          [ -n "$CHANGED_FILES" ] || exit 0
-          echo "$CHANGED_FILES" > /tmp/changed_files.txt
-
-          while IFS= read -r file; do
-            [ -f "$file" ] || continue
-
-            if grep -Eiq "(ENS record written|ENS write complete|mainnet anchor complete|globally legitimate|production truth|final authority)" "$file"; then
-              echo "::error file=$file::Possible ghost-anchor or authority claim detected. Provide receipt evidence or revise wording."
+          while IFS= read -r -d '' file; do
+            if [ ! -f "$file" ] || [ -L "$file" ]; then
+              echo "::error file=$file::Changed file is not a regular inspectable file."
               exit 1
             fi
-          done < /tmp/changed_files.txt
+
+            if grep -Eiq "([E]NS record written|[E]NS write complete|[m]ainnet anchor complete|[g]lobally legitimate|[p]roduction truth|[f]inal authority)" -- "$file"; then
+              echo "::error file=$file::Possible ghost-anchor or authority claim detected. Provide receipt evidence or revise wording."
+              exit 1
+            else
+              scan_status=$?
+              if [ "$scan_status" -ne 1 ]; then
+                echo "::error file=$file::Scan failed (grep exit $scan_status)."
+                exit "$scan_status"
+              fi
+            fi
+          done < "$RUNNER_TEMP/constitutional-changed-files"
 
           echo "Ghost-anchor scan passed."
 
