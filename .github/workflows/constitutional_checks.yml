@@ -70,7 +70,7 @@ jobs:
             fail "Observer authority transfer is present. Constitutional amendment required before merge."
           fi
 
-          if echo "$CHECK_TEXT" | grep -qi "mainnet anchor\|mainnet anchoring\|ENS record written\|ENS write complete\|production deployed\|globally legitimate"; then
+          if echo "$CHECK_TEXT" | grep -qi "mainnet anchor\|mainnet anchoring\|[E]NS record written\|[E]NS write complete\|production deployed\|[g]lobally legitimate"; then
             echo "$CHECK_TEXT" | grep -qi "Receipt / Evidence" || fail "Authority/anchor claim detected without Receipt / Evidence section."
             warn "Anchor/production legitimacy language detected. Review receipts manually."
           fi
@@ -107,7 +107,7 @@ jobs:
               exit 1
             fi
 
-            if grep -Eiq "(PRIVATE_KEY|MNEMONIC|SECRET_ACCESS_KEY|SERVICE_ACCOUNT|BEGIN RSA PRIVATE KEY|BEGIN PRIVATE KEY|DEPLOYER_PRIVATE_KEY|OWNER_PRIVATE_KEY)" -- "$file"; then
+            if grep -Eiq "([P]RIVATE_KEY|[M]NEMONIC|[S]ECRET_ACCESS_KEY|[S]ERVICE_ACCOUNT|[B]EGIN RSA PRIVATE KEY|[B]EGIN PRIVATE KEY|DEPLOYER_[P]RIVATE_KEY|OWNER_[P]RIVATE_KEY)" -- "$file"; then
               echo "::error file=$file::Forbidden secret-shaped text found. Rotate if real; remove from PR."
               exit 1
             else
@@ -131,7 +131,7 @@ jobs:
               exit 1
             fi
 
-            if grep -Eiq "(ENS record written|ENS write complete|mainnet anchor complete|globally legitimate|production truth|final authority)" -- "$file"; then
+            if grep -Eiq "([E]NS record written|[E]NS write complete|[m]ainnet anchor complete|[g]lobally legitimate|[p]roduction truth|[f]inal authority)" -- "$file"; then
               echo "::error file=$file::Possible ghost-anchor or authority claim detected. Provide receipt evidence or revise wording."
               exit 1
             else
