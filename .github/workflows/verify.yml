@@ -39,44 +39,134 @@ jobs:
 
       - name: Verify proof artifacts
         shell: python
+        env:
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          import json, pathlib, sys
-          receipt = {"schema":"COMPUTERWISDOM_VERIFY_RECEIPT_V0_1","result":"MATCH","authority":False,"promotion":False,"checks":[],"errors":[]}
+          import hashlib, json, math, os, pathlib, re, subprocess, sys
+
+          receipt = {
+              "schema": "COMPUTERWISDOM_VERIFY_RECEIPT_V0_2",
+              "result": "MATCH",
+              "authority": False,
+              "promotion": False,
+              "checkout_commit": None,
+              "checkout_tree": None,
+              "github_sha": os.environ.get("GITHUB_SHA"),
+              "pr_head_sha": os.environ.get("PR_HEAD_SHA") or None,
+              "pr_base_sha": os.environ.get("PR_BASE_SHA") or None,
+              "inputs": {},
+              "checks": [],
+              "errors": [],
+          }
+
           def fail(code, msg):
               receipt["result"] = "DIVERGE"
               receipt["errors"].append({"code": code, "message": msg})
+
+          def git(*args):
+              return subprocess.check_output(["git", *args], stderr=subprocess.PIPE)
+
+          def object_pairs(pairs):
+              data = {}
+              for key, value in pairs:
+                  if key in data:
+                      raise ValueError("Duplicate JSON object key")
+                  data[key] = value
+              return data
+
+          def reject_constant(value):
+              raise ValueError("Non-finite JSON constant")
+
+          def finite_float(value):
+              result = float(value)
+              if not math.isfinite(result):
+                  raise ValueError("Non-finite JSON number")
+              return result
+
+          try:
+              receipt["checkout_commit"] = git("rev-parse", "--verify", "HEAD^{commit}").decode("ascii").strip()
+              receipt["checkout_tree"] = git("rev-parse", "--verify", "HEAD^{tree}").decode("ascii").strip()
+              if receipt["checkout_commit"] != receipt["github_sha"]:
+                  fail("CHECKOUT_MISMATCH", "Checked-out commit does not match GITHUB_SHA")
+              if os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
+                  for field in ("pr_head_sha", "pr_base_sha"):
+                      if not re.fullmatch(r"[0-9a-f]{40}", receipt[field] or ""):
+                          fail("PR_BINDING_FAIL", field + " is missing or malformed")
+          except Exception:
+              fail("CHECKOUT_BINDING_FAIL", "Unable to resolve exact checked-out commit and tree")
+
           def load(path):
               p = pathlib.Path(path)
-              if not p.exists():
-                  receipt["checks"].append({"file": path, "status": "SKIP"})
+              record = {"sha256": None, "bytes": None, "git_blob": None}
+              receipt["inputs"][path] = record
+              def reject(code, message):
+                  fail(code, path + ": " + message)
+                  receipt["checks"].append({"file": path, "status": "FAIL", "check": code})
                   return None
+
               try:
-                  data = json.loads(p.read_text())
-                  receipt["checks"].append({"file": path, "status": "PASS", "check": "valid_json"})
-                  return data
-              except Exception as e:
-                  fail("INVALID_JSON", f"{path}: {e}")
+                  if p.is_symlink() or not p.is_file():
+                      return reject("MISSING_PROOF", "required regular proof file missing or not inspectable")
+                  raw = p.read_bytes()
+                  record["sha256"] = hashlib.sha256(raw).hexdigest()
+                  record["bytes"] = len(raw)
+                  if not receipt["checkout_commit"]:
+                      return reject("INPUT_BINDING_FAIL", "checkout commit unavailable")
+                  ref = receipt["checkout_commit"] + ":" + path
+                  record["git_blob"] = git("rev-parse", "--verify", ref).decode("ascii").strip()
+                  if git("cat-file", "blob", ref) != raw:
+                      return reject("INPUT_BINDING_FAIL", "working-tree bytes differ from checked-out Git blob")
+              except Exception:
+                  return reject("INPUT_READ_FAIL", "cannot read or bind required proof bytes")
+
+              try:
+                  data = json.loads(raw.decode("utf-8"), object_pairs_hook=object_pairs,
+                                    parse_constant=reject_constant, parse_float=finite_float)
+              except (UnicodeError, ValueError, OverflowError, RecursionError):
+                  return reject("INVALID_JSON", "invalid, duplicate-key, or non-finite JSON")
+              if not isinstance(data, dict) or not data:
+                  return reject("MALFORMED_PROOF", "required nonempty JSON object")
+              receipt["checks"].append({"file": path, "status": "PASS", "check": "valid_json"})
+              return data
+
+          def required_object(value, field):
+              if not isinstance(value, dict) or not value:
+                  fail("MALFORMED_PROOF", field + " must be a nonempty object")
                   return None
+              return value
+
           public_proof = load("PUBLIC_PROOF.json")
-          if public_proof:
+          if public_proof is not None:
               if public_proof.get("authority") is not False:
                   fail("AUTHORITY_FAIL", "PUBLIC_PROOF.json authority must be false")
               if public_proof.get("independently_verified_by_assistant") is not False:
                   fail("ASSISTANT_VERIFICATION_FAIL", "PUBLIC_PROOF.json independently_verified_by_assistant must be false")
               if "PENDING" not in json.dumps(public_proof):
                   fail("PLACEHOLDER_HONESTY_FAIL", "PUBLIC_PROOF.json must preserve PENDING placeholders")
+
           ledger = load("MEME_COURT_PRECEDENT_LEDGER.json")
-          if ledger:
-              flags = ledger.get("public_reputation", {}).get("verification_flags", {})
-              for key in ["ens_ownership_verified", "legal_identity_verified", "promotion_status", "central_authority", "independently_verified_by_assistant"]:
-                  if flags.get(key) is not False:
-                      fail("REPUTATION_FLAG_FAIL", f"{key} must be false")
-              if ledger.get("subject", {}).get("authority") is not False:
+          if ledger is not None:
+              reputation = required_object(ledger.get("public_reputation"), "public_reputation")
+              if reputation is not None:
+                  flags = required_object(reputation.get("verification_flags"), "public_reputation.verification_flags")
+                  if flags is not None:
+                      for key in ["ens_ownership_verified", "legal_identity_verified", "promotion_status", "central_authority", "independently_verified_by_assistant"]:
+                          if flags.get(key) is not False:
+                              fail("REPUTATION_FLAG_FAIL", f"{key} must be false")
+              subject = required_object(ledger.get("subject"), "subject")
+              if subject is not None and subject.get("authority") is not False:
                   fail("SUBJECT_AUTHORITY_FAIL", "subject.authority must be false")
-              for i, p in enumerate(ledger.get("precedents", [])):
-                  if p.get("authority") is not False:
-                      fail("PRECEDENT_AUTHORITY_FAIL", f"precedents[{i}].authority must be false")
-          pathlib.Path("verify_receipt.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+              precedents = ledger.get("precedents")
+              if not isinstance(precedents, list) or not precedents:
+                  fail("MALFORMED_PROOF", "precedents must be a nonempty array")
+              else:
+                  for i, value in enumerate(precedents):
+                      precedent = required_object(value, f"precedents[{i}]")
+                      if precedent is not None and precedent.get("authority") is not False:
+                          fail("PRECEDENT_AUTHORITY_FAIL", f"precedents[{i}].authority must be false")
+
+          pathlib.Path("verify_receipt.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
           print(json.dumps(receipt, indent=2, sort_keys=True))
           if receipt["result"] != "MATCH":
               sys.exit(1)
