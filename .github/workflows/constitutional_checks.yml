@@ -17,6 +17,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
 
       - name: Validate PR body and labels
         env:
@@ -72,31 +75,49 @@ jobs:
             warn "Anchor/production legitimacy language detected. Review receipts manually."
           fi
 
+      - name: Resolve changed files without suppressing Git errors
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          git cat-file -e "$BASE_SHA^{commit}"
+          git cat-file -e "$HEAD_SHA^{commit}"
+          if [ "$(git rev-parse HEAD)" != "$HEAD_SHA" ]; then
+            echo "::error::Checkout does not match the PR head."
+            exit 1
+          fi
+
+          git diff --name-only -z --diff-filter=d "$BASE_SHA" "$HEAD_SHA" -- > "$RUNNER_TEMP/constitutional-changed-files"
+          if [ ! -s "$RUNNER_TEMP/constitutional-changed-files" ]; then
+            echo "No changed non-deleted files detected after successful Git diff."
+          else
+            echo "Changed-file list resolved successfully."
+          fi
+
       - name: Scan changed files for forbidden secret-shaped text
         run: |
           set -euo pipefail
 
-          BASE_SHA="${{ github.event.pull_request.base.sha }}"
-          HEAD_SHA="${{ github.event.pull_request.head.sha }}"
-
-          git fetch --no-tags --depth=2 origin "$BASE_SHA" || true
-          CHANGED_FILES=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" || true)
-
-          if [ -z "$CHANGED_FILES" ]; then
-            echo "No changed files detected."
-            exit 0
-          fi
-
-          echo "$CHANGED_FILES" > /tmp/changed_files.txt
-
-          while IFS= read -r file; do
-            [ -f "$file" ] || continue
-
-            if grep -Eiq "(PRIVATE_KEY|MNEMONIC|SECRET_ACCESS_KEY|SERVICE_ACCOUNT|BEGIN RSA PRIVATE KEY|BEGIN PRIVATE KEY|DEPLOYER_PRIVATE_KEY|OWNER_PRIVATE_KEY)" "$file"; then
-              echo "::error file=$file::Forbidden secret-shaped text found. Rotate if real; remove from PR."
+          while IFS= read -r -d '' file; do
+            if [ ! -f "$file" ] || [ -L "$file" ]; then
+              echo "::error file=$file::Changed file is not a regular inspectable file."
               exit 1
             fi
-          done < /tmp/changed_files.txt
+
+            if grep -Eiq "(PRIVATE_KEY|MNEMONIC|SECRET_ACCESS_KEY|SERVICE_ACCOUNT|BEGIN RSA PRIVATE KEY|BEGIN PRIVATE KEY|DEPLOYER_PRIVATE_KEY|OWNER_PRIVATE_KEY)" -- "$file"; then
+              echo "::error file=$file::Forbidden secret-shaped text found. Rotate if real; remove from PR."
+              exit 1
+            else
+              scan_status=$?
+              if [ "$scan_status" -ne 1 ]; then
+                echo "::error file=$file::Scan failed (grep exit $scan_status)."
+                exit "$scan_status"
+              fi
+            fi
+          done < "$RUNNER_TEMP/constitutional-changed-files"
 
           echo "Secret-shaped text scan passed."
 
@@ -104,21 +125,23 @@ jobs:
         run: |
           set -euo pipefail
 
-          BASE_SHA="${{ github.event.pull_request.base.sha }}"
-          HEAD_SHA="${{ github.event.pull_request.head.sha }}"
-          CHANGED_FILES=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" || true)
-
-          [ -n "$CHANGED_FILES" ] || exit 0
-          echo "$CHANGED_FILES" > /tmp/changed_files.txt
-
-          while IFS= read -r file; do
-            [ -f "$file" ] || continue
-
-            if grep -Eiq "(ENS record written|ENS write complete|mainnet anchor complete|globally legitimate|production truth|final authority)" "$file"; then
-              echo "::error file=$file::Possible ghost-anchor or authority claim detected. Provide receipt evidence or revise wording."
+          while IFS= read -r -d '' file; do
+            if [ ! -f "$file" ] || [ -L "$file" ]; then
+              echo "::error file=$file::Changed file is not a regular inspectable file."
               exit 1
             fi
-          done < /tmp/changed_files.txt
+
+            if grep -Eiq "(ENS record written|ENS write complete|mainnet anchor complete|globally legitimate|production truth|final authority)" -- "$file"; then
+              echo "::error file=$file::Possible ghost-anchor or authority claim detected. Provide receipt evidence or revise wording."
+              exit 1
+            else
+              scan_status=$?
+              if [ "$scan_status" -ne 1 ]; then
+                echo "::error file=$file::Scan failed (grep exit $scan_status)."
+                exit "$scan_status"
+              fi
+            fi
+          done < "$RUNNER_TEMP/constitutional-changed-files"
 
           echo "Ghost-anchor scan passed."
 
