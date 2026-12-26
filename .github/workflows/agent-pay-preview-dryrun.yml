@@ -101,7 +101,7 @@ jobs:
               "GitHub endorsement"
             ]
           }
-EOF
+          EOF
 
           HASH="$(sha256sum "$OUT" | awk '{print $1}')"
           echo "preview_receipt=$OUT" >> "$GITHUB_OUTPUT"

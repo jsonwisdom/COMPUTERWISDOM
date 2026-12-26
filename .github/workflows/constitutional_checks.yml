@@ -45,7 +45,7 @@ jobs:
             if [ -f "$receipt_file" ]; then
               echo "Using constitutional receipt fallback: $receipt_file"
               CHECK_TEXT="$CHECK_TEXT
-$(cat "$receipt_file")"
+          $(cat "$receipt_file")"
             fi
           done
 
